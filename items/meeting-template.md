@@ -57,6 +57,6 @@ The following dictates who will scribe in this and the next meeting.
 | :---: |
 | [Chaofan Huo] |
 | [Zihan Tang] |
-| [Xinwen Liang - u7803101] |
+| [Xinwen Liang u7803101] |
 | [Yixuan Chen] |
 | [Xiqi Li] |
