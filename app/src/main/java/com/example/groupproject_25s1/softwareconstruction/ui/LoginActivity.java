@@ -1,16 +1,20 @@
 package com.example.groupproject_25s1.softwareconstruction.ui;
 
 
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
+import com.example.groupproject_25s1.R;
+
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.Toast;
-import com.example.groupproject_25s1.R;
 
 
 public class LoginActivity extends AppCompatActivity {
@@ -30,6 +34,24 @@ public class LoginActivity extends AppCompatActivity {
         loginButton = findViewById(R.id.loginButton);
         loginProgressBar = findViewById(R.id.loading);
 
+        loginButton.setEnabled(false);
+
+        // 监听两个输入框的内容变化，自动控制按钮状态
+        TextWatcher textWatcher = new TextWatcher() {
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                String email = emailEditText.getText().toString().trim();
+                String password = passwordEditText.getText().toString().trim();
+                loginButton.setEnabled(!email.isEmpty() && !password.isEmpty());
+            }
+
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void afterTextChanged(Editable s) {}
+        };
+
+        emailEditText.addTextChangedListener(textWatcher);
+        passwordEditText.addTextChangedListener(textWatcher);
+
         loginButton.setOnClickListener(v -> {
             String email = emailEditText.getText().toString().trim();
             String password = passwordEditText.getText().toString().trim();
@@ -39,15 +61,27 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
+            if (!LoginManager.isValidEmail(email)) {
+                Toast.makeText(this, "Invalid email format", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!LoginManager.isValidPassword(password)) {
+                Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             loginProgressBar.setVisibility(View.VISIBLE);
             loginButton.setEnabled(false);
 
+            boolean success = LoginManager.authenticate(this, email, password);  // 传入 Context
+
             //
-            if (email.equals("user@example.com") && password.equals("123456")) {
-                Toast.makeText(this, "login success", Toast.LENGTH_SHORT).show();
+            if (success) {
+                Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
                 navigateToHomepage();
             } else {
-                Toast.makeText(this, "email/password wrong", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
             }
 
             loginProgressBar.setVisibility(View.GONE);
