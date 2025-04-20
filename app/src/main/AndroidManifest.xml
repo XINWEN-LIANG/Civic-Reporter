@@ -25,7 +25,8 @@
 
         <activity
             android:name=".softwareconstruction.ui.HomepageActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="Home"/>
 
         <activity
             android:name=".MainActivity"

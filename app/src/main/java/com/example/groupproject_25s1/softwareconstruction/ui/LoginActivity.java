@@ -36,7 +36,7 @@ public class LoginActivity extends AppCompatActivity {
 
         loginButton.setEnabled(false);
 
-        // 监听两个输入框的内容变化，自动控制按钮状态
+        // Listen for changes in the two input fields and automatically control the button state
         TextWatcher textWatcher = new TextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -74,11 +74,10 @@ public class LoginActivity extends AppCompatActivity {
             loginProgressBar.setVisibility(View.VISIBLE);
             loginButton.setEnabled(false);
 
-            boolean success = LoginManager.authenticate(this, email, password);  // 传入 Context
+            boolean success = LoginManager.authenticate(this, email, password);  // putin Context
 
-            //
             if (success) {
-                Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Login successfully", Toast.LENGTH_SHORT).show();
                 navigateToHomepage();
             } else {
                 Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();

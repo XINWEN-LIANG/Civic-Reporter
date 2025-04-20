@@ -12,7 +12,7 @@ public class LoginManager {
 
     private static HashMap<String, String> userMap = new HashMap<>();
 
-    // 只加载一次用户信息
+    //
     public static void loadUsersFromFile(Context context) {
         if (!userMap.isEmpty()) return;
 
