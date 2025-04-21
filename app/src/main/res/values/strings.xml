@@ -10,6 +10,10 @@
     <string name="invalid_password">Password must be >5 characters</string>
     <string name="login_failed">"Login failed"</string>
     <string name="app_title">CityHelper</string>
+    <string name="map">Map</string>
+    <string name="report">Report</string>
+    <string name="track">Track</string>
+
 
 
 </resources>

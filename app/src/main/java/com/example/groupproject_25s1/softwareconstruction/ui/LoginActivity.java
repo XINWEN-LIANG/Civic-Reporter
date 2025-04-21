@@ -74,17 +74,20 @@ public class LoginActivity extends AppCompatActivity {
             loginProgressBar.setVisibility(View.VISIBLE);
             loginButton.setEnabled(false);
 
-            boolean success = LoginManager.authenticate(this, email, password);  // putin Context
 
-            if (success) {
-                Toast.makeText(this, "Login successfully", Toast.LENGTH_SHORT).show();
-                navigateToHomepage();
-            } else {
-                Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
-            }
+            new android.os.Handler().postDelayed(() -> {
+                boolean success = LoginManager.authenticate(this, email, password);
 
-            loginProgressBar.setVisibility(View.GONE);
-            loginButton.setEnabled(true);
+                if (success) {
+                    Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+                    navigateToHomepage();
+                } else {
+                    Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
+                }
+
+                loginProgressBar.setVisibility(View.GONE);
+                loginButton.setEnabled(true);
+            }, 2000);
         });
     }
 
@@ -93,5 +96,4 @@ public class LoginActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
-
 }
