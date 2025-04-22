@@ -2,7 +2,11 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/gp-25s1.iml" filepath="$PROJECT_DIR$/.idea/gp-25s1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/groupproject-25s1.iml" filepath="$PROJECT_DIR$/.idea/modules/groupproject-25s1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/groupproject-25s1.app.unitTest.iml" />
     </modules>
   </component>
 </project>
