@@ -1,0 +1,99 @@
+package com.example.groupproject_25s1.softwareconstruction.ui;
+
+
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
+import com.example.groupproject_25s1.R;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+
+
+public class LoginActivity extends AppCompatActivity {
+
+    private EditText emailEditText, passwordEditText;
+    private Button loginButton;
+    private ProgressBar loginProgressBar;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+
+        emailEditText = findViewById(R.id.email);
+        passwordEditText = findViewById(R.id.password);
+        loginButton = findViewById(R.id.loginButton);
+        loginProgressBar = findViewById(R.id.loading);
+
+        loginButton.setEnabled(false);
+
+        // Listen for changes in the two input fields and automatically control the button state
+        TextWatcher textWatcher = new TextWatcher() {
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                String email = emailEditText.getText().toString().trim();
+                String password = passwordEditText.getText().toString().trim();
+                loginButton.setEnabled(!email.isEmpty() && !password.isEmpty());
+            }
+
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void afterTextChanged(Editable s) {}
+        };
+
+        emailEditText.addTextChangedListener(textWatcher);
+        passwordEditText.addTextChangedListener(textWatcher);
+
+        loginButton.setOnClickListener(v -> {
+            String email = emailEditText.getText().toString().trim();
+            String password = passwordEditText.getText().toString().trim();
+
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(LoginActivity.this, "email & password", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!LoginManager.isValidEmail(email)) {
+                Toast.makeText(this, "Invalid email format", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!LoginManager.isValidPassword(password)) {
+                Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            loginProgressBar.setVisibility(View.VISIBLE);
+            loginButton.setEnabled(false);
+
+
+            new android.os.Handler().postDelayed(() -> {
+                boolean success = LoginManager.authenticate(this, email, password);
+
+                if (success) {
+                    Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+                    navigateToHomepage();
+                } else {
+                    Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
+                }
+
+                loginProgressBar.setVisibility(View.GONE);
+                loginButton.setEnabled(true);
+            }, 2000);
+        });
+    }
+
+    private void navigateToHomepage() {
+        Intent intent = new Intent(LoginActivity.this, HomepageActivity.class);
+        startActivity(intent);
+        finish();
+    }
+}
