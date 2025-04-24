@@ -45,11 +45,11 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
     public void onMapReady(@NonNull GoogleMap googleMap) {
         map = googleMap;
 
-        // 默认位置：堪培拉
+        // location：Canberra
         LatLng canberra = new LatLng(-35.2809, 149.1300);
         map.moveCamera(CameraUpdateFactory.newLatLngZoom(canberra, 14));
 
-        // 点击地图：添加/更新红色图钉
+        // click：add/update red marker
         map.setOnMapClickListener(latLng -> {
             if (currentMarker != null) currentMarker.remove();
 
@@ -58,7 +58,7 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
                     .title("Selected Location")
                     .draggable(true));
 
-            // TODO：可添加回调传递选中位置给 Activity，比如：
+            // TODO：add selected location to Activity，such as：
             // ((HomepageActivity)getActivity()).setSelectedLocation(latLng);
         });
     }
