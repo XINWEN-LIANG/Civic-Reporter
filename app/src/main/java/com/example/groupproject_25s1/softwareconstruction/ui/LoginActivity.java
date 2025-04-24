@@ -67,7 +67,7 @@ public class LoginActivity extends AppCompatActivity {
             }
 
             if (!LoginManager.isValidPassword(password)) {
-                Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Password must be at least 8 characters", Toast.LENGTH_SHORT).show();
                 return;
             }
 
