@@ -1,5 +1,6 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.ProblemChoose;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -28,7 +30,13 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+
+
         return inflater.inflate(R.layout.fragment_map, container, false);
+
+
+
     }
 
     @Override
@@ -61,5 +69,20 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
             // TODO：add selected location to Activity，such as：
             // ((HomepageActivity)getActivity()).setSelectedLocation(latLng);
         });
+
+        map.setOnInfoWindowClickListener(marker -> {
+            if (marker.getTitle().equals("Selected Location")){
+
+                double latitude = marker.getPosition().latitude;
+                double longitude = marker.getPosition().longitude;
+                Intent turn = new Intent(getActivity(), ProblemChoose.class);
+                turn.putExtra("latitude", marker.getPosition().latitude);
+                turn.putExtra("longitude", marker.getPosition().longitude);
+                startActivity(turn);
+            }
+        });
+
+
+
     }
 }
