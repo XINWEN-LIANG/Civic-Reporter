@@ -1,5 +1,6 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -7,8 +8,17 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.groupproject_25s1.R;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -26,9 +36,23 @@ public class ReportFragment extends Fragment {
     private String mParam1;
     private String mParam2;
 
+    private LatLng latLngInReport = MapFragment.latLng;
+
+    private BottomNavigationView bottomNavigationView;
+
+
     public ReportFragment() {
         // Required empty public constructor
     }
+
+    public String[] address={"Submit Lampbroken"," Submit roadproblem","Submit fitness equipment damage",
+            "Submit barrier-free facilities damage","Submit public drinking water points damage",
+            "Submit fire-fighting facilities","Submit telephone booth damage",
+            "Submit pedestrian paths occupied","Submit public green space damage",
+            "Submit drainage system blocked","Submit elevator failure","Submit sign damage","Submit bus station damage"};
+
+
+
 
     /**
      * Use this factory method to create a new instance of
@@ -55,12 +79,72 @@ public class ReportFragment extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
+
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_report, container, false);
+        View view = inflater.inflate(R.layout.fragment_report, container, false);
+        bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
+
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1, address);
+        ListView listView = (ListView) view.findViewById(R.id.list_view_problem1);
+        listView.setAdapter(adapter);
+
+
+        TextView location = (TextView) view.findViewById(R.id.location);
+        location.setText(MapFragment.locationOfPlace);
+
+
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener(){
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Fragment selectedFragment = new TrackFragment();
+                String title = "Track";
+                requireActivity().setTitle(title);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
+
+
+               // MapFragment.currentMarker = MapFragment.map.addMarker(new MarkerOptions()
+                       // .position(latLngInReport)
+                        //.title("Selected Location")
+                        //.icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE))
+                        //.draggable(true));
+
+
+
+
+
+
+
+
+                switch (position){
+                    case 0:
+                        ProblemProgress lampbroke = new ProblemProgress("lampbroken", R.drawable.lamp);
+                        TrackFragment.listOfProblem.add(lampbroke);
+
+                        break;
+                    case 1:
+                        ProblemProgress roadbroke = new ProblemProgress("roadbroken", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(roadbroke);
+                        break;
+                }
+                bottomNavigationView.setSelectedItemId(R.id.nav_track);
+
+                Toast.makeText(requireContext(), "You submit successfully", Toast.LENGTH_SHORT).show();
+            }
+        });
+        return view;
     }
+
+
+
+
+
 }

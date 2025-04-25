@@ -19,17 +19,26 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MapFragment extends Fragment implements OnMapReadyCallback {
 
-    private GoogleMap map;
-    private Marker currentMarker;
+    public static GoogleMap map;
+    public static Marker currentMarker;
+
+    public static LatLng latLng;
+    public static String locationOfPlace;
+
+    private BottomNavigationView bottomNavigationView;
 
     public MapFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+
+        bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
 
 
 
@@ -72,13 +81,19 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
         map.setOnInfoWindowClickListener(marker -> {
             if (marker.getTitle().equals("Selected Location")){
+                latLng = marker.getPosition();
 
                 double latitude = marker.getPosition().latitude;
                 double longitude = marker.getPosition().longitude;
-                Intent turn = new Intent(getActivity(), ProblemChoose.class);
-                turn.putExtra("latitude", marker.getPosition().latitude);
-                turn.putExtra("longitude", marker.getPosition().longitude);
-                startActivity(turn);
+                Fragment selectedFragment = new ReportFragment();
+                String title = "Report";
+                requireActivity().setTitle(title);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
+                bottomNavigationView.setSelectedItemId(R.id.nav_report);
+
+               locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
             }
         });
 

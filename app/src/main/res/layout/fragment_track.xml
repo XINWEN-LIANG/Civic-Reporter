@@ -3,7 +3,16 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".softwareconstruction.ui.fragments.TrackFragment">
+
+    <ListView
+        android:id="@+id/list_view_problem2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header_title3"
+        tools:layout_editor_absoluteX="0dp" />
 
 
 

@@ -33,16 +33,22 @@ public class HomepageActivity extends AppCompatActivity {
         bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment;
+            String title;
 
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_report) {
                 selectedFragment = new ReportFragment();
+                title = "Report";
             } else if (itemId == R.id.nav_track) {
                 selectedFragment = new TrackFragment();
+                title = "Track";
             } else {
                 selectedFragment = new MapFragment();
+                title = "Home";
             }
+
+            setTitle(title);
 
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.fragment_container, selectedFragment)
