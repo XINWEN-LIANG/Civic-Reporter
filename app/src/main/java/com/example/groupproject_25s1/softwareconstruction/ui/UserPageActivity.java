@@ -1,15 +1,21 @@
 package com.example.groupproject_25s1.softwareconstruction.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.groupproject_25s1.R;
+
+import java.util.Objects;
 
 public class UserPageActivity extends AppCompatActivity {
 
@@ -27,5 +33,26 @@ public class UserPageActivity extends AppCompatActivity {
         TextView textView = findViewById(R.id.user_name);
         textView.setText(LoginActivity.userName);
 
+        Toolbar toolbar = findViewById(R.id.toolbar_of_usericon);
+        setSupportActionBar(toolbar);
+
+        Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
+
     }
+
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+
+
+        if (item.getItemId() == android.R.id.home){
+           finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
+
+
+
+
 }

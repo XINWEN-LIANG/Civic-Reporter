@@ -20,6 +20,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.appcompat.widget.Toolbar;
 
+import java.util.Objects;
+
 
 public class HomepageActivity extends AppCompatActivity {
 
@@ -39,27 +41,29 @@ public class HomepageActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar_of_usericon);
         setSupportActionBar(toolbar);
 
+        Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
+
+
 
 
         bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment;
-            String title;
 
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_report) {
                 selectedFragment = new ReportFragment();
-                title = "Report";
+                toolbar.setTitle("Report");
             } else if (itemId == R.id.nav_track) {
                 selectedFragment = new TrackFragment();
-                title = "Track";
+                toolbar.setTitle("Track");
             } else {
                 selectedFragment = new MapFragment();
-                title = "Home";
+                toolbar.setTitle("Home");
             }
 
-            setTitle(title);
+
 
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.fragment_container, selectedFragment)
@@ -84,6 +88,11 @@ public class HomepageActivity extends AppCompatActivity {
         if (item.getItemId() == R.id.action_user) {
             Intent intent = new Intent(HomepageActivity.this, UserPageActivity.class);
             startActivity(intent);
+
+            return true;
+        }
+
+        if (item.getItemId() == android.R.id.home){
             finish();
             return true;
         }
