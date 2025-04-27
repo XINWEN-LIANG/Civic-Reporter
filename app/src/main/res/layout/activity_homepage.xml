@@ -28,4 +28,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_of_usericon"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        app:title="Home"
+        app:titleTextColor="@android:color/white"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

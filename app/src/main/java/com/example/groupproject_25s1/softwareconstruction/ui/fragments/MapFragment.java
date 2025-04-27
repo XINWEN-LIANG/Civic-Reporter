@@ -16,15 +16,21 @@ import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MapFragment extends Fragment implements OnMapReadyCallback {
 
     public static GoogleMap map;
     public static Marker currentMarker;
+
+    public static List<LatLng> listOfBlueMarkerLatin = new ArrayList<>();
 
     public static LatLng latLng;
     public static String locationOfPlace;
@@ -65,6 +71,18 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
         // location：Canberra
         LatLng canberra = new LatLng(-35.2809, 149.1300);
         map.moveCamera(CameraUpdateFactory.newLatLngZoom(canberra, 14));
+
+        if ( !listOfBlueMarkerLatin.isEmpty()) {
+
+            for(LatLng place : listOfBlueMarkerLatin)
+           map.addMarker(new MarkerOptions()
+                    .position(place)
+                    .title("Problem")
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+        }
+
+
+
 
         // click：add/update red marker
         map.setOnMapClickListener(latLng -> {

@@ -17,6 +17,7 @@ import android.widget.Toast;
 import com.example.groupproject_25s1.R;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -111,11 +112,15 @@ public class ReportFragment extends Fragment {
                         .commit();
 
 
-               // MapFragment.currentMarker = MapFragment.map.addMarker(new MarkerOptions()
-                       // .position(latLngInReport)
-                        //.title("Selected Location")
-                        //.icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE))
-                        //.draggable(true));
+               Marker marker = MapFragment.map.addMarker(new MarkerOptions()
+                        .position(latLngInReport)
+                        .title("Problem")
+                        .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+
+
+               LatLng latLngToAdd = latLngInReport;
+
+               MapFragment.listOfBlueMarkerLatin.add(latLngToAdd);
 
 
 

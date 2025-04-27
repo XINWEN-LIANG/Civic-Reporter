@@ -23,6 +23,8 @@ public class LoginActivity extends AppCompatActivity {
     private Button loginButton;
     private ProgressBar loginProgressBar;
 
+    public static String userName;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,6 +82,7 @@ public class LoginActivity extends AppCompatActivity {
 
                 if (success) {
                     Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+                    userName = emailEditText.getText().toString().trim();
                     navigateToHomepage();
                 } else {
                     Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
