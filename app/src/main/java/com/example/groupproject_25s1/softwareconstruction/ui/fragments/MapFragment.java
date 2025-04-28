@@ -32,8 +32,14 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
     public static List<LatLng> listOfBlueMarkerLatin = new ArrayList<>();
 
+    public static List<LatLng> listOfLatinToRecord = new ArrayList<>();
+
     public static LatLng latLng;
-    public static String locationOfPlace;
+    public static List<String> listOfLocationOfPlace = new ArrayList<>();
+
+
+    public static String locationNow;
+
 
     private BottomNavigationView bottomNavigationView;
 
@@ -101,6 +107,8 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
             if (marker.getTitle().equals("Selected Location")){
                 latLng = marker.getPosition();
 
+                listOfLatinToRecord.add(latLng);
+
                 double latitude = marker.getPosition().latitude;
                 double longitude = marker.getPosition().longitude;
                 Fragment selectedFragment = new ReportFragment();
@@ -111,7 +119,9 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
                         .commit();
                 bottomNavigationView.setSelectedItemId(R.id.nav_report);
 
-               locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
+               String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
+               locationNow = locationOfPlace;
+               listOfLocationOfPlace.add(locationOfPlace);
             }
         });
 

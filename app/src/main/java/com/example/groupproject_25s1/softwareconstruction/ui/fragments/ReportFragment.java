@@ -97,7 +97,7 @@ public class ReportFragment extends Fragment {
 
 
         TextView location = (TextView) view.findViewById(R.id.location);
-        location.setText(MapFragment.locationOfPlace);
+        location.setText(MapFragment.locationNow);
 
 
 
