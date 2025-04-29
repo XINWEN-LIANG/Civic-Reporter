@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,6 +28,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 
@@ -175,6 +178,15 @@ public class ReportFragment extends Fragment {
 
 
                 dataBase.collection("dataToSaved").add(dataToSaved);
+
+
+                dataBase.collection("dataToSaved")
+                        .get()
+                        .addOnSuccessListener(querySnapshot -> {
+                            for (DocumentSnapshot document : querySnapshot.getDocuments()) {
+                                Log.d("FirebaseData", document.getData().toString());
+                            }
+                        });
 
 
 
