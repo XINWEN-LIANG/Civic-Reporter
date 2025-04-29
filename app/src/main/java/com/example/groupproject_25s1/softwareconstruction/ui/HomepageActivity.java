@@ -27,6 +27,7 @@ public class HomepageActivity extends AppCompatActivity {
 
     private BottomNavigationView bottomNav;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,6 +50,7 @@ public class HomepageActivity extends AppCompatActivity {
         bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment;
+            String title;
 
             int itemId = item.getItemId();
 

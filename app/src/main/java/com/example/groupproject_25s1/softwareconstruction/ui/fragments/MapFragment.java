@@ -55,9 +55,6 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
 
         return inflater.inflate(R.layout.fragment_map, container, false);
-
-
-
     }
 
     @Override
