@@ -15,11 +15,20 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.HomepageActivity;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 
 /**
  * A simple {@link Fragment} subclass.
@@ -42,6 +51,10 @@ public class ReportFragment extends Fragment {
     private BottomNavigationView bottomNavigationView;
 
 
+    public static FirebaseFirestore dataBase = FirebaseFirestore.getInstance();
+
+
+
     public ReportFragment() {
         // Required empty public constructor
     }
@@ -54,6 +67,11 @@ public class ReportFragment extends Fragment {
 
 
 
+
+    public String getCurrentTime() {
+        SimpleDateFormat timeOfSubmitting = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+        return timeOfSubmitting.format(new Date());
+    }
 
     /**
      * Use this factory method to create a new instance of
@@ -123,6 +141,12 @@ public class ReportFragment extends Fragment {
                MapFragment.listOfBlueMarkerLatin.add(latLngToAdd);
 
 
+                String problemToSolved = "problem";
+                String timeToSolved = getCurrentTime();
+                String locationToSolved = MapFragment.locationNow;
+
+
+
 
 
 
@@ -133,14 +157,27 @@ public class ReportFragment extends Fragment {
                     case 0:
                         ProblemProgress lampbroke = new ProblemProgress("lampbroken", R.drawable.lamp);
                         TrackFragment.listOfProblem.add(lampbroke);
+                        problemToSolved = "Lamp Broken";
 
                         break;
                     case 1:
                         ProblemProgress roadbroke = new ProblemProgress("roadbroken", R.drawable.roadproblem);
                         TrackFragment.listOfProblem.add(roadbroke);
+                        problemToSolved = "Road Broken";
                         break;
                 }
                 bottomNavigationView.setSelectedItemId(R.id.nav_track);
+
+                Map<String, String> dataToSaved = new HashMap<>();
+                dataToSaved.put("Time", timeToSolved);
+                dataToSaved.put("Location", locationToSolved);
+                dataToSaved.put("Problem", problemToSolved);
+
+
+                dataBase.collection("dataToSaved").add(dataToSaved);
+
+
+
 
                 Toast.makeText(requireContext(), "You submit successfully", Toast.LENGTH_SHORT).show();
             }

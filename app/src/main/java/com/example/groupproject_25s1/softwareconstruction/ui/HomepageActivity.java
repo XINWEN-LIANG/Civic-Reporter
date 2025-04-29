@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.Toast;
 
 
 import androidx.annotation.NonNull;
@@ -20,12 +21,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.appcompat.widget.Toolbar;
 
+
 import java.util.Objects;
 
 
 public class HomepageActivity extends AppCompatActivity {
 
     private BottomNavigationView bottomNav;
+
+
+
+
 
 
     @Override
@@ -47,10 +53,10 @@ public class HomepageActivity extends AppCompatActivity {
 
 
 
+
         bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment;
-            String title;
 
             int itemId = item.getItemId();
 
