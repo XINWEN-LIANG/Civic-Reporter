@@ -3,6 +3,7 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
 import com.example.groupproject_25s1.R;
+import com.google.firebase.auth.FirebaseAuth;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
@@ -22,6 +23,8 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;
+
+    public static String userName;
 
 
     @Override
@@ -75,20 +78,29 @@ public class LoginActivity extends AppCompatActivity {
             loginButton.setEnabled(false);
 
 
-            new android.os.Handler().postDelayed(() -> {
-                boolean success = LoginManager.authenticate(this, email, password);
+            FirebaseAuth mAuth = FirebaseAuth.getInstance();
+            mAuth.signInWithEmailAndPassword(email, password)
+                    .addOnCompleteListener(task -> {
+                        loginProgressBar.setVisibility(View.GONE);
+                        loginButton.setEnabled(true);
 
-                if (success) {
-                    Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
-                    navigateToHomepage();
-                } else {
-                    Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
-                }
+                        if (task.isSuccessful()) {
+                            Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+                            userName = emailEditText.getText().toString().trim();
+                            navigateToHomepage();
+                        } else {
+                            Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
+                            Log.e("Login", "Login failed", task.getException());
+                        }
+                    });
 
-                loginProgressBar.setVisibility(View.GONE);
-                loginButton.setEnabled(true);
-            }, 2000);
+
+
+
+
         });
+
+
     }
 
     private void navigateToHomepage() {

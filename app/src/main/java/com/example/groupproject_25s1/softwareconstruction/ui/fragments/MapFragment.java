@@ -16,20 +16,44 @@ import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MapFragment extends Fragment implements OnMapReadyCallback {
 
-    private GoogleMap map;
-    private Marker currentMarker;
+    public static GoogleMap map;
+    public static Marker currentMarker;
+
+    public static List<LatLng> listOfBlueMarkerLatin = new ArrayList<>();
+
+    public static List<LatLng> listOfLatinToRecord = new ArrayList<>();
+
+    public static LatLng latLng;
+    public static List<String> listOfLocationOfPlace = new ArrayList<>();
+
+
+    public static String locationNow;
+
+
+    private BottomNavigationView bottomNavigationView;
 
     public MapFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+
+        bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
+
+
+
         return inflater.inflate(R.layout.fragment_map, container, false);
     }
 
@@ -51,6 +75,18 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
         LatLng canberra = new LatLng(-35.2809, 149.1300);
         map.moveCamera(CameraUpdateFactory.newLatLngZoom(canberra, 14));
 
+        if ( !listOfBlueMarkerLatin.isEmpty()) {
+
+            for(LatLng place : listOfBlueMarkerLatin)
+           map.addMarker(new MarkerOptions()
+                    .position(place)
+                    .title("Problem")
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+        }
+
+
+
+
         // click：add/update red marker
         map.setOnMapClickListener(latLng -> {
             if (currentMarker != null) currentMarker.remove();
@@ -66,13 +102,23 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
         map.setOnInfoWindowClickListener(marker -> {
             if (marker.getTitle().equals("Selected Location")){
+                latLng = marker.getPosition();
+
+                listOfLatinToRecord.add(latLng);
 
                 double latitude = marker.getPosition().latitude;
                 double longitude = marker.getPosition().longitude;
-                Intent turn = new Intent(getActivity(), ProblemChoose.class);
-                turn.putExtra("latitude", marker.getPosition().latitude);
-                turn.putExtra("longitude", marker.getPosition().longitude);
-                startActivity(turn);
+                Fragment selectedFragment = new ReportFragment();
+                String title = "Report";
+                requireActivity().setTitle(title);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
+                bottomNavigationView.setSelectedItemId(R.id.nav_report);
+
+               String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
+               locationNow = locationOfPlace;
+               listOfLocationOfPlace.add(locationOfPlace);
             }
         });
 
