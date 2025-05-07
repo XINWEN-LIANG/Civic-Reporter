@@ -66,13 +66,13 @@ assets:
 
 # for each member, sign by inputting your name and uid here (remove any empty "name+uid" entries)
 members:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
+  - name:Chaofan Huo
+    uid:u7845504
+  - name:Zihan Tang
+    uid:u7897224
+  - name:Xinwen Liang 
+    uid:u7803101
+  - name:Xiqi Li 
+    uid:u8158673
+  - name:Yixuan Chen 
+    uid:u7836366
