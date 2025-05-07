@@ -136,6 +136,64 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 ## Code Design and Decisions
 
+#### 1. Google Map Integration in MapFragment
+
+* **Objective**: Allow users to locate and mark public issues on a map for more intuitive reporting.
+* **Implementation**: Used Google Maps API in `MapFragment`.
+* **Key Features**:
+    1. Real-time map display with current location.
+    2. Ability to place and confirm problem markers.
+    3. Enhanced usability through visual location feedback.
+* **Reasons for design**:
+    1. Makes it easier for users to report exact locations of issues.
+    2. Offers a familiar and interactive UI element.
+    3. Helps future maintenance teams identify problem areas on a map.
+
+#### 2. Firebase Integration for Authentication and Data Storage
+
+* **Objective**: Provide login functionality and store reported issues persistently.
+* **Implementation**: Used Firebase Authentication and Firestore in `LoginActivity` and `ReportFragment`.
+* **Key Features**:
+    1. User login using email credentials.
+    2. Store report data (issue type, location, time, user) in Firestore.
+    3. Enable cloud-based real-time database access.
+* **Reasons for design**:
+    1. Reduces server management complexity.
+    2. Ensures secure and scalable data storage.
+    3. Allows cross-device login and data retrieval.
+
+#### 3. Singleton Pattern for User Information
+
+* **Objective**: Store and access user login information globally within the app.
+* **Implementation**: Singleton class in `LoginActivity` or shared helper class.
+* **Reasons for choice**:
+    1. Ensures centralized and consistent user data.
+    2. Prevents duplicate instances and saves memory.
+    3. Simplifies access across fragments.
+
+#### 4. Observer Pattern for Tracking Report Progress
+
+* **Objective**: Monitor and update report resolution status dynamically.
+* **Implementation**: Observer applied in `TrackFragment`.
+* **Reasons for choice**:
+    1. Keeps UI updated when backend status changes.
+    2. Decouples data updates from UI display.
+    3. Supports future scalability for push updates.
+    4. Improves user feedback.
+
+#### 5. Factory Pattern for Report Submission
+
+- **Objective**: Generate report objects of different types dynamically.
+- **Implementation**: `ReportFactory.java`, used in `ReportFragment`.
+- **Reasons for choice**:
+    1. Simplifies creation of varied issue types.
+    2. Encapsulates object creation logic.
+    3. Facilitates future expansion.
+    4. Promotes cleaner, modular code.
+    5. Reduces UI-side complexity.
+
+
+
 This is an important section of your report and should include all technical decisions made. Well-written justifications will increase your marks for both the report as well as for the relevant parts (e.g., data structure). This includes, for example,
 
 - Details about the parser (describe the formal grammar and language used)
