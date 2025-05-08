@@ -1,5 +1,6 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,24 +11,49 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.ProblemChoose;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MapFragment extends Fragment implements OnMapReadyCallback {
 
-    private GoogleMap map;
-    private Marker currentMarker;
+    public static GoogleMap map;
+    public static Marker currentMarker;
+
+    public static List<LatLng> listOfBlueMarkerLatin = new ArrayList<>();
+
+    public static List<LatLng> listOfLatinToRecord = new ArrayList<>();
+
+    public static LatLng latLng;
+    public static List<String> listOfLocationOfPlace = new ArrayList<>();
+
+
+    public static String locationNow;
+
+
+    private BottomNavigationView bottomNavigationView;
 
     public MapFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+
+        bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
+
+
+
         return inflater.inflate(R.layout.fragment_map, container, false);
     }
 
@@ -45,11 +71,23 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
     public void onMapReady(@NonNull GoogleMap googleMap) {
         map = googleMap;
 
-        // 默认位置：堪培拉
+        // location：Canberra
         LatLng canberra = new LatLng(-35.2809, 149.1300);
         map.moveCamera(CameraUpdateFactory.newLatLngZoom(canberra, 14));
 
-        // 点击地图：添加/更新红色图钉
+        if ( !listOfBlueMarkerLatin.isEmpty()) {
+
+            for(LatLng place : listOfBlueMarkerLatin)
+           map.addMarker(new MarkerOptions()
+                    .position(place)
+                    .title("Problem")
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+        }
+
+
+
+
+        // click：add/update red marker
         map.setOnMapClickListener(latLng -> {
             if (currentMarker != null) currentMarker.remove();
 
@@ -58,8 +96,33 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
                     .title("Selected Location")
                     .draggable(true));
 
-            // TODO：可添加回调传递选中位置给 Activity，比如：
+            // TODO：add selected location to Activity，such as：
             // ((HomepageActivity)getActivity()).setSelectedLocation(latLng);
         });
+
+        map.setOnInfoWindowClickListener(marker -> {
+            if (marker.getTitle().equals("Selected Location")){
+                latLng = marker.getPosition();
+
+                listOfLatinToRecord.add(latLng);
+
+                double latitude = marker.getPosition().latitude;
+                double longitude = marker.getPosition().longitude;
+                Fragment selectedFragment = new ReportFragment();
+                String title = "Report";
+                requireActivity().setTitle(title);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
+                bottomNavigationView.setSelectedItemId(R.id.nav_report);
+
+               String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
+               locationNow = locationOfPlace;
+               listOfLocationOfPlace.add(locationOfPlace);
+            }
+        });
+
+
+
     }
 }
