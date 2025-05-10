@@ -29,10 +29,10 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 ## Administrative
 
-*Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
+*Instruction: please place the CORRECT link to your firebase repository here https://console.firebase.google.com/project/mygroupassignment-4c3bd/overview  (with comp21006442@gmail.com added as an Editor)*
 
 - Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
-   - Confirm: [ ] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
+   - Confirm: [ x] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
    - Username: comp2100@anu.edu.au	Password: comp2100 [ ] // TODO: check if done
    - Username: comp6442@anu.edu.au	Password: comp6442 [ ] // TODO: check if done
@@ -40,12 +40,12 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID   |  Name  |   Role |
-|:------|:------:|-------:|
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
+| UID        |     Name      |                                                     Role |
+|:-----------|:-------------:|---------------------------------------------------------:|
+| [u7845504] | [Chaofan Huo] | [design the page of report and user page and track page] |
+| [uid]      |    [name]     |                                                   [role] |
+| [uid]      |    [name]     |                                                   [role] |
+| [uid]      |    [name]     |                                                   [role] |
 
 
 ## Summary of Individual Contributions
@@ -135,6 +135,64 @@ Note that the core criteria of contribution is based on `code contribution` (the
 <hr>
 
 ## Code Design and Decisions
+
+#### 1. Google Map Integration in MapFragment
+
+* **Objective**: Allow users to locate and mark public issues on a map for more intuitive reporting.
+* **Implementation**: Used Google Maps API in `MapFragment`.
+* **Key Features**:
+    1. Real-time map display with current location.
+    2. Ability to place and confirm problem markers.
+    3. Enhanced usability through visual location feedback.
+* **Reasons for design**:
+    1. Makes it easier for users to report exact locations of issues.
+    2. Offers a familiar and interactive UI element.
+    3. Helps future maintenance teams identify problem areas on a map.
+
+#### 2. Firebase Integration for Authentication and Data Storage
+
+* **Objective**: Provide login functionality and store reported issues persistently.
+* **Implementation**: Used Firebase Authentication and Firestore in `LoginActivity` and `ReportFragment`.
+* **Key Features**:
+    1. User login using email credentials.
+    2. Store report data (issue type, location, time, user) in Firestore.
+    3. Enable cloud-based real-time database access.
+* **Reasons for design**:
+    1. Reduces server management complexity.
+    2. Ensures secure and scalable data storage.
+    3. Allows cross-device login and data retrieval.
+
+#### 3. Singleton Pattern for User Information
+
+* **Objective**: Store and access user login information globally within the app.
+* **Implementation**: Singleton class in `LoginActivity` or shared helper class.
+* **Reasons for choice**:
+    1. Ensures centralized and consistent user data.
+    2. Prevents duplicate instances and saves memory.
+    3. Simplifies access across fragments.
+
+#### 4. Observer Pattern for Tracking Report Progress
+
+* **Objective**: Monitor and update report resolution status dynamically.
+* **Implementation**: Observer applied in `TrackFragment`.
+* **Reasons for choice**:
+    1. Keeps UI updated when backend status changes.
+    2. Decouples data updates from UI display.
+    3. Supports future scalability for push updates.
+    4. Improves user feedback.
+
+#### 5. Factory Pattern for Report Submission
+
+- **Objective**: Generate report objects of different types dynamically.
+- **Implementation**: `ReportFactory.java`, used in `ReportFragment`.
+- **Reasons for choice**:
+    1. Simplifies creation of  varied issue types.
+    2. Encapsulates object creation logic.
+    3. Facilitates future expansion.
+    4. Promotes cleaner, modular code.
+    5. Reduces UI-side complexity.
+
+
 
 This is an important section of your report and should include all technical decisions made. Well-written justifications will increase your marks for both the report as well as for the relevant parts (e.g., data structure). This includes, for example,
 
@@ -297,10 +355,11 @@ Feature Category: Firebase Integration <br>
 * Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
-- *[Team Meeting 1](link_to_md_file.md)*
-- ...
-- ...
-- [Team Meeting 4](link_to_md_file.md)
+- *[Team Meeting 1](meeting-minutes1.md)*
+- [Team Meeting 2](meeting-minutes2.md)
+- [Team Meeting 3](meeting-minutes3.md)
+- [Team Meeting 4](meeting-minutes4.md)
+
 - ... (Add any descriptions if needed) ...
 
 <hr>
