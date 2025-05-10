@@ -4,7 +4,7 @@ This following is a very simple team meeting template. You should expand it base
 ## Team Meeting [1] - Week [7] - [2025.4.16 1p.m - 2025.4.16 3p.m] (start-end time)
 **Absent:** None
 <br>
-**Lead/scribe:Zihan Tang u7897224** 
+**Lead/scribe:Chaofan Huo u7845504** 
 
 ## Agreed Procedure
 Stand up Procedure:
@@ -55,8 +55,8 @@ Stand up Procedure:
 The following dictates who will scribe in this and the next meeting.
 | Name |
 | :---: |
-| [Chaofan Huo u7845504] |
 | [Zihan Tang u7897224] |
 | [Xinwen Liang u7803101] |
 | [Yixuan Chen u7836366] |
 | [Xiqi Li u8158673] |
+| [Chaofan Huo u7845504] |

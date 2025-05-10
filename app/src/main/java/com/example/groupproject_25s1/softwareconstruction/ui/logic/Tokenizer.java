@@ -22,6 +22,11 @@ public class Tokenizer {
         next();
     }
 
+    public Tokenizer(String text) {
+        buffer = text;
+        next();
+    }
+
 
     public void next() {
 
