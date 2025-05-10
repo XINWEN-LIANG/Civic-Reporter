@@ -41,4 +41,12 @@
 
     <include layout="@layout/user_card" />
 
+    <Button
+        android:layout_width="100dp"
+        android:layout_marginTop="300dp"
+        android:layout_marginLeft="150dp"
+        android:text="Show data page"
+        android:id="@+id/dataPage"
+        android:layout_height="100dp"/>
+
 </androidx.cardview.widget.CardView>

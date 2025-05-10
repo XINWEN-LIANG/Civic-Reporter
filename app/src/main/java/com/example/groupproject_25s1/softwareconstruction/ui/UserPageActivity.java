@@ -3,6 +3,8 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -37,6 +39,17 @@ public class UserPageActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
 
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
+
+
+        Button buttonToDataPage = findViewById(R.id.dataPage);
+        buttonToDataPage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                    Intent intent = new Intent(UserPageActivity.this, DataPageActivity.class);
+                    startActivity(intent);
+            }
+        });
+
 
     }
 

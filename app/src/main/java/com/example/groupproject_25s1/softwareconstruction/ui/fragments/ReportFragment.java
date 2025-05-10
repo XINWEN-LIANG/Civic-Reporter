@@ -11,12 +11,17 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.groupproject_25s1.R;
 import com.example.groupproject_25s1.softwareconstruction.ui.HomepageActivity;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Parser;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Tokenizer;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Word;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
@@ -24,10 +29,14 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -49,6 +58,9 @@ public class ReportFragment extends Fragment {
     private String mParam1;
     private String mParam2;
 
+    public static  HashMap<String, Integer> order = new HashMap<>();
+
+
     private LatLng latLngInReport = MapFragment.latLng;
 
     private BottomNavigationView bottomNavigationView;
@@ -62,12 +74,74 @@ public class ReportFragment extends Fragment {
         // Required empty public constructor
     }
 
-    public String[] address={"Submit Lampbroken"," Submit roadproblem","Submit fitness equipment damage",
+
+    public void changeValue(Word word){
+
+    if (word.getWord() != null) {
+        for (Map.Entry<String, Integer> group : order.entrySet()) {
+            int value = group.getValue();
+            if (group.getKey().contains(word.getString())) {
+                group.setValue(value + 1);
+            }
+        }
+        changeValue(word.getWord());
+    }
+
+    else {
+        for (Map.Entry<String, Integer> group : order.entrySet()) {
+            int value = group.getValue();
+            if (group.getKey().contains(word.getString())) {
+                group.setValue(value + 1);
+            }
+        }
+      }
+    }
+
+    public String bestString(HashMap<String, Integer> map){
+       int best = 0;
+       String bestString = "";
+        for (Map.Entry<String, Integer> group : map.entrySet()) {
+
+                int value = group.getValue();
+                if (value>= best) {
+                    best = value;
+                    bestString = group.getKey();
+                }
+
+        }
+        return bestString;
+
+
+    }
+
+
+
+
+    public String[] address={"Submit lamp broken","Submit road problem","Submit fitness equipment damage",
             "Submit barrier-free facilities damage","Submit public drinking water points damage",
             "Submit fire-fighting facilities","Submit telephone booth damage",
             "Submit pedestrian paths occupied","Submit public green space damage",
             "Submit drainage system blocked","Submit elevator failure","Submit sign damage","Submit bus station damage"};
 
+
+    public void setTheOrder(){
+
+        for (String s : address) {
+            order.put(s, 0);
+        }
+
+    }
+
+
+
+
+    public void reSetOrder(){
+
+        for(Map.Entry<String, Integer> group : order.entrySet()){
+            group.setValue(0);
+        }
+
+    }
 
 
 
@@ -102,6 +176,8 @@ public class ReportFragment extends Fragment {
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
 
+        setTheOrder();
+
     }
 
     @Override
@@ -112,9 +188,57 @@ public class ReportFragment extends Fragment {
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
 
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1, address);
+        Button searchButton = (Button) view.findViewById(R.id.search_button);
+        EditText editText = (EditText) view.findViewById(R.id.search_badge);
+
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1,  new ArrayList<>(Arrays.asList(address)));
         ListView listView = (ListView) view.findViewById(R.id.list_view_problem1);
         listView.setAdapter(adapter);
+
+        searchButton.setOnClickListener(v -> {
+
+         String inputIntent = editText.getText().toString();
+            Tokenizer tokenizer = new Tokenizer(getContext(),inputIntent);
+            Parser parserOfInput = new Parser(tokenizer);
+            Word result = parserOfInput.parseWord();
+            if (result != null) {
+                changeValue(result);
+                HashMap<String, Integer> use = new HashMap<>(order);
+                List<String> saveThing = new ArrayList<>();
+                List<String> saveThing2 = new ArrayList<>();
+                for (Map.Entry<String, Integer> group : use.entrySet()) {
+                    if (group.getValue() == 0){
+                        saveThing2.add(group.getKey());
+                    }
+                }
+                for (String useless : saveThing2){
+                    use.remove(useless);
+                }
+
+                while (!use.isEmpty()) {
+                    String addToList = bestString(use);
+                    saveThing.add(addToList);
+                    if (!addToList.equals("")) {
+                        use.remove(addToList);
+                    }
+                }
+                address = saveThing.toArray(new String[0]);
+
+               adapter.clear();
+               adapter.addAll(saveThing);
+               adapter.notifyDataSetChanged();
+
+                reSetOrder();
+
+
+            }else {
+                Toast.makeText(getContext(), "there is not this type.", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+
+
 
 
         TextView location = (TextView) view.findViewById(R.id.location);
@@ -150,25 +274,86 @@ public class ReportFragment extends Fragment {
 
 
 
+                String inTheList = adapter.getItem(position);
 
 
-
-
-
-
-                switch (position){
-                    case 0:
-                        ProblemProgress lampbroke = new ProblemProgress("lampbroken", R.drawable.lamp);
-                        TrackFragment.listOfProblem.add(lampbroke);
-                        problemToSolved = "Lamp Broken";
-
+                switch (Objects.requireNonNull(inTheList)) {
+                    case "Submit lamp broken": {
+                        ProblemProgress problem = new ProblemProgress("lampbroken", R.drawable.lamp);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "lamp broken";
                         break;
-                    case 1:
-                        ProblemProgress roadbroke = new ProblemProgress("roadbroken", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(roadbroke);
-                        problemToSolved = "Road Broken";
+                    }
+                    case "Submit road problem": {
+                        ProblemProgress problem = new ProblemProgress("roadbroken", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "road broken";
                         break;
+                    }
+                    case "Submit fitness equipment damage": {
+                        ProblemProgress problem = new ProblemProgress("fitness equipment damage", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "fitness equipment damage";
+                        break;
+                    }
+                    case "Submit barrier-free facilities damage": {
+                        ProblemProgress problem = new ProblemProgress("barrier-free facilities damage", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "barrier-free facilities damage";
+                        break;
+                    }
+                    case "Submit public drinking water points damage": {
+                        ProblemProgress problem = new ProblemProgress("public drinking water points damage", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "public drinking water points damage";
+                        break;
+                    }
+                    case "Submit fire-fighting facilities": {
+                        ProblemProgress problem = new ProblemProgress("fire-fighting facilities", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "fire-fighting facilities";
+                        break;
+                    }
+                    case "Submit telephone booth damage": {
+                        ProblemProgress problem = new ProblemProgress("telephone booth damage", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "telephone booth damage";
+                        break;
+                    }
+                    case "Submit pedestrian paths occupied": {
+                        ProblemProgress problem = new ProblemProgress("pedestrian paths occupied", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "pedestrian paths occupied";
+                        break;
+                    }
+                    case "Submit drainage system blocked": {
+                        ProblemProgress problem = new ProblemProgress("drainage system blocked", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "drainage system blocked";
+                        break;
+                    }
+                    case "Submit public green space damage": {
+                        ProblemProgress problem = new ProblemProgress("public green space damage", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "public green space damage";
+                        break;
+                    }
+                    case "Submit elevator failure": {
+                        ProblemProgress problem = new ProblemProgress("elevator failure", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "elevator failure";
+                        break;
+                    }
+                    case "Submit bus station damage": {
+                        ProblemProgress problem = new ProblemProgress("bus station damage", R.drawable.roadproblem);
+                        TrackFragment.listOfProblem.add(problem);
+                        problemToSolved = "bus station damage";
+                        break;
+                    }
                 }
+
+
+
                 bottomNavigationView.setSelectedItemId(R.id.nav_track);
 
                 Map<String, String> dataToSaved = new HashMap<>();
