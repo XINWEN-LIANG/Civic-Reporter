@@ -2,6 +2,7 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.UserSessionManager;
 import com.example.groupproject_25s1.R;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -23,6 +24,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;
+    private UserSessionManager sessionManager;
 
     public static String userName;
 
@@ -30,6 +32,15 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        sessionManager = UserSessionManager.getInstance(this);
+        // 检查用户是否已登录，如果已登录则直接进入主页
+        if (sessionManager.isLoggedIn()) {
+            userName = sessionManager.getCurrentUserEmail(); // 设置全局用户名
+            navigateToHomepage();
+            return; // 避免加载登录界面
+        }
+
         setContentView(R.layout.activity_login);
 
         emailEditText = findViewById(R.id.email);
@@ -85,6 +96,8 @@ public class LoginActivity extends AppCompatActivity {
                         loginButton.setEnabled(true);
 
                         if (task.isSuccessful()) {
+                            // UserSessionManager: keep login status
+                            sessionManager.login(email, password);
                             Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
                             userName = emailEditText.getText().toString().trim();
                             navigateToHomepage();
