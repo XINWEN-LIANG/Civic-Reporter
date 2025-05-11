@@ -20,6 +20,9 @@ import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ListView;
 
@@ -32,6 +35,7 @@ import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProblemPr
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressAdapter;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressAdapterForData;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ReportFragment;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.AVLTree;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -52,6 +56,12 @@ public class DataPageActivity extends AppCompatActivity {
 
        Context context = this;
 
+       AVLTree searchTree = new AVLTree();
+
+       public static List<DocumentSnapshot> searchTime = new ArrayList<>();
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -68,15 +78,57 @@ public class DataPageActivity extends AppCompatActivity {
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
 
 
-        new CountDownTimer(10_000, 10_000) {
-            public void onTick(long millisUntilFinished) {
+
+
+
+        AutoCompleteTextView selectTime = (AutoCompleteTextView) findViewById(R.id.search_badge);
+        Button searchButton = (Button) findViewById(R.id.search_button);
+
+
+        String[] timeForSelect = {"2025-04-29","2025-04-30","2025-05-01","2025-05-02",
+                "2025-05-03", "2025-05-04","2025-05-05","2025-05-06","2025-05-07","2025-05-08","2025-05-09"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, timeForSelect);
+        selectTime.setAdapter(adapter);
+
+        selectTime.setOnClickListener(v -> selectTime.showDropDown());
+        selectTime.setKeyListener(null);
+        selectTime.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String inTheList = adapter.getItem(position);
+                selectTime.setText(inTheList);
+            }
+        });
+
+        searchButton.setOnClickListener(v -> {
+
+            List<DocumentSnapshot> searchResult = new ArrayList<>();
+            String inputTime = selectTime.getText().toString();
+            searchTree.find(inputTime, searchResult);
+            searchTime = searchResult;
+            Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
+            startActivity(intent);
+
+
+        });
+
+
+
+
+
+
+
+
+
+
+
                 List<ProblemProgressForData> listOfProblemOfData = new ArrayList<>();
                 Task<QuerySnapshot> setOfData = ReportFragment.dataBase.collection("dataToSaved").orderBy("Time", Query.Direction.DESCENDING).get();
                 setOfData.addOnSuccessListener(querySnapshot ->
 
                 {
-
                     for (DocumentSnapshot information : querySnapshot) {
+                        searchTree.insert(information);
                         String problemType = information.getString("Problem");
                         String time = information.getString("Time");
                         String location = information.getString("Location");
@@ -90,11 +142,8 @@ public class DataPageActivity extends AppCompatActivity {
                     listView.setAdapter(progressAdapter);
                 });
 
-            }
-            public void onFinish() {
-              start();
-            }
-        }.start();
+
+
     }
 
 

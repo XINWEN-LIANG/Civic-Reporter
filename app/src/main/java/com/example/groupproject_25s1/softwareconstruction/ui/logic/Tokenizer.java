@@ -21,6 +21,10 @@ public class Tokenizer {
         buffer = text;
         next();
     }
+    public Tokenizer(String text) {
+        buffer = text;
+        next();
+    }
 
     public Tokenizer(String text) {
         buffer = text;
