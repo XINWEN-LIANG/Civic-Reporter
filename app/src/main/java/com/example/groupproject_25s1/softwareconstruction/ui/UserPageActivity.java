@@ -3,6 +3,7 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -14,10 +15,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.groupproject_25s1.R;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Objects;
 
 public class UserPageActivity extends AppCompatActivity {
+
+    private Button logoutButton;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,29 +35,29 @@ public class UserPageActivity extends AppCompatActivity {
             return insets;
         });
 
+        mAuth = FirebaseAuth.getInstance();
+
         TextView textView = findViewById(R.id.user_name);
         textView.setText(LoginActivity.userName);
 
         Toolbar toolbar = findViewById(R.id.toolbar_of_usericon);
         setSupportActionBar(toolbar);
-
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
 
+        logoutButton = findViewById(R.id.logoutButton);
+        logoutButton.setOnClickListener(v -> {
+            mAuth.signOut();
+            Intent intent = new Intent(UserPageActivity.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+        });
     }
 
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-
-
-        if (item.getItemId() == android.R.id.home){
-           finish();
+        if (item.getItemId() == android.R.id.home) {
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
     }
-
-
-
-
-
-
 }
