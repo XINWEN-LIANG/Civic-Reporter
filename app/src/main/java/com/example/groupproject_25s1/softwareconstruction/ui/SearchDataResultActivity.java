@@ -48,7 +48,7 @@ public class SearchDataResultActivity extends AppCompatActivity {
 
         List<ProblemProgressForData> listOfProblemOfData = new ArrayList<>();
 
-        for (DocumentSnapshot information : DataPageActivity.searchTime){
+        for (DocumentSnapshot information : DataPageActivity.searchSet){
             String problemType = information.getString("Problem");
             String time = information.getString("Time");
             String location = information.getString("Location");

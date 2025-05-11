@@ -150,27 +150,27 @@ public class AVLTree {
 
 
 
-    public void find(String time, List<DocumentSnapshot> searchResult) {
-
-
-
+    public void find(String time, String problem,List<DocumentSnapshot> searchResult) {
         try {
-            if (time == null) {
+            if (time == null || problem == null) {
                 throw new IllegalArgumentException("Input cannot be null");
             }
 
             if (this.data == null){}
             else if (this.data.getString("Time").substring(0,10).equals(time)) {
-                searchResult.add(this.data);
-                leftNode.find(time, searchResult);
-                rightNode.find(time,searchResult);
+                if (this.data.getString("Problem").equals(problem)) {
+                    searchResult.add(this.data);
+                }
+                leftNode.find(time,problem,searchResult);
+                rightNode.find(time,problem,searchResult);
             } else if (this.isLarger2(time)){
-                leftNode.find(time,searchResult);
+                leftNode.find(time,problem,searchResult);
             }else {
-                rightNode.find(time,searchResult);
+                rightNode.find(time,problem,searchResult);
             }
 
-        }catch (IllegalArgumentException prblem){
+        }catch (IllegalArgumentException prblem2){
+
         }
 
     }
@@ -182,8 +182,6 @@ public class AVLTree {
 
         String timeOfTreeData = thisTreeData.getString("Time");
 
-
-
         String compareOfTree1 = timeOfTreeData.substring(6, 7) + timeOfTreeData.substring(8, 10);
 
         String compareOfInsert2 = time.substring(6,7) + time.substring(8,10);
@@ -194,8 +192,6 @@ public class AVLTree {
         int dataOfInsert = Integer.parseInt(compareOfInsert2);
 
         return dataOfTree > dataOfInsert;
-
-
 
     }
 
@@ -209,21 +205,17 @@ public class AVLTree {
         String timeOfTreeData = thisTreeData.getString("Time");
         String timeToInsert = documentSnapshot.getString("Time");
 
-
         String compareOfTree1 = timeOfTreeData.substring(6, 7) + timeOfTreeData.substring(8, 10) +
                 timeOfTreeData.substring(11, 13) + timeOfTreeData.substring(14, 16) + timeOfTreeData.substring(17, 19);
 
         String compareOfInsert2 = timeToInsert.substring(6,7) + timeToInsert.substring(8,10) +
                 timeToInsert.substring(11,13) + timeToInsert.substring(14,16) +timeToInsert.substring(17,19);
 
-
         int dataOfTree = Integer.parseInt(compareOfTree1);
 
         int dataOfInsert = Integer.parseInt(compareOfInsert2);
 
         return dataOfTree > dataOfInsert;
-
-
 
     }
 

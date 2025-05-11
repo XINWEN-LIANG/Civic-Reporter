@@ -25,6 +25,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -58,7 +59,7 @@ public class DataPageActivity extends AppCompatActivity {
 
        AVLTree searchTree = new AVLTree();
 
-       public static List<DocumentSnapshot> searchTime = new ArrayList<>();
+       public static List<DocumentSnapshot> searchSet = new ArrayList<>();
 
 
 
@@ -80,18 +81,29 @@ public class DataPageActivity extends AppCompatActivity {
 
 
 
-
+        AutoCompleteTextView selectProblem = (AutoCompleteTextView) findViewById(R.id.search_badge2);
         AutoCompleteTextView selectTime = (AutoCompleteTextView) findViewById(R.id.search_badge);
         Button searchButton = (Button) findViewById(R.id.search_button);
 
 
         String[] timeForSelect = {"2025-04-29","2025-04-30","2025-05-01","2025-05-02",
-                "2025-05-03", "2025-05-04","2025-05-05","2025-05-06","2025-05-07","2025-05-08","2025-05-09"};
+                "2025-05-03", "2025-05-04","2025-05-05","2025-05-06","2025-05-07","2025-05-08","2025-05-09","2025-05-10","2025-05-11"};
+
+         String[] type={"lamp broken","road broken","fitness equipment damage",
+                "barrier-free facilities damage","public drinking water points damage",
+                "fire-fighting facilities","telephone booth damage",
+                "pedestrian paths occupied","public green space damage",
+                "drainage system blocked","elevator failure","sign damage","bus station damage"};
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, timeForSelect);
+        ArrayAdapter<String> adapter2 = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, type);
         selectTime.setAdapter(adapter);
+        selectProblem.setAdapter(adapter2);
 
         selectTime.setOnClickListener(v -> selectTime.showDropDown());
         selectTime.setKeyListener(null);
+        selectProblem.setOnClickListener(v -> selectProblem.showDropDown());
+        selectProblem.setKeyListener(null);
         selectTime.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -100,27 +112,30 @@ public class DataPageActivity extends AppCompatActivity {
             }
         });
 
+        selectProblem.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String inTheList = adapter2.getItem(position);
+                selectProblem.setText(inTheList);
+            }
+        });
+
         searchButton.setOnClickListener(v -> {
 
             List<DocumentSnapshot> searchResult = new ArrayList<>();
             String inputTime = selectTime.getText().toString();
-            searchTree.find(inputTime, searchResult);
-            searchTime = searchResult;
-            Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
-            startActivity(intent);
+            String inputProblem = selectProblem.getText().toString();
 
+            if (inputTime != null && inputProblem != null) {
+                searchTree.find(inputTime, inputProblem, searchResult);
+                searchSet = searchResult;
+                Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
+                startActivity(intent);
+            }else {
+                Toast.makeText(context, "Must select problem and time", Toast.LENGTH_SHORT).show();
+            }
 
         });
-
-
-
-
-
-
-
-
-
-
 
                 List<ProblemProgressForData> listOfProblemOfData = new ArrayList<>();
                 Task<QuerySnapshot> setOfData = ReportFragment.dataBase.collection("dataToSaved").orderBy("Time", Query.Direction.DESCENDING).get();
@@ -141,8 +156,6 @@ public class DataPageActivity extends AppCompatActivity {
                     ListView listView = (ListView) findViewById(R.id.list_view_problem3);
                     listView.setAdapter(progressAdapter);
                 });
-
-
 
     }
 
