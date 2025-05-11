@@ -49,6 +49,8 @@
             android:theme="@style/Theme.Groupproject25s1">
 
         </activity>
+        **<activity android:name=".softwareconstruction.ui.RegisterActivity"
+        android:exported="false" />**
     </application>
 
 </manifest>
