@@ -5,11 +5,11 @@ public class Noun extends Word {
 
     public Word word;
 
-    Noun(String noun){
+    public Noun(String noun){
         this.noun = noun;
         this.word = null;
     }
-    Noun(String noun, Word word){
+    public Noun(String noun, Word word){
         this.noun = noun;
         this.word = word;
     }

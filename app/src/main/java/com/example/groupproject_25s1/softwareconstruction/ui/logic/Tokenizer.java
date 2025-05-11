@@ -21,6 +21,10 @@ public class Tokenizer {
         buffer = text;
         next();
     }
+    public Tokenizer(String text) {
+        buffer = text;
+        next();
+    }
 
 
     public void next() {
@@ -52,7 +56,7 @@ public class Tokenizer {
 
           else if (firstWord.equals("drinking")||firstWord.equals("barrier-free")||firstWord.equals("public")
                   ||firstWord.equals("fire-fighting")||firstWord.equals("pedestrian")|| firstWord.equals("green"))
-              currentToken = new Token(firstWord, Token.Type.VERB);
+              currentToken = new Token(firstWord, Token.Type.ATTRIBUTE);
           else {
               throw new Token.IllegalTokenException("token doesn't have type");
           }

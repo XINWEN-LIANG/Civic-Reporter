@@ -6,11 +6,11 @@ public class Attribute extends Word{
 
   public Word word;
 
-  Attribute(String attribute, Word word){
+  public Attribute(String attribute, Word word){
       this.attribute = attribute;
       this.word = word;
   }
-    Attribute(String attribute){
+    public Attribute(String attribute){
         this.attribute = attribute;
         this.word = null;
     }
