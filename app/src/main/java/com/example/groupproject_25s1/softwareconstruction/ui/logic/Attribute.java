@@ -35,6 +35,17 @@ public class Attribute extends Word{
         }
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Attribute)) return false;
+        if (this.getWord() == null){
+            return this.attribute.equals(((Attribute) other).getString());
+        }else {
+            return this.attribute.equals(((Attribute) other).getString()) && this.word.equals(((Attribute) other).getWord());
+        }
+    }
+
 
 
 }

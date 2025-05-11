@@ -59,8 +59,7 @@ Stand up Procedure:
 The following dictates who will scribe in this and the next meeting.
 | Name |
 | :---: |
-| [Chaofan Huo u7845504] |
 | [Zihan Tang u7897224] |
 | [Xinwen Liang u7803101] |
-| [Yixuan Chen u7836366] |
+| [Chaofan Huo u7845504] |
 | [Xiqi Li u8158673] |

@@ -33,6 +33,17 @@ public class Verb extends Word{
         }
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Verb)) return false;
+        if (this.getWord() == null){
+            return this.verb.equals(((Verb) other).getString());
+        }else {
+            return this.verb.equals(((Verb) other).getString()) && this.word.equals(((Verb) other).getWord());
+        }
+    }
+
 
 
 }

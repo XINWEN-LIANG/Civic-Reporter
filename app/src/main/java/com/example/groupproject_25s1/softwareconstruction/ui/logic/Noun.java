@@ -34,6 +34,17 @@ public class Noun extends Word {
         }
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Noun)) return false;
+        if (this.getWord() == null){
+            return this.noun.equals(((Noun) other).getString());
+        }else {
+            return this.noun.equals(((Noun) other).getString()) && this.word.equals(((Noun) other).getWord());
+        }
+    }
+
 
 
 }

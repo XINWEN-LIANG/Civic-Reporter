@@ -4,8 +4,13 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
 import com.example.groupproject_25s1.R;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.AuthResult;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.test.espresso.idling.CountingIdlingResource;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -19,6 +24,8 @@ import android.widget.Toast;
 
 
 public class LoginActivity extends AppCompatActivity {
+
+    public static final CountingIdlingResource authIdle = new CountingIdlingResource("FirebaseAuth");
 
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
@@ -74,6 +81,8 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
+
+
             loginProgressBar.setVisibility(View.VISIBLE);
             loginButton.setEnabled(false);
 
@@ -94,16 +103,11 @@ public class LoginActivity extends AppCompatActivity {
                         }
                     });
 
-
-
-
-
         });
-
 
     }
 
-    private void navigateToHomepage() {
+    public void navigateToHomepage() {
         Intent intent = new Intent(LoginActivity.this, HomepageActivity.class);
         startActivity(intent);
         finish();

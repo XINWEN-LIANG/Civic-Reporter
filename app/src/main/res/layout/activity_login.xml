@@ -25,12 +25,12 @@
         app:layout_constraintEnd_toEndOf="parent"/>
 
     <EditText
-       android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
         android:id="@+id/email"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_width="367dp"
+        android:layout_height="60dp"
+        android:layout_marginLeft="16dp"
         android:layout_marginTop="392dp"
+        android:layout_marginRight="16dp"
         android:hint="@string/prompt_email"
         android:inputType="textEmailAddress"
         android:selectAllOnFocus="true"
@@ -40,12 +40,12 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
         android:id="@+id/password"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_width="366dp"
+        android:layout_height="60dp"
+        android:layout_marginLeft="16dp"
         android:layout_marginTop="16dp"
+        android:layout_marginRight="16dp"
         android:hint="@string/prompt_password"
         android:imeActionLabel="@string/action_sign_in_short"
         android:imeOptions="actionDone"

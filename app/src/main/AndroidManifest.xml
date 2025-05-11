@@ -24,9 +24,6 @@
             android:name=".softwareconstruction.ui.DataPageActivity"
             android:exported="false" />
         <activity
-            android:name=".softwareconstruction.ui.MainActivity"
-            android:exported="false" />
-        <activity
             android:name=".softwareconstruction.ui.UserPageActivity"
             android:exported="false" />
         <activity
