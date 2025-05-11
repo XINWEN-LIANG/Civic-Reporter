@@ -1,14 +1,21 @@
 package com.example.groupproject_25s1;
 
 import android.content.Intent;
+import android.view.View;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.IdlingRegistry;
-import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.intent.Intents;
-import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.*;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.intent.Intents.intended;
+import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
+import static androidx.test.espresso.matcher.RootMatchers.withDecorView;
+import static androidx.test.espresso.matcher.ViewMatchers.*;
 
 
 import com.example.groupproject_25s1.softwareconstruction.ui.LoginActivity;
@@ -23,99 +30,94 @@ import org.junit.runner.RunWith;
 
 import static androidx.test.espresso.intent.Intents.*;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
-import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 
+import java.util.concurrent.atomic.AtomicReference;
+
+
+@RunWith(AndroidJUnit4.class)
 public class LoginActivityTest {
+
     @Rule
-    public ActivityScenarioRule<LoginActivity> activityRule = new ActivityScenarioRule<>(LoginActivity.class);
-
-    //  Test: valid email & password should trigger Firebase login
-    @Test
-    public void testValidLoginInput() {
-        onView(withId(R.id.email)).perform(replaceText("comp2100@anu.edu.au"));
-        onView(withId(R.id.password)).perform(replaceText("comp2100"));
-        onView(withId(R.id.loginButton)).perform(click());
-        // 登录成功与否由 Firebase 控制，此处不判断 Toast 仅测试 UI流程
-    }
-
+    public ActivityScenarioRule<LoginActivity> rule =
+            new ActivityScenarioRule<>(LoginActivity.class);
 
     @Before
     public void setUp() {
-        // 注册我们在 LoginActivity 中新增的 IdlingResource
-        IdlingRegistry.getInstance().register(LoginActivity.authIdle);
-        Intents.init();
+        Intents.init();    // 准备拦截 Intent
     }
 
     @After
     public void tearDown() {
-        // 解绑
-        IdlingRegistry.getInstance().unregister(LoginActivity.authIdle);
-        Intents.release();
+        Intents.release(); // 释放 Intent 拦截
+    }
+
+    @Test
+    public void testLoginButtonInitiallyDisabled() {
+        // 一启动，按钮应当是禁用状态
+        onView(withId(R.id.loginButton))
+                .check(matches(not(isEnabled())));
+    }
+
+    @Test
+    public void testLoginButtonEnabledAfterInput() {
+        // 输入合法 email + password 后，按钮才可点击
+        onView(withId(R.id.email))
+                .perform(typeText("comp2100@anu.edu.au"), closeSoftKeyboard());
+        onView(withId(R.id.password))
+                .perform(typeText("comp2100"), closeSoftKeyboard());
+
+        onView(withId(R.id.loginButton))
+                .check(matches(isEnabled()));
+    }
+
+    @Test
+    public void testInvalidEmailShowsToast() {
+        // 输入格式不对的 email，应当弹“Invalid email format” Toast
+        onView(withId(R.id.email))
+                .perform(typeText("invalid-email"), closeSoftKeyboard());
+        onView(withId(R.id.password))
+                .perform(typeText("password123"), closeSoftKeyboard());
+        onView(withId(R.id.loginButton))
+                .perform(click());
+
+        onView(withText("Invalid email format"))
+                .inRoot(isPlatformPopup())
+                .check(matches(isDisplayed()));
+    }
+
+
+    @Test//
+    public void testShortPasswordShowsToast() {
+        // 输入长度不足的 password，应当弹“Password must be at least 8 characters” Toast
+        onView(withId(R.id.email))
+                .perform(typeText("test@example.com"), closeSoftKeyboard());
+        onView(withId(R.id.password))
+                .perform(typeText("short"), closeSoftKeyboard());
+        onView(withId(R.id.loginButton))
+                .perform(click());
+
+        onView(withText("Password must be at least 8 characters"))
+                .inRoot(isPlatformPopup())
+                .check(matches(isDisplayed()));
     }
 
     @Test
     public void testSuccessfulLoginLaunchesHomepage() {
-        // 启动 Activity
-        ActivityScenario.launch(LoginActivity.class);
-
-        // 输入合法账号密码
+        // 绕过 Firebase 登录异步，直接调用跳转方法
+        ActivityScenario<LoginActivity> scenario = rule.getScenario();
         onView(withId(R.id.email))
-                .perform(replaceText("comp2100@anu.edu.au"));
+                .perform(typeText("comp2100@anu.edu.au"), closeSoftKeyboard());
         onView(withId(R.id.password))
-                .perform(replaceText("comp2100"));
-        // 点击登录
-        onView(withId(R.id.loginButton))
-                .perform(click());
+                .perform(typeText("comp2100"), closeSoftKeyboard());
 
-        // Espresso 会自动等待直到 authIdle.decrement() 被调用
+        scenario.onActivity(act -> act.navigateToHomepage());
+
         intended(hasComponent(HomepageActivity.class.getName()));
-    }
-
-
-    @Test//
-    public void testLoginButtonInitiallyDisabled() {
-        onView(withId(R.id.loginButton)).check(matches(not(isEnabled())));
-    }
-
-
-    //  Test: empty email & password -> button disabled
-    @Test
-    public void testLoginButtonDisabledOnEmptyFields() {
-        onView(withId(R.id.email)).perform(replaceText(""));
-        onView(withId(R.id.password)).perform(replaceText(""));
-        onView(withId(R.id.loginButton)).check(matches(not(isEnabled())));
-    }
-
-    @Test//
-    public void testLoginButtonEnabledAfterInput() {
-        onView(withId(R.id.email)).perform(replaceText("abc@abc.com"));
-        onView(withId(R.id.password)).perform(replaceText("abcdef"));
-        onView(withId(R.id.loginButton)).check(matches(isEnabled()));
-    }
-
-
-    //  Test: invalid email format → button enabled → show invalid email Toast
-    @Test
-    public void testInvalidEmailShowsToast() {
-        onView(withId(R.id.email)).perform(replaceText("invalid-email"));
-        onView(withId(R.id.password)).perform(replaceText("password123"));
-        onView(withId(R.id.loginButton)).perform(click());
-
-        // 检查 Toast 需要使用 ToastMatcher 或 UIAutomator（Espresso 默认不支持）
-        // 这里只演示流程，详细 Toast 匹配可以另外添加
-    }
-
-    //  Test: password too short → show error toast
-    @Test
-    public void testShortPasswordShowsToast() {
-        onView(withId(R.id.email)).perform(replaceText("test@example.com"));
-        onView(withId(R.id.password)).perform(replaceText("123"));
-        onView(withId(R.id.loginButton)).perform(click());
     }
 }

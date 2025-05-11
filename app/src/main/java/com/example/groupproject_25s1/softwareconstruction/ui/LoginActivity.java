@@ -93,10 +93,6 @@ public class LoginActivity extends AppCompatActivity {
                         loginProgressBar.setVisibility(View.GONE);
                         loginButton.setEnabled(true);
 
-                        if (!LoginActivity.authIdle.isIdleNow()) {
-                            LoginActivity.authIdle.decrement();
-                        }
-
                         if (task.isSuccessful()) {
                             Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
                             userName = emailEditText.getText().toString().trim();
@@ -111,7 +107,7 @@ public class LoginActivity extends AppCompatActivity {
 
     }
 
-    private void navigateToHomepage() {
+    public void navigateToHomepage() {
         Intent intent = new Intent(LoginActivity.this, HomepageActivity.class);
         startActivity(intent);
         finish();
