@@ -29,10 +29,10 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 ## Administrative
 
-*Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
+*Instruction: please place the CORRECT link to your firebase repository here https://console.firebase.google.com/project/mygroupassignment-4c3bd/overview  (with comp21006442@gmail.com added as an Editor)*
 
 - Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
-   - Confirm: [ ] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
+   - Confirm: [ x] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
    - Username: comp2100@anu.edu.au	Password: comp2100 [ ] // TODO: check if done
    - Username: comp6442@anu.edu.au	Password: comp6442 [ ] // TODO: check if done
@@ -40,12 +40,12 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID   |  Name  |   Role |
-|:------|:------:|-------:|
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
+| UID        |     Name      |                                                     Role |
+|:-----------|:-------------:|---------------------------------------------------------:|
+| [u7845504] | [Chaofan Huo] | [design the page of report and user page and track page] |
+| []         |    [name]     |                                                   [role] |
+| [uid]      |    [name]     |                                                   [role] |
+| [uid]      |    [name]     |                                                   [role] |
 
 
 ## Summary of Individual Contributions
