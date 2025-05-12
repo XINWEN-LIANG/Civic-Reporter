@@ -84,6 +84,7 @@ public class DataPageActivity extends AppCompatActivity {
         AutoCompleteTextView selectProblem = (AutoCompleteTextView) findViewById(R.id.search_badge2);
         AutoCompleteTextView selectTime = (AutoCompleteTextView) findViewById(R.id.search_badge);
         Button searchButton = (Button) findViewById(R.id.search_button);
+        Button clearButton = (Button) findViewById(R.id.clear_button);
 
 
         String[] timeForSelect = {"2025-04-29","2025-04-30","2025-05-01","2025-05-02",
@@ -120,17 +121,28 @@ public class DataPageActivity extends AppCompatActivity {
             }
         });
 
+
+        clearButton.setOnClickListener(v -> {
+           selectTime.setText("");
+           selectProblem.setText("");
+        });
+
+
         searchButton.setOnClickListener(v -> {
 
             List<DocumentSnapshot> searchResult = new ArrayList<>();
             String inputTime = selectTime.getText().toString();
             String inputProblem = selectProblem.getText().toString();
 
-            if (inputTime != null && inputProblem != null) {
+            if (!(inputTime.isEmpty() || inputProblem.isEmpty())) {
                 searchTree.find(inputTime, inputProblem, searchResult);
                 searchSet = searchResult;
-                Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
-                startActivity(intent);
+                if (searchSet.isEmpty()){
+                    Toast.makeText(context, "We don't this record", Toast.LENGTH_SHORT).show();
+                }else {
+                    Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
+                    startActivity(intent);
+                }
             }else {
                 Toast.makeText(context, "Must select problem and time", Toast.LENGTH_SHORT).show();
             }

@@ -1,6 +1,5 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,7 +10,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
-import com.example.groupproject_25s1.softwareconstruction.ui.ProblemChoose;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;

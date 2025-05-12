@@ -30,62 +30,66 @@ public class ProgressAdapter extends ArrayAdapter<ProblemProgress> {
     }
 
 
-    public View getView(int numberOfposition, View coverView, ViewGroup parent){
+    public View getView(int numberOfposition, View coverView, ViewGroup parent) {
         ProblemProgress list = progresses.get(numberOfposition);
 
 
         View view = LayoutInflater.from(getContext()).inflate(R.layout.problem_card, parent, false);
 
-        String newLocation = MapFragment.listOfLocationOfPlace.get(numberOfposition);
+
+        if (numberOfposition <= MapFragment.listOfLocationOfPlace.size()) {
+            String newLocation = MapFragment.listOfLocationOfPlace.get(numberOfposition);
 
 
-        TextView place = (TextView) view.findViewById(R.id.place);
-        place.setText(newLocation);
+            TextView place = (TextView) view.findViewById(R.id.place);
+            place.setText(newLocation);
 
-        ImageView problemImage = (ImageView) view.findViewById(R.id.problem_image);
-        TextView problemName = (TextView) view.findViewById(R.id.problem_name);
-        problemImage.setImageResource(list.getProblemPictureId());
-        problemName.setText(list.getSort());
-
-
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.progress2);
-        progressBar.setMax(100);
-
-        progressBar.setProgress(list.getSolvedProgress());
+            ImageView problemImage = (ImageView) view.findViewById(R.id.problem_image);
+            TextView problemName = (TextView) view.findViewById(R.id.problem_name);
+            problemImage.setImageResource(list.getProblemPictureId());
+            problemName.setText(list.getSort());
 
 
-           int duration = 20_000;
-           int interval = 100;
+            ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.progress2);
+            progressBar.setMax(100);
 
-           int timeHavePassed = (int) (duration * list.getSolvedProgress() / 100.0);
-
-           new CountDownTimer(duration, interval) {
-               public void onTick(long millisUntilFinished) {
-                   int progress = (int) ((duration - millisUntilFinished + timeHavePassed) * 100 / duration);
-                   progressBar.setProgress(progress);
-                   list.setSolvedProgress(progress);
-               }
-
-               public void onFinish() {
-                   progressBar.setProgress(100);
-                   list.setSolvedProgress(100);
-                   problemName.setText(list.getSort() + "   Solved");
-
-                   if (MapFragment.listOfLatinToRecord != null
-                           && numberOfposition < MapFragment.listOfLatinToRecord.size()) {
-                       MapFragment.listOfBlueMarkerLatin.remove(MapFragment.listOfLatinToRecord.get(numberOfposition));
-                   }
-               }
-           }.start();
+            progressBar.setProgress(list.getSolvedProgress());
 
 
-           if (list.getSolvedProgress() == 100){
-               problemName.setText(list.getSort() + "   Solved");
-           }
+            int duration = 20_000;
+            int interval = 100;
+
+            int timeHavePassed = (int) (duration * list.getSolvedProgress() / 100.0);
+
+            new CountDownTimer(duration, interval) {
+                public void onTick(long millisUntilFinished) {
+                    int progress = (int) ((duration - millisUntilFinished + timeHavePassed) * 100 / duration);
+                    progressBar.setProgress(progress);
+                    list.setSolvedProgress(progress);
+                }
+
+                public void onFinish() {
+                    progressBar.setProgress(100);
+                    list.setSolvedProgress(100);
+                    problemName.setText(list.getSort() + "   Solved");
+
+                    if (MapFragment.listOfLatinToRecord != null
+                            && numberOfposition < MapFragment.listOfLatinToRecord.size()) {
+                        MapFragment.listOfBlueMarkerLatin.remove(MapFragment.listOfLatinToRecord.get(numberOfposition));
+                    }
+                }
+            }.start();
 
 
-        return view;
-    }
+            if (list.getSolvedProgress() == 100) {
+                problemName.setText(list.getSort() + "   Solved");
+            }
+        }
+
+
+            return view;
+        }
+
 
 
 

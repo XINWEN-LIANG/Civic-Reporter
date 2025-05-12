@@ -158,7 +158,7 @@ public class AVLTree {
 
             if (this.data == null){}
             else if (this.data.getString("Time").substring(0,10).equals(time)) {
-                if (this.data.getString("Problem").equals(problem)) {
+                if (this.data.getString("Problem").toLowerCase().equals(problem)) {
                     searchResult.add(this.data);
                 }
                 leftNode.find(time,problem,searchResult);
