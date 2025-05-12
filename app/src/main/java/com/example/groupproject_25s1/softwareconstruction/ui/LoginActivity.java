@@ -2,7 +2,9 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.UserSessionManager;
 import com.example.groupproject_25s1.R;
+import com.google.firebase.auth.FirebaseAuth;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
@@ -14,6 +16,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 
@@ -22,21 +25,32 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;
+    private UserSessionManager sessionManager;
+
+    public static String userName;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        sessionManager = UserSessionManager.getInstance(this);
+        // 检查用户是否已登录，如果已登录则直接进入主页
+        if (sessionManager.isLoggedIn()) {
+            userName = sessionManager.getCurrentUserEmail(); // 设置全局用户名
+            navigateToHomepage();
+            return; // 避免加载登录界面
+        }
+
         setContentView(R.layout.activity_login);
 
         emailEditText = findViewById(R.id.email);
         passwordEditText = findViewById(R.id.password);
         loginButton = findViewById(R.id.loginButton);
         loginProgressBar = findViewById(R.id.loading);
-
+        registerTextView = findViewById(R.id.registerTextView);
         loginButton.setEnabled(false);
 
-        // Listen for changes in the two input fields and automatically control the button state
         TextWatcher textWatcher = new TextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -57,7 +71,7 @@ public class LoginActivity extends AppCompatActivity {
             String password = passwordEditText.getText().toString().trim();
 
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(LoginActivity.this, "email & password", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, "Email & password cannot be empty", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -67,27 +81,40 @@ public class LoginActivity extends AppCompatActivity {
             }
 
             if (!LoginManager.isValidPassword(password)) {
-                Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Password must be at least 8 characters", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             loginProgressBar.setVisibility(View.VISIBLE);
             loginButton.setEnabled(false);
 
+            FirebaseAuth mAuth = FirebaseAuth.getInstance();
+            mAuth.signInWithEmailAndPassword(email, password)
+                    .addOnCompleteListener(task -> {
+                        loginProgressBar.setVisibility(View.GONE);
+                        loginButton.setEnabled(true);
 
-            new android.os.Handler().postDelayed(() -> {
-                boolean success = LoginManager.authenticate(this, email, password);
+                        if (task.isSuccessful()) {
+                            // UserSessionManager: keep login status
+                            sessionManager.login(email, password);
+                            Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+                            userName = emailEditText.getText().toString().trim();
+                            navigateToHomepage();
+                        } else {
+                            Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
+                            Log.e("Login", "Login failed", task.getException());
+                        }
+                    });
+        });
 
-                if (success) {
-                    Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
-                    navigateToHomepage();
-                } else {
-                    Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
-                }
-
-                loginProgressBar.setVisibility(View.GONE);
-                loginButton.setEnabled(true);
-            }, 2000);
+        // Set OnClickListener for the register TextView
+        registerTextView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Create Intent to start RegisterActivity
+                Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+                startActivity(intent); // Start RegisterActivity
+            }
         });
     }
 
