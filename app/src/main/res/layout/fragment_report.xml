@@ -6,11 +6,31 @@
     android:layout_height="match_parent"
     android:background="?android:attr/selectableItemBackground"
     tools:context=".softwareconstruction.ui.fragments.ReportFragment">
+
+
+    <EditText
+        app:layout_constraintTop_toTopOf="parent"
+        android:id="@+id/search_badge"
+        android:layout_width="match_parent"
+        android:hint="Search"
+        android:drawableLeft="@drawable/search_icon"
+        android:layout_marginEnd="80dp"
+        android:layout_height="50dp"/>
+
+    <Button
+        android:id="@+id/search_button"
+        app:layout_constraintStart_toEndOf="@+id/search_badge"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="Go"
+        android:layout_width="70dp"
+        android:layout_height="40dp"/>
+
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/location"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf ="@id/search_badge" />
 
     <ListView
         android:id="@+id/list_view_problem1"
