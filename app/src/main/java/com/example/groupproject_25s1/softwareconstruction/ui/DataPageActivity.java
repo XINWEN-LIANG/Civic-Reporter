@@ -137,26 +137,74 @@ public class DataPageActivity extends AppCompatActivity {
 
         });
 
+
+
+        Task<QuerySnapshot> setOfData = ReportFragment.dataBase.collection("dataToSaved").orderBy("Time", Query.Direction.DESCENDING).get();
+        setOfData.addOnSuccessListener(querySnapshot ->{
+            for (DocumentSnapshot information : querySnapshot) {
+                searchTree.insert(information);
+            }
+
+        });
+
+
+        new CountDownTimer(10_000, 10_000) {
+            public void onTick(long millisUntilFinished) {
                 List<ProblemProgressForData> listOfProblemOfData = new ArrayList<>();
                 Task<QuerySnapshot> setOfData = ReportFragment.dataBase.collection("dataToSaved").orderBy("Time", Query.Direction.DESCENDING).get();
                 setOfData.addOnSuccessListener(querySnapshot ->
-
                 {
                     for (DocumentSnapshot information : querySnapshot) {
-                        searchTree.insert(information);
-                        String problemType = information.getString("Problem");
+                        String problemType2 = information.getString("Problem");
+                        String problemType = problemType2.toLowerCase();
                         String time = information.getString("Time");
                         String location = information.getString("Location");
-                        ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.roadproblem);
-                        listOfProblemOfData.add(problem);
+                        if (problemType.equals("lamp broken")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.lamp_broken);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("road broken")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.road_problem);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("fitness equipment damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.fitness_equipment_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("barrier-free facilities damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.barrier_free_facilities_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("public drinking water points damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.public_drinking_water_points_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("pedestrian paths occupied")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.pedestrian_paths_occupied);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("public green space damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.public_green_space_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("drainage system blocked")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.drainage_system_blocked);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("elevator failure")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.escalator_failure);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("sign damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.sign_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("bus station damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }
+
                     }
-
-
                     ProgressAdapterForData progressAdapter = new ProgressAdapterForData(context, listOfProblemOfData);
                     ListView listView = (ListView) findViewById(R.id.list_view_problem3);
                     listView.setAdapter(progressAdapter);
                 });
-
+            }
+            @Override
+            public void onFinish() {
+                start();
+            }
+        }.start();
     }
 
 

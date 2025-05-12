@@ -279,73 +279,73 @@ public class ReportFragment extends Fragment {
 
                 switch (Objects.requireNonNull(inTheList)) {
                     case "Submit lamp broken": {
-                        ProblemProgress problem = new ProblemProgress("lampbroken", R.drawable.lamp);
+                        ProblemProgress problem = new ProblemProgress("lampbroken", R.drawable.lamp_broken);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "lamp broken";
                         break;
                     }
                     case "Submit road problem": {
-                        ProblemProgress problem = new ProblemProgress("roadbroken", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("roadbroken", R.drawable.road_problem);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "road broken";
                         break;
                     }
                     case "Submit fitness equipment damage": {
-                        ProblemProgress problem = new ProblemProgress("fitness equipment damage", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("fitness equipment damage", R.drawable.fitness_equipment_damage);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "fitness equipment damage";
                         break;
                     }
                     case "Submit barrier-free facilities damage": {
-                        ProblemProgress problem = new ProblemProgress("barrier-free facilities damage", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("barrier-free facilities damage", R.drawable.barrier_free_facilities_damage);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "barrier-free facilities damage";
                         break;
                     }
                     case "Submit public drinking water points damage": {
-                        ProblemProgress problem = new ProblemProgress("public drinking water points damage", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("public drinking water points damage", R.drawable.public_drinking_water_points_damage);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "public drinking water points damage";
                         break;
                     }
                     case "Submit fire-fighting facilities": {
-                        ProblemProgress problem = new ProblemProgress("fire-fighting facilities", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("fire-fighting facilities", R.drawable.fire_fighting_facilities);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "fire-fighting facilities";
                         break;
                     }
                     case "Submit telephone booth damage": {
-                        ProblemProgress problem = new ProblemProgress("telephone booth damage", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("telephone booth damage", R.drawable.telephone_booth_damage);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "telephone booth damage";
                         break;
                     }
                     case "Submit pedestrian paths occupied": {
-                        ProblemProgress problem = new ProblemProgress("pedestrian paths occupied", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("pedestrian paths occupied", R.drawable.pedestrian_paths_occupied);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "pedestrian paths occupied";
                         break;
                     }
                     case "Submit drainage system blocked": {
-                        ProblemProgress problem = new ProblemProgress("drainage system blocked", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("drainage system blocked", R.drawable.drainage_system_blocked);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "drainage system blocked";
                         break;
                     }
                     case "Submit public green space damage": {
-                        ProblemProgress problem = new ProblemProgress("public green space damage", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("public green space damage", R.drawable.public_green_space_damage);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "public green space damage";
                         break;
                     }
                     case "Submit elevator failure": {
-                        ProblemProgress problem = new ProblemProgress("elevator failure", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("elevator failure", R.drawable.escalator_failure);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "elevator failure";
                         break;
                     }
                     case "Submit bus station damage": {
-                        ProblemProgress problem = new ProblemProgress("bus station damage", R.drawable.roadproblem);
+                        ProblemProgress problem = new ProblemProgress("bus station damage", R.drawable.bus_station_damage);
                         TrackFragment.listOfProblem.add(problem);
                         problemToSolved = "bus station damage";
                         break;
