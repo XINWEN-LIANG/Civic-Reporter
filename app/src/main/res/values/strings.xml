@@ -13,6 +13,7 @@
     <string name="map">Map</string>
     <string name="report">Report</string>
     <string name="track">Track</string>
+    <string name="logout">logout</string>
 
 
 </resources>

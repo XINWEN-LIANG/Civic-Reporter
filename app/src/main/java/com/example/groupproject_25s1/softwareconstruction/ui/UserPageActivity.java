@@ -16,10 +16,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.groupproject_25s1.R;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Objects;
 
 public class UserPageActivity extends AppCompatActivity {
+
+    private Button logoutButton;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,12 +36,13 @@ public class UserPageActivity extends AppCompatActivity {
             return insets;
         });
 
+        mAuth = FirebaseAuth.getInstance();
+
         TextView textView = findViewById(R.id.user_name);
         textView.setText(LoginActivity.userName);
 
         Toolbar toolbar = findViewById(R.id.toolbar_of_usericon);
         setSupportActionBar(toolbar);
-
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
 
 
@@ -54,18 +59,10 @@ public class UserPageActivity extends AppCompatActivity {
     }
 
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-
-
-        if (item.getItemId() == android.R.id.home){
-           finish();
+        if (item.getItemId() == android.R.id.home) {
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
     }
-
-
-
-
-
-
 }

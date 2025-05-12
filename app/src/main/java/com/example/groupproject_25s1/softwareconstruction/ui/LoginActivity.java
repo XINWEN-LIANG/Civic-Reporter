@@ -16,6 +16,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 
@@ -47,10 +48,9 @@ public class LoginActivity extends AppCompatActivity {
         passwordEditText = findViewById(R.id.password);
         loginButton = findViewById(R.id.loginButton);
         loginProgressBar = findViewById(R.id.loading);
-
+        registerTextView = findViewById(R.id.registerTextView);
         loginButton.setEnabled(false);
 
-        // Listen for changes in the two input fields and automatically control the button state
         TextWatcher textWatcher = new TextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -71,7 +71,7 @@ public class LoginActivity extends AppCompatActivity {
             String password = passwordEditText.getText().toString().trim();
 
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(LoginActivity.this, "email & password", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, "Email & password cannot be empty", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -87,7 +87,6 @@ public class LoginActivity extends AppCompatActivity {
 
             loginProgressBar.setVisibility(View.VISIBLE);
             loginButton.setEnabled(false);
-
 
             FirebaseAuth mAuth = FirebaseAuth.getInstance();
             mAuth.signInWithEmailAndPassword(email, password)
@@ -106,14 +105,17 @@ public class LoginActivity extends AppCompatActivity {
                             Log.e("Login", "Login failed", task.getException());
                         }
                     });
-
-
-
-
-
         });
 
-
+        // Set OnClickListener for the register TextView
+        registerTextView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Create Intent to start RegisterActivity
+                Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+                startActivity(intent); // Start RegisterActivity
+            }
+        });
     }
 
     private void navigateToHomepage() {
