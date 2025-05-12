@@ -34,7 +34,7 @@ public class TrackFragment extends Fragment {
 
     public static List<ProblemProgress> listOfProblem = new ArrayList<>();
 
-
+    public static ProgressAdapter progressAdapter;
 
     public TrackFragment() {
         // Required empty public constructor
@@ -78,7 +78,7 @@ public class TrackFragment extends Fragment {
 
 
 
-        ProgressAdapter progressAdapter = new ProgressAdapter(requireContext(), listOfProblem);
+        progressAdapter = new ProgressAdapter(requireContext(), listOfProblem);
         ListView listView = (ListView) view.findViewById(R.id.list_view_problem2);
         listView.setAdapter(progressAdapter);
 
