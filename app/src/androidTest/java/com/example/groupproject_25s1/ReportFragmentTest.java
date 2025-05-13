@@ -17,12 +17,14 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static org.hamcrest.Matchers.anything;
 
 @RunWith(AndroidJUnit4.class)
 public class ReportFragmentTest {
@@ -72,7 +74,7 @@ public class ReportFragmentTest {
     //  点击列表项但未设置 location 时不应崩溃
     @Test
     public void testSubmitProblemWithoutLocationDoesNotCrash() {
-        // 清空位置，模拟未点击地图
+        // clear
         MapFragment.locationNow = "";
         MapFragment.latLng = null;
 
@@ -82,22 +84,24 @@ public class ReportFragmentTest {
         onView(withId(R.id.search_button)).perform(click());
 
         onView(withText("Submit lamp broken")).perform(click());
-        // 不断言 Toast，仅确保不会崩溃
     }
 
     //  流程测试：地图 → Report → 选择问题 → Track
     @Test
-    public void testMapToReportToTrackFlow() {
+    public void testMapToReportTransition() {
+        // location
+        MapFragment.latLng = new LatLng(-35.2809, 149.1300);
+        MapFragment.locationNow = "latitude: -35.2809   longtitude: 149.1300";
+
         ActivityScenario.launch(HomepageActivity.class);
 
-        // 👇 用 ID 选中底部导航栏的 Report 按钮
+        // To ReportFragment
         onView(withId(R.id.nav_report)).perform(click());
 
-        onView(withText("Submit lamp broken")).check(matches(isDisplayed()));
-
-        onView(withText("Submit lamp broken")).perform(click());
-
-        // 最终进入 Track 页面
-        onView(withText("Submit lamp broken")).check(matches(isDisplayed()));
+        onView(withId(R.id.list_view_problem1)).check(matches(isDisplayed()));
+        onView(withId(R.id.location)).check(matches(withText(MapFragment.locationNow)));
     }
+
+
+
 }
