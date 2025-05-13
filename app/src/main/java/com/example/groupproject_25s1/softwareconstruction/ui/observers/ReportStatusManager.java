@@ -58,10 +58,4 @@ public class ReportStatusManager {
             observer.onReportSubmitted(report);
         }
     }
-
-    public void notifyReportStatusChanged(MunicipalReport report, String oldStatus, String newStatus) {
-        for (ReportStatusObserver observer : observers) {
-            observer.onReportStatusChanged(report, oldStatus, newStatus);
-        }
-    }
 }

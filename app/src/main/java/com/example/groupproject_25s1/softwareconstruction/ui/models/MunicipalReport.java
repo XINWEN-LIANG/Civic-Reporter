@@ -63,10 +63,6 @@ public abstract class MunicipalReport {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
     public String getTitle() {
         return title;
     }

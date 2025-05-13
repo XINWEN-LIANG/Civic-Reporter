@@ -32,6 +32,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;
+    private TextView registerTextView;
     private UserSessionManager sessionManager;
 
     public static String userName;

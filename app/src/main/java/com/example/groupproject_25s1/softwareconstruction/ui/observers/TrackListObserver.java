@@ -19,8 +19,8 @@ public class TrackListObserver implements ReportStatusObserver {
                 problem.setSolvedProgress(progressValue);
 
                 // 记录状态变化
-                Log.d(TAG, "The issue status has been updated:" + problem.getSort() +
-                        "Progress value:" + progressValue);
+                Log.d(TAG, "问题状态已更新: " + problem.getSort() +
+                        " 进度值: " + progressValue);
                 break;
             }
         }
@@ -44,18 +44,18 @@ public class TrackListObserver implements ReportStatusObserver {
         TrackFragment.listOfProblem.add(problem);
 
         // 记录新问题添加
-        Log.d(TAG, "New issue has been added:" + problem.getSort());
+        Log.d(TAG, "新问题已添加: " + problem.getSort());
     }
 
     // 辅助方法：根据状态字符串获取对应的进度值
     private int getProgressValueFromStatus(String status) {
         switch (status) {
-            case "Submitted": return 0;
-            case "Received": return 25;
-            case "Processing": return 50;
-            case "Resolved": return 75;
-            case "Closed": return 100;
-            case "Already rejected": return -1;
+            case "已提交": return 0;
+            case "已接收": return 25;
+            case "处理中": return 50;
+            case "已解决": return 75;
+            case "已关闭": return 100;
+            case "已拒绝": return -1;
             default: return 0;
         }
     }

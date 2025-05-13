@@ -1,5 +1,5 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
-import android.content.Context;
+
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -38,15 +38,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-import com.example.groupproject_25s1.softwareconstruction.ui.factories.ReportFactory;
-import com.example.groupproject_25s1.softwareconstruction.ui.factories.ReportFactoryProducer;
-import com.example.groupproject_25s1.softwareconstruction.ui.logic.UserSessionManager;
-import com.example.groupproject_25s1.softwareconstruction.ui.models.MunicipalReport;
-import com.example.groupproject_25s1.softwareconstruction.ui.models.ReportTypeConfig;
-import com.example.groupproject_25s1.softwareconstruction.ui.observers.NotificationObserver;
-import com.example.groupproject_25s1.softwareconstruction.ui.observers.ReportStatusManager;
-import com.example.groupproject_25s1.softwareconstruction.ui.observers.TrackListObserver;
-
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -76,9 +67,6 @@ public class ReportFragment extends Fragment {
 
 
     public static FirebaseFirestore dataBase = FirebaseFirestore.getInstance();
-
-    private ReportStatusManager reportStatusManager;
-    private UserSessionManager userSessionManager;
 
 
 
@@ -182,38 +170,14 @@ public class ReportFragment extends Fragment {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        try {
-            super.onCreate(savedInstanceState);
-            if (getArguments() != null) {
-                mParam1 = getArguments().getString(ARG_PARAM1);
-                mParam2 = getArguments().getString(ARG_PARAM2);
-            }
-
-            // 检查位置信息
-            if (MapFragment.latLng == null) {
-                Log.e("ReportFragment", "位置信息为空");
-                // 可以在这里处理位置为空的情况
-            } else {
-                latLngInReport = MapFragment.latLng;
-                Log.d("ReportFragment", "获取位置: " + latLngInReport);
-            }
-
-            setTheOrder();
-
-            // 安全地初始化单例对象
-            try {
-                reportStatusManager = ReportStatusManager.getInstance(requireContext());
-                userSessionManager = UserSessionManager.getInstance(requireContext());
-
-                // 注册观察者
-                reportStatusManager.addObserver(new NotificationObserver(requireContext()));
-                reportStatusManager.addObserver(new TrackListObserver());
-            } catch (Exception e) {
-                Log.e("ReportFragment", "初始化单例对象时出错", e);
-            }
-        } catch (Exception e) {
-            Log.e("ReportFragment", "onCreate方法中出错", e);
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            mParam1 = getArguments().getString(ARG_PARAM1);
+            mParam2 = getArguments().getString(ARG_PARAM2);
         }
+
+        setTheOrder();
+
     }
 
     @Override
@@ -292,20 +256,27 @@ public class ReportFragment extends Fragment {
                         .replace(R.id.fragment_container, selectedFragment)
                         .commit();
 
-                Marker marker = MapFragment.map.addMarker(new MarkerOptions()
+
+               Marker marker = MapFragment.map.addMarker(new MarkerOptions()
                         .position(latLngInReport)
                         .title("Problem")
                         .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
 
-                MapFragment.listOfBlueMarkerLatin.add(latLngInReport);
+
+               LatLng latLngToAdd = latLngInReport;
+
+               MapFragment.listOfBlueMarkerLatin.add(latLngToAdd);
+
 
                 String problemToSolved = "problem";
                 String timeToSolved = getCurrentTime();
                 String locationToSolved = MapFragment.locationNow;
 
+
+
                 String inTheList = adapter.getItem(position);
 
-                // 原始switch语句处理不同的问题类型和图片
+
                 switch (Objects.requireNonNull(inTheList)) {
                     case "Submit lamp broken": {
                         ProblemProgress problem = new ProblemProgress("lampbroken", R.drawable.lamp);
@@ -381,48 +352,18 @@ public class ReportFragment extends Fragment {
                     }
                 }
 
-                // 使用工厂模式创建报告对象
-                ReportFactory factory = ReportFactoryProducer.getFactory(inTheList);
-                if (factory != null) {
-                    // 获取当前用户
-                    String userEmail = userSessionManager.isLoggedIn() ?
-                            userSessionManager.getCurrentUserEmail() : "anonymous";
 
-                    // 创建报告
-                    MunicipalReport report = factory.createReport(
-                            inTheList,
-                            latLngInReport,
-                            locationToSolved,
-                            userEmail
-                    );
 
-                    // 保存到Firebase
-                    report.saveToFirebase(dataBase, new MunicipalReport.ReportCallback() {
-                        @Override
-                        public void onSuccess(String reportId) {
-                            // 通知观察者
-                            reportStatusManager.notifyReportSubmitted(report);
-                            // 已在上面处理了UI更新，这里不需要重复
-                        }
-
-                        @Override
-                        public void onFailure(String errorMessage) {
-                            // 报告失败时显示错误信息
-                            Toast.makeText(requireContext(), "Report submission error: " + errorMessage, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                }
-
-                // 保留原有底部导航和UI更新
                 bottomNavigationView.setSelectedItemId(R.id.nav_track);
 
-                // 保留原有Firebase数据保存
                 Map<String, String> dataToSaved = new HashMap<>();
                 dataToSaved.put("Time", timeToSolved);
                 dataToSaved.put("Location", locationToSolved);
                 dataToSaved.put("Problem", problemToSolved);
 
+
                 dataBase.collection("dataToSaved").add(dataToSaved);
+
 
                 dataBase.collection("dataToSaved")
                         .get()
@@ -432,80 +373,14 @@ public class ReportFragment extends Fragment {
                             }
                         });
 
+
+
+
                 Toast.makeText(requireContext(), "You submit successfully", Toast.LENGTH_SHORT).show();
             }
         });
         return view;
     }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-
-        // 检查已提交问题的状态更新
-        checkForStatusUpdates();
-    }
-
-    // 添加检查状态更新的方法
-    private void checkForStatusUpdates() {
-        // 确保用户已登录
-        if (!userSessionManager.isLoggedIn()) {
-            return;
-        }
-
-        // 查询Firebase中的报告
-        dataBase.collection("reports")
-                .whereEqualTo("reporterEmail", userSessionManager.getCurrentUserEmail())
-                .get()
-                .addOnSuccessListener(querySnapshot -> {
-                    for (DocumentSnapshot document : querySnapshot.getDocuments()) {
-                        String reportId = document.getId();
-                        String currentStatus = document.getString("status");
-                        String reportType = document.getString("type");
-
-                        // 如果status为null，跳过此文档
-                        if (currentStatus == null || reportType == null) {
-                            continue;
-                        }
-
-                        // 检查本地存储的上一次状态
-                        android.content.SharedPreferences prefs = requireContext().getSharedPreferences(
-                                "report_status_prefs", Context.MODE_PRIVATE);
-                        String lastStatus = prefs.getString("status_" + reportId, "");
-
-                        // 如果状态发生变化，通知用户
-                        if (!lastStatus.isEmpty() && !lastStatus.equals(currentStatus)) {
-                            // 创建一个临时报告对象
-                            String title = document.getString("title");
-                            Double lat = document.getDouble("latitude");
-                            Double lng = document.getDouble("longitude");
-                            String location = document.getString("locationAddress");
-
-                            // 确保所有必要字段都存在
-                            if (title != null && lat != null && lng != null && location != null) {
-                                // 使用工厂创建报告对象
-                                ReportFactory factory = ReportFactoryProducer.getFactory("Submit " + reportType);
-                                if (factory != null) {
-                                    MunicipalReport report = factory.createReport(
-                                            title, new LatLng(lat, lng), location,
-                                            userSessionManager.getCurrentUserEmail());
-                                    report.setId(reportId);
-
-                                    // 通知状态改变
-                                    reportStatusManager.notifyReportStatusChanged(report, lastStatus, currentStatus);
-                                }
-                            }
-                        }
-
-                        // 更新本地存储的状态
-                        android.content.SharedPreferences.Editor editor = prefs.edit();
-                        editor.putString("status_" + reportId, currentStatus);
-                        editor.apply();
-                    }
-                });
-    }
-
-
 
 
 
