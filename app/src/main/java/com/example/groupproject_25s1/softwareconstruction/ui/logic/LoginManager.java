@@ -1,6 +1,7 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.logic;
 
 import android.content.Context;
+import androidx.annotation.Nullable;
 import android.util.Patterns;
 
 import java.io.BufferedReader;
@@ -12,7 +13,6 @@ public class LoginManager {
 
     private static HashMap<String, String> userMap = new HashMap<>();
 
-    //
     public static void loadUsersFromFile(Context context) {
         if (!userMap.isEmpty()) return;
 
