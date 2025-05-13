@@ -9,7 +9,7 @@ public class UserSessionManager {
 
     // 用户会话数据
     private String currentUserEmail = null;
-    private final Context applicationContext;
+    private Context applicationContext;
     private static final String PREF_NAME = "UserSessionPref";
     private static final String KEY_IS_LOGGED_IN = "isLoggedIn";
     private static final String KEY_USER_EMAIL = "userEmail";
@@ -59,6 +59,12 @@ public class UserSessionManager {
             return true;
         }
         return false;
+    }
+
+    // 直接设置用户登录状态（用于Firebase验证后使用）
+    public void setLoggedIn(String email) {
+        currentUserEmail = email;
+        saveUserSession();
     }
 
     // 用户注销
