@@ -13,7 +13,7 @@
         android:id="@+id/toolbar_of_usericon"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
+        android:background="#1976D2"
         app:title="Home"
         app:titleTextColor="@android:color/white"/>
 

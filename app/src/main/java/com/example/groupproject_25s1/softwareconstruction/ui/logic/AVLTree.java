@@ -105,14 +105,11 @@ public class AVLTree {
         AVLTree newParent = this.rightNode;
         AVLTree newRightOfCurrent = newParent.leftNode;
         if (newParent != null) {
-
            DocumentSnapshot saved = this.data;
            AVLTree savedLeftTree = this.leftNode;
             this.data = rightNode.data;
             this.rightNode = rightNode.rightNode;
             this.leftNode = new AVLTree(saved, savedLeftTree, newRightOfCurrent);
-
-
         }
     }
 
@@ -121,14 +118,11 @@ public class AVLTree {
         AVLTree newParent = this.leftNode;
         AVLTree newLeftCurrent = newParent.rightNode;
         if (newParent != null) {
-
             DocumentSnapshot saved = this.data;
             AVLTree savedRightTree = this.rightNode;
             this.data = leftNode.data;
             this.leftNode = leftNode.leftNode;
             this.rightNode = new AVLTree(saved, newLeftCurrent, savedRightTree);
-
-
         }
     }
 

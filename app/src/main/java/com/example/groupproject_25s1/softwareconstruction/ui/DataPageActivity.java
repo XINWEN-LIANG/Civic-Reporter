@@ -94,7 +94,12 @@ public class DataPageActivity extends AppCompatActivity {
                 "barrier-free facilities damage","public drinking water points damage",
                 "fire-fighting facilities","telephone booth damage",
                 "pedestrian paths occupied","public green space damage",
-                "drainage system blocked","elevator failure","sign damage","bus station damage"};
+                "drainage system blocked","elevator failure","sign damage","bus station damage",
+                 "animal waste not cleaned up","public surveillance damage","emergency button damage",
+                 "vegetation need pruning","water pollution","sidewalk damage",
+                 "public WIFI damage","heating damage","electricity support damage","handrail damage",
+                 "traffic light damage", "littering","public toilet problem","urban noise",
+                 "disable equipment damage"};
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, timeForSelect);
         ArrayAdapter<String> adapter2 = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, type);
@@ -204,8 +209,52 @@ public class DataPageActivity extends AppCompatActivity {
                         } else if (problemType.equals("bus station damage")) {
                             ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
                             listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("animal waste not cleaned up")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("public surveillance damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("emergency button damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("vegetation need pruning")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("water pollution")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("sidewalk damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("public wifi damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("heating damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("electricity support damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("handrail damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("traffic light damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("littering")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("public toilet problem")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("urban noise")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("disable equipment damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
                         }
-
                     }
                     ProgressAdapterForData progressAdapter = new ProgressAdapterForData(context, listOfProblemOfData);
                     ListView listView = (ListView) findViewById(R.id.list_view_problem3);

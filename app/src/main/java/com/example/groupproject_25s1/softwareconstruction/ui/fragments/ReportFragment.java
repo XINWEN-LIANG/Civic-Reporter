@@ -121,7 +121,12 @@ public class ReportFragment extends Fragment {
             "Submit barrier-free facilities damage","Submit public drinking water points damage",
             "Submit fire-fighting facilities","Submit telephone booth damage",
             "Submit pedestrian paths occupied","Submit public green space damage",
-            "Submit drainage system blocked","Submit elevator failure","Submit sign damage","Submit bus station damage"};
+            "Submit drainage system blocked","Submit elevator failure","Submit sign damage","Submit bus station damage",
+            "Submit animal waste not cleaned up","Submit public surveillance damage","Submit emergency button damage",
+            "Submit vegetation need pruning","Submit water pollution","Submit sidewalk damage",
+            "Submit public wifi damage","Submit heating damage","Submit electricity support damage","Submit handrail damage",
+            "Submit traffic light damage", "Submit littering","Submit public toilet problem","Submit urban noise",
+            "Submit disable equipment damage"};
 
 
     public void setTheOrder(){
@@ -355,6 +360,129 @@ public class ReportFragment extends Fragment {
                             problemToSolved = "bus station damage";
                             break;
                         }
+
+
+
+
+                        case "Submit littering": {
+                            ProblemProgress problem = new ProblemProgress("littering", R.drawable.literring);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "littering";
+                            break;
+                        }
+
+
+                        case "Submit public toilet problem": {
+                            ProblemProgress problem = new ProblemProgress("public toilet problem", R.drawable.public_toilet_problem);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "public toilet problem";
+                            break;
+                        }
+
+                        case "Submit urban noise": {
+                            ProblemProgress problem = new ProblemProgress("urban noise", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "urban noise";
+                            break;
+                        }
+
+                        case "Submit disable equipment damage": {
+                            ProblemProgress problem = new ProblemProgress("disable equipment damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "disable equipment damage";
+                            break;
+                        }
+
+                        case "Submit heating damage": {
+                            ProblemProgress problem = new ProblemProgress("heating damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "heating damage";
+                            break;
+                        }
+
+                        case "Submit electricity support damage": {
+                            ProblemProgress problem = new ProblemProgress("electricity support damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "electricity support damage";
+                            break;
+                        }
+
+                        case "Submit handrail damage": {
+                            ProblemProgress problem = new ProblemProgress("handrail damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "handrail damage";
+                            break;
+                        }
+
+                        case "Submit traffic light damage": {
+                            ProblemProgress problem = new ProblemProgress("traffic light damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "traffic light damage";
+                            break;
+                        }
+
+
+                        case "Submit animal waste not cleaned up": {
+                            ProblemProgress problem = new ProblemProgress("animal waste not cleaned up", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "animal waste not cleaned up";
+                            break;
+                        }
+
+
+                        case "Submit public surveillance damage": {
+                            ProblemProgress problem = new ProblemProgress("public surveillance damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "public surveillance damage";
+                            break;
+                        }
+
+
+                        case "Submit emergency button damage": {
+                            ProblemProgress problem = new ProblemProgress("emergency button damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "emergency button damage";
+                            break;
+                        }
+
+
+                        case "Submit vegetation need pruning": {
+                            ProblemProgress problem = new ProblemProgress("vegetation need pruning", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "vegetation need pruning";
+                            break;
+                        }
+
+
+                        case "Submit water pollution": {
+                            ProblemProgress problem = new ProblemProgress("water pollution", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "water pollution";
+                            break;
+                        }
+
+                        case "Submit sidewalk damage": {
+                            ProblemProgress problem = new ProblemProgress("sidewalk damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "sidewalk damage";
+                            break;
+                        }
+
+
+                        case "Submit public wifi damage": {
+                            ProblemProgress problem = new ProblemProgress("public wifi damage", R.drawable.urban_noise);
+                            TrackFragment.listOfProblem.add(problem);
+                            problemToSolved = "public wifi damage";
+                            break;
+                        }
+
+
+
+
+
+
+
+
                     }
 
 
@@ -369,22 +497,12 @@ public class ReportFragment extends Fragment {
                     dataBase.collection("dataToSaved").add(dataToSaved);
 
 
-                    dataBase.collection("dataToSaved")
-                            .get()
-                            .addOnSuccessListener(querySnapshot -> {
-                                for (DocumentSnapshot document : querySnapshot.getDocuments()) {
-                                    Log.d("FirebaseData", document.getData().toString());
-                                }
-                            });
+
 
 
                     Toast.makeText(requireContext(), "You submit successfully", Toast.LENGTH_SHORT).show();
                 }
-
-
                 MapFragment.locationNow = "";
-
-
             }
         });
         return view;
