@@ -1,10 +1,10 @@
 # [G46]
 This following is a very simple team meeting template. You should expand it based on the scope and nature of your discussion.
 
-## Team Meeting [3] - Week [9] - [2025.4.30 5p.m - 2025.4.30 6p.m] (start-end time)
+## Team Meeting [3] - Week [9] - [2025.5.2 4p.m - 2025.5.2 7p.m] (start-end time)
 **Absent:**
 <br>
-**Lead/scribe:Zihan Tang u7897224**
+**Lead/scribe:Xinwen Liang u7803101**
 
 ## Agreed Procedure
 Stand up Procedure:
@@ -27,7 +27,7 @@ Stand up Procedure:
 ### Report - Summary of progresses
 - The Map screen has been integrated with Google Maps and displays current location and markers.
 - The Report page has been implemented with a full list of issue types.Report
-- The User page displays the user's email and profile placeholder.
+- The User page displays the user's email and profile.
 - Navigation between the three main sections (Map, Report, Track) is functional.
 - Basic UI styling has been applied to all pages.
 
@@ -43,27 +43,26 @@ Stand up Procedure:
 
 ### Matters to be confirmed
 - Who will be responsible for writing and reviewing the final report.
-- How to use the tree in the app.
+- How to use the tree data structure in the app.
 - How to add search function in the app.
-- How to design the final report page.
-
+- How to design the final report.
+ 
 ### Plan
 - finish the function of the searching on May 8th. 
 - finish the basic function LoadShowData on May 8th.
-- finish the Privacy, DataStream and user interactivity on May 9th. 
-- As for the test, we plan to use two days to finish it before May 11th. 
-- About the last days until 15th, we plan to finish the report and ourselves reflection. 
-- At the same time, we will try our best to design the surprise feature.
+- finish the Privacy, DataStream on May 9th. 
+- As for the test, we plan to use two days to finish it. 
+- About the last days until 15th, we plan to finish the report and ourselves reflection.
 
 
 ## Action Items
-| Task                                                     |  Assigned To   | Due Date |
-|:---------------------------------------------------------|:--------------:|:--------:|
-| [Implement search functionality]                         |  [Zihan Tang]  |  [5.13]  |
-| [Develop privacy, data stream & interactivity features]  | [Chaofan Huo]  |  [5.13]  |
-| [Complete final report]                                  | [Xinwen Liang] |  [5.15]  |
-| [Write individual reflections]                           |   [Everyone]   |  [5.15]  |
-| [Conduct testing across all features]                    | [Yixuan Chen]  |  [5.13]  |
+| Task                                                    |  Assigned To   | Due Date |
+|:--------------------------------------------------------|:--------------:|:--------:|
+| [Finish search function]                                |  [Zihan Tang]  |  [5.13]  |
+| [Develop privacy, data stream & interactivity features] | [Chaofan Huo]  |  [5.13]  |
+| [Complete final report]                                 | [Xinwen Liang] |  [5.15]  |
+| [Write individual reflections]                          |   [Everyone]   |  [5.15]  |
+| [Conduct testing across all features]                   | [Yixuan Chen]  |  [5.13]  |
 
 
 
@@ -71,8 +70,7 @@ Stand up Procedure:
 The following dictates who will scribe in this and the next meeting.
 | Name |
 | :---: |
-| [Chaofan Huo u7845504] |
-| [Zihan Tang u7897224] |
 | [Xinwen Liang u7803101] |
-| [Yixuan Chen u7836366] |
 | [Xiqi Li u8158673] |
+| [Zihan Tang u7897224] |
+| [Chaofan Huo u7845504] |

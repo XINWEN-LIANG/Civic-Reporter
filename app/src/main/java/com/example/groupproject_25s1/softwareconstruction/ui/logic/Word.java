@@ -9,6 +9,9 @@ public abstract class Word {
 
     public abstract Word getWord();
 
+    @Override
+    public abstract boolean equals(Object other);
+
 
 
 
