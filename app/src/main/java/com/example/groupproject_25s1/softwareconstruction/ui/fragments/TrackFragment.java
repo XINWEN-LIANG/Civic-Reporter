@@ -65,9 +65,6 @@ public class TrackFragment extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
-
-
-
     }
 
     @Override
@@ -77,9 +74,10 @@ public class TrackFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_track, container, false);
 
 
-
+        TextView textView =(TextView) view.findViewById(R.id.textToRemind);
         ProgressAdapter progressAdapter = new ProgressAdapter(requireContext(), listOfProblem);
         ListView listView = (ListView) view.findViewById(R.id.list_view_problem2);
+        listView.setEmptyView(textView);
         listView.setAdapter(progressAdapter);
 
 

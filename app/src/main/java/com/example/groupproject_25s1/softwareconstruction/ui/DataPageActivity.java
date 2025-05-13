@@ -25,6 +25,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -58,7 +59,7 @@ public class DataPageActivity extends AppCompatActivity {
 
        AVLTree searchTree = new AVLTree();
 
-       public static List<DocumentSnapshot> searchTime = new ArrayList<>();
+       public static List<DocumentSnapshot> searchSet = new ArrayList<>();
 
 
 
@@ -80,18 +81,35 @@ public class DataPageActivity extends AppCompatActivity {
 
 
 
-
+        AutoCompleteTextView selectProblem = (AutoCompleteTextView) findViewById(R.id.search_badge2);
         AutoCompleteTextView selectTime = (AutoCompleteTextView) findViewById(R.id.search_badge);
         Button searchButton = (Button) findViewById(R.id.search_button);
+        Button clearButton = (Button) findViewById(R.id.clear_button);
 
 
         String[] timeForSelect = {"2025-04-29","2025-04-30","2025-05-01","2025-05-02",
-                "2025-05-03", "2025-05-04","2025-05-05","2025-05-06","2025-05-07","2025-05-08","2025-05-09"};
+                "2025-05-03", "2025-05-04","2025-05-05","2025-05-06","2025-05-07","2025-05-08","2025-05-09","2025-05-10","2025-05-11"};
+
+         String[] type={"lamp broken","road broken","fitness equipment damage",
+                "barrier-free facilities damage","public drinking water points damage",
+                "fire-fighting facilities","telephone booth damage",
+                "pedestrian paths occupied","public green space damage",
+                "drainage system blocked","elevator failure","sign damage","bus station damage",
+                 "animal waste not cleaned up","public surveillance damage","emergency button damage",
+                 "vegetation need pruning","water pollution","sidewalk damage",
+                 "public WIFI damage","heating damage","electricity support damage","handrail damage",
+                 "traffic light damage", "littering","public toilet problem","urban noise",
+                 "disable equipment damage"};
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, timeForSelect);
+        ArrayAdapter<String> adapter2 = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, type);
         selectTime.setAdapter(adapter);
+        selectProblem.setAdapter(adapter2);
 
         selectTime.setOnClickListener(v -> selectTime.showDropDown());
         selectTime.setKeyListener(null);
+        selectProblem.setOnClickListener(v -> selectProblem.showDropDown());
+        selectProblem.setKeyListener(null);
         selectTime.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -100,50 +118,154 @@ public class DataPageActivity extends AppCompatActivity {
             }
         });
 
+        selectProblem.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String inTheList = adapter2.getItem(position);
+                selectProblem.setText(inTheList);
+            }
+        });
+
+
+        clearButton.setOnClickListener(v -> {
+           selectTime.setText("");
+           selectProblem.setText("");
+        });
+
+
         searchButton.setOnClickListener(v -> {
 
             List<DocumentSnapshot> searchResult = new ArrayList<>();
             String inputTime = selectTime.getText().toString();
-            searchTree.find(inputTime, searchResult);
-            searchTime = searchResult;
-            Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
-            startActivity(intent);
+            String inputProblem = selectProblem.getText().toString();
 
+            if (!(inputTime.isEmpty() || inputProblem.isEmpty())) {
+                searchTree.find(inputTime, inputProblem, searchResult);
+                searchSet = searchResult;
+                if (searchSet.isEmpty()){
+                    Toast.makeText(context, "We don't this record", Toast.LENGTH_SHORT).show();
+                }else {
+                    Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
+                    startActivity(intent);
+                }
+            }else {
+                Toast.makeText(context, "Must select problem and time", Toast.LENGTH_SHORT).show();
+            }
 
         });
 
 
 
+        Task<QuerySnapshot> setOfData = ReportFragment.dataBase.collection("dataToSaved").orderBy("Time", Query.Direction.DESCENDING).get();
+        setOfData.addOnSuccessListener(querySnapshot ->{
+            for (DocumentSnapshot information : querySnapshot) {
+                searchTree.insert(information);
+            }
+
+        });
 
 
-
-
-
-
-
-
+        new CountDownTimer(10_000, 10_000) {
+            public void onTick(long millisUntilFinished) {
                 List<ProblemProgressForData> listOfProblemOfData = new ArrayList<>();
                 Task<QuerySnapshot> setOfData = ReportFragment.dataBase.collection("dataToSaved").orderBy("Time", Query.Direction.DESCENDING).get();
                 setOfData.addOnSuccessListener(querySnapshot ->
-
                 {
                     for (DocumentSnapshot information : querySnapshot) {
-                        searchTree.insert(information);
-                        String problemType = information.getString("Problem");
+                        String problemType2 = information.getString("Problem");
+                        String problemType = problemType2.toLowerCase();
                         String time = information.getString("Time");
                         String location = information.getString("Location");
-                        ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.roadproblem);
-                        listOfProblemOfData.add(problem);
+                        if (problemType.equals("lamp broken")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.lamp_broken);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("road broken")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.road_problem);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("fitness equipment damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.fitness_equipment_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("barrier-free facilities damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.barrier_free_facilities_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("public drinking water points damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.public_drinking_water_points_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("pedestrian paths occupied")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.pedestrian_paths_occupied);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("public green space damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.public_green_space_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("drainage system blocked")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.drainage_system_blocked);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("elevator failure")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.escalator_failure);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("sign damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.sign_damage);
+                            listOfProblemOfData.add(problem);
+                        } else if (problemType.equals("bus station damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("animal waste not cleaned up")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("public surveillance damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("emergency button damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("vegetation need pruning")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("water pollution")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("sidewalk damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("public wifi damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("heating damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("electricity support damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("handrail damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("traffic light damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("littering")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("public toilet problem")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("urban noise")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }else if (problemType.equals("disable equipment damage")) {
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            listOfProblemOfData.add(problem);
+                        }
                     }
-
-
                     ProgressAdapterForData progressAdapter = new ProgressAdapterForData(context, listOfProblemOfData);
                     ListView listView = (ListView) findViewById(R.id.list_view_problem3);
                     listView.setAdapter(progressAdapter);
                 });
-
-
-
+            }
+            @Override
+            public void onFinish() {
+                start();
+            }
+        }.start();
     }
 
 

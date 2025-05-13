@@ -21,10 +21,7 @@ public class Tokenizer {
         buffer = text;
         next();
     }
-    public Tokenizer(String text) {
-        buffer = text;
-        next();
-    }
+
 
     public Tokenizer(String text) {
         buffer = text;
@@ -53,19 +50,26 @@ public class Tokenizer {
                     lowerWord.equals("points") || lowerWord.equals("telephone") || lowerWord.equals("booth") ||
                     lowerWord.equals("paths") || lowerWord.equals("space") || lowerWord.equals("drainage") ||
                     lowerWord.equals("system") || lowerWord.equals("elevator") || lowerWord.equals("sign") ||
-                    lowerWord.equals("bus") || lowerWord.equals("station") || lowerWord.equals("fitness")) {
+                    lowerWord.equals("bus") || lowerWord.equals("station") || lowerWord.equals("fitness")
+                    || lowerWord.equals("electricity")|| lowerWord.equals("light")|| lowerWord.equals("handrail")|| lowerWord.equals("toilet")
+                    || lowerWord.equals("noise")|| lowerWord.equals("animal")|| lowerWord.equals("surveillance")|| lowerWord.equals("button")
+                    || lowerWord.equals("pollution")|| lowerWord.equals("sidewalk")|| lowerWord.equals("wifi")) {
                 currentToken = new Token(firstWord, Token.Type.NOUN);
             } else if (lowerWord.equals("submit") || lowerWord.equals("broken") || lowerWord.equals("damage") ||
-                    lowerWord.equals("blocked") || lowerWord.equals("occupied") || lowerWord.equals("failure")) {
+                    lowerWord.equals("blocked") || lowerWord.equals("occupied") || lowerWord.equals("littering")
+                    || lowerWord.equals("disable")|| lowerWord.equals("support")|| lowerWord.equals("failure")
+                    || lowerWord.equals("waste")|| lowerWord.equals("cleaned") || lowerWord.equals("need")|| lowerWord.equals("pruning")) {
                 currentToken = new Token(firstWord, Token.Type.VERB);
             } else if (lowerWord.equals("drinking") || lowerWord.equals("barrier-free") || lowerWord.equals("public") ||
-                    lowerWord.equals("fire-fighting") || lowerWord.equals("pedestrian") || lowerWord.equals("green")) {
+                    lowerWord.equals("fire-fighting") || lowerWord.equals("pedestrian") || lowerWord.equals("green")
+                    || lowerWord.equals("urban")|| lowerWord.equals("heating")|| lowerWord.equals("traffic")|| lowerWord.equals("not")
+                    || lowerWord.equals("up")|| lowerWord.equals("emergency")) {
                 currentToken = new Token(firstWord, Token.Type.ATTRIBUTE);
             } else {
                 throw new Token.IllegalTokenException("token doesn't have type");
             }
         } catch (Token.IllegalTokenException problem) {
-            throw problem;
+            Toast.makeText(context, "we don't have this type", Toast.LENGTH_SHORT).show();
         }
 
 
