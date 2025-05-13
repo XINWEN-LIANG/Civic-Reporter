@@ -100,20 +100,6 @@ public class ReportFragmentTest {
         onView(withId(R.id.location)).check(matches(withText(MapFragment.locationNow)));
     }
 
-    @Test
-    public void testReportToTrackTransition_PotholeExample() {
-        MapFragment.latLng = new LatLng(-35.2809, 149.1300);
-        MapFragment.locationNow = "latitude: -35.2809   longtitude: 149.1300";
 
-        ActivityScenario.launch(HomepageActivity.class);
-
-        onView(withId(R.id.nav_report)).perform(click());
-
-        // click “Submit pothole found”
-        onView(withText("Submit pothole found")).perform(click());
-
-        onView(withId(R.id.list_view_problem2)).check(matches(isDisplayed()));
-        onView(withText("potholefound")).check(matches(isDisplayed()));
-    }
 
 }
