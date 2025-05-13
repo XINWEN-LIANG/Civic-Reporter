@@ -9,10 +9,21 @@
     <ListView
         android:id="@+id/list_view_problem2"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/header_title3"
         tools:layout_editor_absoluteX="0dp" />
+    
+    <TextView
+        android:id="@+id/textToRemind"
+        android:layout_gravity="center"
+        android:layout_width="wrap_content"
+        android:text="You haven't submited problem this time."
+        android:textStyle="italic"
+        android:textSize="40dp"
+        android:layout_margin="20dp"
+        android:visibility="gone"
+        android:layout_height="wrap_content"/>
 
 
 

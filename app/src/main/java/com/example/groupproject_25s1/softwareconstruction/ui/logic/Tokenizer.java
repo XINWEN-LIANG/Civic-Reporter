@@ -22,6 +22,7 @@ public class Tokenizer {
         next();
     }
 
+
     public Tokenizer(String text) {
         buffer = text;
         next();
@@ -29,6 +30,7 @@ public class Tokenizer {
 
 
     public void next() {
+        buffer = buffer.stripLeading();
 
         if (buffer.isEmpty()) {
             currentToken = null;
@@ -37,53 +39,45 @@ public class Tokenizer {
 
 
 
-        String[] listOfString = buffer.split(" ");
+        String[] listOfString = buffer.split("\\s+");
         String firstWord = listOfString[0];
+        String lowerWord = firstWord.toLowerCase();
 
 
-
-      try {
-          if (firstWord.equals("road")||firstWord.equals("lamp")||firstWord.equals("water")||firstWord.equals("equipment")
-                  ||firstWord.equals("facilities")||firstWord.equals("problem")||firstWord.equals("points")||firstWord.equals("telephone")
-                  ||firstWord.equals("booth")||firstWord.equals("paths")||firstWord.equals("space")||firstWord.equals("drainage")
-                  ||firstWord.equals("system")||firstWord.equals("elevator")
-                  ||firstWord.equals("sign")||firstWord.equals("bus")||firstWord.equals("station")||firstWord.equals("fitness"))
-              currentToken = new Token(firstWord, Token.Type.NOUN);
-
-
-          else if (firstWord.equals("Submit")||firstWord.equals("broken")||firstWord.equals("damage")
-                  ||firstWord.equals("blocked")||firstWord.equals("occupied")|| firstWord.equals("failure"))
-              currentToken = new Token(firstWord, Token.Type.VERB);
-
-          else if (firstWord.equals("drinking")||firstWord.equals("barrier-free")||firstWord.equals("public")
-                  ||firstWord.equals("fire-fighting")||firstWord.equals("pedestrian")|| firstWord.equals("green"))
-              currentToken = new Token(firstWord, Token.Type.VERB);
-          else {
-              throw new Token.IllegalTokenException("token doesn't have type");
-          }
-      }catch (Token.IllegalTokenException problem) {
-          Toast.makeText(context, "we don't have this type", Toast.LENGTH_SHORT).show();
-      }
-
-
-
-       if (currentToken != null) {
-           int tokenLen = currentToken.getToken().length();
-           if (buffer.contains(" ")) {
-               buffer = buffer.substring(tokenLen + 1);
-           } else {
-               buffer = buffer.substring(tokenLen);
-           }
-       }
+        try {
+            if (lowerWord.equals("road") || lowerWord.equals("lamp") || lowerWord.equals("water") ||
+                    lowerWord.equals("equipment") || lowerWord.equals("facilities") || lowerWord.equals("problem") ||
+                    lowerWord.equals("points") || lowerWord.equals("telephone") || lowerWord.equals("booth") ||
+                    lowerWord.equals("paths") || lowerWord.equals("space") || lowerWord.equals("drainage") ||
+                    lowerWord.equals("system") || lowerWord.equals("elevator") || lowerWord.equals("sign") ||
+                    lowerWord.equals("bus") || lowerWord.equals("station") || lowerWord.equals("fitness")
+                    || lowerWord.equals("electricity")|| lowerWord.equals("light")|| lowerWord.equals("handrail")|| lowerWord.equals("toilet")
+                    || lowerWord.equals("noise")|| lowerWord.equals("animal")|| lowerWord.equals("surveillance")|| lowerWord.equals("button")
+                    || lowerWord.equals("pollution")|| lowerWord.equals("sidewalk")|| lowerWord.equals("wifi")) {
+                currentToken = new Token(firstWord, Token.Type.NOUN);
+            } else if (lowerWord.equals("submit") || lowerWord.equals("broken") || lowerWord.equals("damage") ||
+                    lowerWord.equals("blocked") || lowerWord.equals("occupied") || lowerWord.equals("littering")
+                    || lowerWord.equals("disable")|| lowerWord.equals("support")|| lowerWord.equals("failure")
+                    || lowerWord.equals("waste")|| lowerWord.equals("cleaned") || lowerWord.equals("need")|| lowerWord.equals("pruning")) {
+                currentToken = new Token(firstWord, Token.Type.VERB);
+            } else if (lowerWord.equals("drinking") || lowerWord.equals("barrier-free") || lowerWord.equals("public") ||
+                    lowerWord.equals("fire-fighting") || lowerWord.equals("pedestrian") || lowerWord.equals("green")
+                    || lowerWord.equals("urban")|| lowerWord.equals("heating")|| lowerWord.equals("traffic")|| lowerWord.equals("not")
+                    || lowerWord.equals("up")|| lowerWord.equals("emergency")) {
+                currentToken = new Token(firstWord, Token.Type.ATTRIBUTE);
+            } else {
+                throw new Token.IllegalTokenException("token doesn't have type");
+            }
+        } catch (Token.IllegalTokenException problem) {
+            Toast.makeText(context, "we don't have this type", Toast.LENGTH_SHORT).show();
+        }
 
 
-
-
+        if (currentToken != null) {
+            int tokenLen = currentToken.getToken().length();
+            buffer = buffer.substring(tokenLen).stripLeading(); // remove the token and following spaces
+        }
     }
-
-
-
-
 
 
 

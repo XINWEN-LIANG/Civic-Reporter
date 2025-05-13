@@ -33,20 +33,13 @@ public class Token {
         return type;
     }
 
-    @Override
-    public String toString() {
-        if (type == Type.VERB) {
-            return "INT(" + token + ")";
-        } else {
-            return type + "";
-        }
-    }
+
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true; // Same hashcode.
-        if (!(other instanceof Token)) return false; // Null or not the same type.
-        return this.type == ((Token) other).getType() && this.token.equals(((Token) other).getToken()); // Values are the same.
+        if (this == other) return true;
+        if (!(other instanceof Token)) return false;
+        return this.type == ((Token) other).getType() && this.token.equals(((Token) other).getToken());
     }
 
     @Override
