@@ -25,7 +25,6 @@ import android.widget.Toast;
 
 public class LoginActivity extends AppCompatActivity {
 
-    public static final CountingIdlingResource authIdle = new CountingIdlingResource("FirebaseAuth");
 
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
