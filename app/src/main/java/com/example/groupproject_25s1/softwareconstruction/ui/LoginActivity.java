@@ -2,7 +2,7 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
-import com.example.groupproject_25s1.softwareconstruction.ui.logic.UserSessionManager;
+
 import com.example.groupproject_25s1.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.AuthResult;
@@ -32,7 +32,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;
-    private UserSessionManager sessionManager;
+
 
     public static String userName;
 
@@ -41,13 +41,8 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        sessionManager = UserSessionManager.getInstance(this);
-        // 检查用户是否已登录，如果已登录则直接进入主页
-        if (sessionManager.isLoggedIn()) {
-            userName = sessionManager.getCurrentUserEmail(); // 设置全局用户名
-            navigateToHomepage();
-            return; // 避免加载登录界面
-        }
+
+
 
         setContentView(R.layout.activity_login);
 
@@ -55,7 +50,6 @@ public class LoginActivity extends AppCompatActivity {
         passwordEditText = findViewById(R.id.password);
         loginButton = findViewById(R.id.loginButton);
         loginProgressBar = findViewById(R.id.loading);
-        registerTextView = findViewById(R.id.registerTextView);
         loginButton.setEnabled(false);
 
         TextWatcher textWatcher = new TextWatcher() {
@@ -104,8 +98,8 @@ public class LoginActivity extends AppCompatActivity {
                         loginButton.setEnabled(true);
 
                         if (task.isSuccessful()) {
-                            // UserSessionManager: keep login status
-                            sessionManager.login(email, password);
+
+
                             Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
                             userName = emailEditText.getText().toString().trim();
                             navigateToHomepage();
@@ -116,6 +110,8 @@ public class LoginActivity extends AppCompatActivity {
                     });
         });
 
+        TextView registerTextView = (TextView) findViewById(R.id.registerTextView);
+
         // Set OnClickListener for the register TextView
         registerTextView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -125,6 +121,9 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(intent); // Start RegisterActivity
             }
         });
+
+
+
     }
 
     public void navigateToHomepage() {

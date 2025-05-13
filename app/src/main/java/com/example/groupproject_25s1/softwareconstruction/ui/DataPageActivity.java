@@ -97,7 +97,7 @@ public class DataPageActivity extends AppCompatActivity {
                 "drainage system blocked","elevator failure","sign damage","bus station damage",
                  "animal waste not cleaned up","public surveillance damage","emergency button damage",
                  "vegetation need pruning","water pollution","sidewalk damage",
-                 "public WIFI damage","heating damage","electricity support damage","handrail damage",
+                 "public wifi damage","heating damage","electricity support damage","handrail damage",
                  "traffic light damage", "littering","public toilet problem","urban noise",
                  "disable equipment damage"};
 
