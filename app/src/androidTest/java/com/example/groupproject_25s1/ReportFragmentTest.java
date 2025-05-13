@@ -42,13 +42,13 @@ public class ReportFragmentTest {
         TrackFragment.listOfProblem.clear();
     }
 
-    // ✅ Fragment 启动是否成功
+    //  Fragment 启动是否成功
     @Test
     public void testFragmentLaunchesSuccessfully() {
         FragmentScenario.launchInContainer(ReportFragment.class);
     }
 
-    // ✅ 检查基本 UI 元素是否可见
+    //  检查基本 UI 元素是否可见
     @Test
     public void testUIComponentsDisplayed() {
         FragmentScenario.launchInContainer(ReportFragment.class);
@@ -59,7 +59,7 @@ public class ReportFragmentTest {
         onView(withId(R.id.location)).check(matches(isDisplayed()));
     }
 
-    // ✅ 测试搜索功能是否正常工作
+    //  测试搜索功能是否正常工作
     @Test
     public void testSearchWithValidInputFiltersList() {
         FragmentScenario.launchInContainer(ReportFragment.class);
@@ -69,7 +69,7 @@ public class ReportFragmentTest {
         onView(withText("Submit lamp broken")).check(matches(isDisplayed()));
     }
 
-    // ✅ 点击列表项但未设置 location 时不应崩溃
+    //  点击列表项但未设置 location 时不应崩溃
     @Test
     public void testSubmitProblemWithoutLocationDoesNotCrash() {
         // 清空位置，模拟未点击地图
@@ -85,7 +85,7 @@ public class ReportFragmentTest {
         // 不断言 Toast，仅确保不会崩溃
     }
 
-    // ✅ 流程测试：地图 → Report → 选择问题 → Track
+    //  流程测试：地图 → Report → 选择问题 → Track
     @Test
     public void testMapToReportToTrackFlow() {
         ActivityScenario.launch(HomepageActivity.class);
