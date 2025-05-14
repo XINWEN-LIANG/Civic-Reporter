@@ -2,16 +2,19 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
-
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.UserSessionManager;
 import com.example.groupproject_25s1.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.AuthResult;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.ReportStatusManager;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.ReportStatusObserver;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.TrackListObserver;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.NotificationObserver;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.annotation.NonNull;
-import androidx.test.espresso.idling.CountingIdlingResource;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -27,23 +30,22 @@ import android.widget.Toast;
 
 public class LoginActivity extends AppCompatActivity {
 
-    public static final CountingIdlingResource authIdle = new CountingIdlingResource("FirebaseAuth");
-
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;
-
+    private TextView registerTextView;
+    // Singleton pattern to manage login status
+    private UserSessionManager sessionManager;
 
     public static String userName;
-
-    public static String userPassword;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-
+        ReportStatusManager manager = ReportStatusManager.getInstance(this);
+        manager.addObserver(new NotificationObserver(this));
 
 
         setContentView(R.layout.activity_login);
@@ -52,6 +54,8 @@ public class LoginActivity extends AppCompatActivity {
         passwordEditText = findViewById(R.id.password);
         loginButton = findViewById(R.id.loginButton);
         loginProgressBar = findViewById(R.id.loading);
+        registerTextView = findViewById(R.id.registerTextView);
+        sessionManager = UserSessionManager.getInstance(this);
         loginButton.setEnabled(false);
 
         TextWatcher textWatcher = new TextWatcher() {
@@ -100,11 +104,10 @@ public class LoginActivity extends AppCompatActivity {
                         loginButton.setEnabled(true);
 
                         if (task.isSuccessful()) {
-
-
+                            // UserSessionManager: keep login status
+                            sessionManager.login(email, password);
                             Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
                             userName = emailEditText.getText().toString().trim();
-                            userPassword = passwordEditText.getText().toString().trim();
                             navigateToHomepage();
                         } else {
                             Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
@@ -112,8 +115,6 @@ public class LoginActivity extends AppCompatActivity {
                         }
                     });
         });
-
-        TextView registerTextView = (TextView) findViewById(R.id.registerTextView);
 
         // Set OnClickListener for the register TextView
         registerTextView.setOnClickListener(new View.OnClickListener() {
@@ -124,9 +125,6 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(intent); // Start RegisterActivity
             }
         });
-
-
-
     }
 
     public void navigateToHomepage() {

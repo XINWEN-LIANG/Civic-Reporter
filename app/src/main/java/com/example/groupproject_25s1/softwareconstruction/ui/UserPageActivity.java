@@ -18,7 +18,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.groupproject_25s1.R;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
-import com.example.groupproject_25s1.softwareconstruction.ui.logic.User;
 import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Objects;
@@ -58,7 +57,7 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
 
 
         TextView textView = findViewById(R.id.user_name);
-        textView.setText(User.getInstance().getName());
+        textView.setText(LoginActivity.userName);
 
         Toolbar toolbar = findViewById(R.id.toolbar_of_usericon);
         setSupportActionBar(toolbar);
