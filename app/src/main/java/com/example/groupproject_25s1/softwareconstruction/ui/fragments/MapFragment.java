@@ -1,17 +1,17 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
 import android.os.Bundle;
-import android.util.Log;
+import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -26,7 +26,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MapFragment extends Fragment implements OnMapReadyCallback {
+public class MapFragment extends Fragment implements OnMapReadyCallback, Observer {
 
     public static GoogleMap map;
     public static Marker currentMarker;
@@ -46,13 +46,19 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
     public MapFragment() {}
 
+
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(requireContext());
+    }
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
 
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
-
+        become();
 
 
         return inflater.inflate(R.layout.fragment_map, container, false);
@@ -102,33 +108,24 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
         });
 
         map.setOnInfoWindowClickListener(marker -> {
-            try {
-                if (marker.getTitle().equals("Selected Location")){
-                    // 先设置位置变量
-                    latLng = marker.getPosition();
-                    double latitude = marker.getPosition().latitude;
-                    double longitude = marker.getPosition().longitude;
-                    String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
-                    locationNow = locationOfPlace;
-                    listOfLatinToRecord.add(latLng);
-                    listOfLocationOfPlace.add(locationOfPlace);
+            if (marker.getTitle().equals("Selected Location")){
+                latLng = marker.getPosition();
 
-                    // 记录日志
-                    Log.d("MapFragment", "设置位置: " + latLng);
-                    Log.d("MapFragment", "设置地址: " + locationNow);
+                listOfLatinToRecord.add(latLng);
 
-                    // 然后再导航
-                    Fragment selectedFragment = new ReportFragment();
-                    String title = "Report";
-                    requireActivity().setTitle(title);
-                    requireActivity().getSupportFragmentManager().beginTransaction()
-                            .replace(R.id.fragment_container, selectedFragment)
-                            .commit();
-                    bottomNavigationView.setSelectedItemId(R.id.nav_report);
-                }
-            } catch (Exception e) {
-                Log.e("MapFragment", "点击信息窗口时出错", e);
-                Toast.makeText(requireContext(), "选择位置时出错: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                double latitude = marker.getPosition().latitude;
+                double longitude = marker.getPosition().longitude;
+                Fragment selectedFragment = new ReportFragment();
+                String title = "Report";
+                requireActivity().setTitle(title);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
+                bottomNavigationView.setSelectedItemId(R.id.nav_report);
+
+               String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
+               locationNow = locationOfPlace;
+               listOfLocationOfPlace.add(locationOfPlace);
             }
         });
 

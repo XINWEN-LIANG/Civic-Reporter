@@ -19,6 +19,8 @@ import android.widget.Toast;
 
 import com.example.groupproject_25s1.R;
 import com.example.groupproject_25s1.softwareconstruction.ui.HomepageActivity;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Parser;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Tokenizer;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Word;
@@ -49,7 +51,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
  * Use the {@link ReportFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class ReportFragment extends Fragment {
+public class ReportFragment extends Fragment implements Observer {
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -70,6 +72,11 @@ public class ReportFragment extends Fragment {
 
     public static FirebaseFirestore dataBase = FirebaseFirestore.getInstance();
 
+
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(requireContext());
+    }
 
 
     public ReportFragment() {
@@ -185,6 +192,11 @@ public class ReportFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+
+        become();
+
+
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_report, container, false);
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);

@@ -37,6 +37,8 @@ import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressA
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressAdapterForData;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ReportFragment;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.AVLTree;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -53,7 +55,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public class DataPageActivity extends AppCompatActivity {
+public class DataPageActivity extends AppCompatActivity implements Observer {
 
        Context context = this;
 
@@ -61,7 +63,10 @@ public class DataPageActivity extends AppCompatActivity {
 
        public static List<DocumentSnapshot> searchSet = new ArrayList<>();
 
-
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(this);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +78,14 @@ public class DataPageActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+
+
+
+        become();
+
+
+
         Toolbar toolbar = findViewById(R.id.toolbar_of_dataPage);
         setSupportActionBar(toolbar);
 
