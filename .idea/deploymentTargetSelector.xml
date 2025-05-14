@@ -16,7 +16,16 @@
       <SelectionState runConfigName="DataPageActivityTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="UserPageActivityTest">
+      <SelectionState runConfigName="testClearButtonResetsFields_logicOnly()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="testDataPageSearchMissingFieldShowsToast()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="testSearchMissingField()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="testDataPageSearchSuccessNavigatesToResult()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

@@ -49,7 +49,7 @@ public class TrackFragmentTest {
     }
 
     @Test
-    //准备一条 ProblemProgress，断言 EmptyView 隐藏且行项目正确渲染。
+    //准备一条 ProblemProgress，项目正确渲染。
     public void testNonEmptyListHidesReminderAndShowsContent() {
         ProblemProgress problem = new ProblemProgress("Test Problem", R.drawable.ic_launcher_foreground);
         problem.setSolvedProgress(50);
