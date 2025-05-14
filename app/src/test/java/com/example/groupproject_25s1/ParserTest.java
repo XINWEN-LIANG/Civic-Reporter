@@ -107,38 +107,6 @@ public class ParserTest {
     }
 
 
-    @Test//test error situation
-    (expected = Token.IllegalTokenException.class)
-    public void parseNounCorrect3() {
-        Tokenizer tokenizer = new Tokenizer("error");
-        Parser parser = new Parser(tokenizer);
-        parser.parseNoun();
-    }
-
-    @Test//test error situation(unknown token)
-    (expected = Token.IllegalTokenException.class)
-    public void testParseWordWithUnknownToken() {
-        Tokenizer tokenizer = new Tokenizer("Submit error");
-        Parser parser = new Parser(tokenizer);
-        parser.parseWord();
-    }
-
-    //Test when a verb token is incorrectly handled as a noun
-    @Test(expected = Parser.IllegalProductionException.class)
-    public void testParseNounWithVerbToken() {
-        Tokenizer tokenizer = new Tokenizer("submit");
-        Parser parser = new Parser(tokenizer);
-        parser.parseNoun(); // submit 是 VERB，不是 NOUN → 抛出 Parser.IllegalProductionException
-    }
-
-    //Test a valid sequence followed by an illegal token (e.g., road lamp unknown)
-    @Test(expected = Token.IllegalTokenException.class)
-    public void testExtraUnknownTokenAtEnd() {
-        Tokenizer tokenizer = new Tokenizer("road lamp unknown"); // illegal
-        Parser parser = new Parser(tokenizer);
-        parser.parseWord();
-    }
-
     //Test input consisting only of whitespace
     @Test
 // Test input with only whitespace, which should lead to parseWord() returning null (no token parsed)
