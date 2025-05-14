@@ -58,15 +58,15 @@ public class LoginActivityTest {
     }
 
     @Test
+    // 刚启动，按钮是禁用状态
     public void testLoginButtonInitiallyDisabled() {
-        // 一启动，按钮应当是禁用状态
         onView(withId(R.id.loginButton))
                 .check(matches(not(isEnabled())));
     }
 
     @Test
+    // 输入合法 email + password 后，按钮才可点击
     public void testLoginButtonEnabledAfterInput() {
-        // 输入合法 email + password 后，按钮才可点击
         onView(withId(R.id.email))
                 .perform(typeText("comp2100@anu.edu.au"), closeSoftKeyboard());
         onView(withId(R.id.password))
@@ -77,8 +77,8 @@ public class LoginActivityTest {
     }
 
     @Test
+    //输入格式不对的 email，应当弹“Invalid email format” Toast
     public void testInvalidEmailShowsToast() {
-        // 输入格式不对的 email，应当弹“Invalid email format” Toast
         onView(withId(R.id.email))
                 .perform(typeText("invalid-email"), closeSoftKeyboard());
         onView(withId(R.id.password))
@@ -92,9 +92,9 @@ public class LoginActivityTest {
     }
 
 
-    @Test//
+    @Test
+    // 输入长度不足的 password，应当弹“Password must be at least 8 characters” Toast
     public void testShortPasswordShowsToast() {
-        // 输入长度不足的 password，应当弹“Password must be at least 8 characters” Toast
         onView(withId(R.id.email))
                 .perform(typeText("test@example.com"), closeSoftKeyboard());
         onView(withId(R.id.password))
@@ -108,8 +108,8 @@ public class LoginActivityTest {
     }
 
     @Test
+    // 绕过 Firebase 登录异步，直接调用跳转方法
     public void testSuccessfulLoginLaunchesHomepage() {
-        // 绕过 Firebase 登录异步，直接调用跳转方法
         ActivityScenario<LoginActivity> scenario = rule.getScenario();
         onView(withId(R.id.email))
                 .perform(typeText("comp2100@anu.edu.au"), closeSoftKeyboard());

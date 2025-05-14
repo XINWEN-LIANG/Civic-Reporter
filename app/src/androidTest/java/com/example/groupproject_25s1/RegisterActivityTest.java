@@ -1,11 +1,11 @@
 package com.example.groupproject_25s1;
 
-
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
 
 import com.example.groupproject_25s1.softwareconstruction.ui.RegisterActivity;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -48,7 +48,6 @@ public class RegisterActivityTest {
         onView(withId(R.id.register_confirm_password)).perform(replaceText("different"));
         onView(withId(R.id.register_button)).check(matches(not(isEnabled())));
     }
-
 
     @Test
     public void testLoadingProgressBarVisibility() {
