@@ -50,8 +50,8 @@ public class UserPageActivity extends AppCompatActivity {
         buttonToDataPage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                    Intent intent = new Intent(UserPageActivity.this, DataPageActivity.class);
-                    startActivity(intent);
+                Intent intent = new Intent(UserPageActivity.this, DataPageActivity.class);
+                startActivity(intent);
             }
         });
 

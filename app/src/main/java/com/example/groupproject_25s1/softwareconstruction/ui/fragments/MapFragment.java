@@ -1,9 +1,11 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -100,24 +102,33 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
         });
 
         map.setOnInfoWindowClickListener(marker -> {
-            if (marker.getTitle().equals("Selected Location")){
-                latLng = marker.getPosition();
+            try {
+                if (marker.getTitle().equals("Selected Location")){
+                    // 先设置位置变量
+                    latLng = marker.getPosition();
+                    double latitude = marker.getPosition().latitude;
+                    double longitude = marker.getPosition().longitude;
+                    String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
+                    locationNow = locationOfPlace;
+                    listOfLatinToRecord.add(latLng);
+                    listOfLocationOfPlace.add(locationOfPlace);
 
-                listOfLatinToRecord.add(latLng);
+                    // 记录日志
+                    Log.d("MapFragment", "设置位置: " + latLng);
+                    Log.d("MapFragment", "设置地址: " + locationNow);
 
-                double latitude = marker.getPosition().latitude;
-                double longitude = marker.getPosition().longitude;
-                Fragment selectedFragment = new ReportFragment();
-                String title = "Report";
-                requireActivity().setTitle(title);
-                requireActivity().getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, selectedFragment)
-                        .commit();
-                bottomNavigationView.setSelectedItemId(R.id.nav_report);
-
-               String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
-               locationNow = locationOfPlace;
-               listOfLocationOfPlace.add(locationOfPlace);
+                    // 然后再导航
+                    Fragment selectedFragment = new ReportFragment();
+                    String title = "Report";
+                    requireActivity().setTitle(title);
+                    requireActivity().getSupportFragmentManager().beginTransaction()
+                            .replace(R.id.fragment_container, selectedFragment)
+                            .commit();
+                    bottomNavigationView.setSelectedItemId(R.id.nav_report);
+                }
+            } catch (Exception e) {
+                Log.e("MapFragment", "点击信息窗口时出错", e);
+                Toast.makeText(requireContext(), "选择位置时出错: " + e.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
 
