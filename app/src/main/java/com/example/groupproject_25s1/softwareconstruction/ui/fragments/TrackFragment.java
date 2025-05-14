@@ -9,9 +9,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,7 @@ import java.util.List;
  * Use the {@link TrackFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class TrackFragment extends Fragment {
+public class TrackFragment extends Fragment implements Observer {
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -35,6 +36,10 @@ public class TrackFragment extends Fragment {
     public static List<ProblemProgress> listOfProblem = new ArrayList<>();
 
 
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(requireContext());
+    }
 
     public TrackFragment() {
         // Required empty public constructor
@@ -65,21 +70,24 @@ public class TrackFragment extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
-
-
-
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+
+        become();
+
+
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_track, container, false);
 
 
-
+        TextView textView =(TextView) view.findViewById(R.id.textToRemind);
         ProgressAdapter progressAdapter = new ProgressAdapter(requireContext(), listOfProblem);
         ListView listView = (ListView) view.findViewById(R.id.list_view_problem2);
+        listView.setEmptyView(textView);
         listView.setAdapter(progressAdapter);
 
 

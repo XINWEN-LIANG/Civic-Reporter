@@ -6,11 +6,11 @@ public class Attribute extends Word{
 
   public Word word;
 
-  Attribute(String attribute, Word word){
+  public Attribute(String attribute, Word word){
       this.attribute = attribute;
       this.word = word;
   }
-    Attribute(String attribute){
+    public Attribute(String attribute){
         this.attribute = attribute;
         this.word = null;
     }
@@ -32,6 +32,17 @@ public class Attribute extends Word{
             return  1;
         }else {
             return 1 + word.evaluate();
+        }
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Attribute)) return false;
+        if (this.getWord() == null){
+            return this.attribute.equals(((Attribute) other).getString());
+        }else {
+            return this.attribute.equals(((Attribute) other).getString()) && this.word.equals(((Attribute) other).getWord());
         }
     }
 

@@ -16,14 +16,22 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Objects;
 
-public class UserPageActivity extends AppCompatActivity {
+public class UserPageActivity extends AppCompatActivity implements Observer {
 
     private Button logoutButton;
     private FirebaseAuth mAuth;
+
+
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(this);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +44,17 @@ public class UserPageActivity extends AppCompatActivity {
             return insets;
         });
 
+
+        become();
+
+
+
+        FireStoreSubject.getInstance().addObserver(this);
+
+
         mAuth = FirebaseAuth.getInstance();
+
+
 
         TextView textView = findViewById(R.id.user_name);
         textView.setText(LoginActivity.userName);
@@ -50,12 +68,10 @@ public class UserPageActivity extends AppCompatActivity {
         buttonToDataPage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                    Intent intent = new Intent(UserPageActivity.this, DataPageActivity.class);
-                    startActivity(intent);
+                Intent intent = new Intent(UserPageActivity.this, DataPageActivity.class);
+                startActivity(intent);
             }
         });
-
-
     }
 
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {

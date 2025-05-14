@@ -5,8 +5,16 @@ import com.example.groupproject_25s1.softwareconstruction.ui.logic.LoginManager;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.UserSessionManager;
 import com.example.groupproject_25s1.R;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.AuthResult;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.ReportStatusManager;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.ReportStatusObserver;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.TrackListObserver;
+import com.example.groupproject_25s1.softwareconstruction.ui.observers.NotificationObserver;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -25,6 +33,8 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;
+    private TextView registerTextView;
+    // Singleton pattern to manage login status
     private UserSessionManager sessionManager;
 
     public static String userName;
@@ -34,13 +44,9 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        sessionManager = UserSessionManager.getInstance(this);
-        // 检查用户是否已登录，如果已登录则直接进入主页
-        if (sessionManager.isLoggedIn()) {
-            userName = sessionManager.getCurrentUserEmail(); // 设置全局用户名
-            navigateToHomepage();
-            return; // 避免加载登录界面
-        }
+        ReportStatusManager manager = ReportStatusManager.getInstance(this);
+        manager.addObserver(new NotificationObserver(this));
+
 
         setContentView(R.layout.activity_login);
 
@@ -49,6 +55,7 @@ public class LoginActivity extends AppCompatActivity {
         loginButton = findViewById(R.id.loginButton);
         loginProgressBar = findViewById(R.id.loading);
         registerTextView = findViewById(R.id.registerTextView);
+        sessionManager = UserSessionManager.getInstance(this);
         loginButton.setEnabled(false);
 
         TextWatcher textWatcher = new TextWatcher() {
@@ -85,6 +92,8 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
+
+
             loginProgressBar.setVisibility(View.VISIBLE);
             loginButton.setEnabled(false);
 
@@ -118,7 +127,7 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    private void navigateToHomepage() {
+    public void navigateToHomepage() {
         Intent intent = new Intent(LoginActivity.this, HomepageActivity.class);
         startActivity(intent);
         finish();
