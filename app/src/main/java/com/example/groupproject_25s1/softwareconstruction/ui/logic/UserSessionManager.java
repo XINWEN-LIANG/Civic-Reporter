@@ -3,24 +3,26 @@ package com.example.groupproject_25s1.softwareconstruction.ui.logic;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+
+// Singleton pattern: ensures only one instance of UserSessionManager exists across the application
 public class UserSessionManager {
-    // 单例实例
+    /**
+     * Singleton pattern: ensures only one instance of UserSessionManager exists across the application
+     * Stores and manages the current user's login session using SharedPreferences.
+     */
     private static UserSessionManager instance;
 
-    // 用户会话数据
     private String currentUserEmail = null;
     private final Context applicationContext;
     private static final String PREF_NAME = "UserSessionPref";
     private static final String KEY_IS_LOGGED_IN = "isLoggedIn";
     private static final String KEY_USER_EMAIL = "userEmail";
 
-    // 私有构造函数
     private UserSessionManager(Context context) {
         this.applicationContext = context.getApplicationContext();
         loadUserSession();
     }
 
-    // 获取单例实例的方法
     public static synchronized UserSessionManager getInstance(Context context) {
         if (instance == null) {
             instance = new UserSessionManager(context);
@@ -28,7 +30,6 @@ public class UserSessionManager {
         return instance;
     }
 
-    // 从SharedPreferences加载会话
     private void loadUserSession() {
         SharedPreferences pref = applicationContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         boolean isLoggedIn = pref.getBoolean(KEY_IS_LOGGED_IN, false);
@@ -37,7 +38,6 @@ public class UserSessionManager {
         }
     }
 
-    // 保存会话到SharedPreferences
     private void saveUserSession() {
         SharedPreferences pref = applicationContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = pref.edit();
@@ -50,9 +50,7 @@ public class UserSessionManager {
         editor.apply();
     }
 
-    // 使用LoginManager进行登录验证
     public boolean login(String email, String password) {
-        // 使用原有的LoginManager进行验证
         if (LoginManager.authenticate(applicationContext, email, password)) {
             currentUserEmail = email;
             saveUserSession();
@@ -61,28 +59,23 @@ public class UserSessionManager {
         return false;
     }
 
-    // 用户注销
     public void logout() {
         currentUserEmail = null;
         saveUserSession();
     }
 
-    // 检查用户是否已登录
     public boolean isLoggedIn() {
         return currentUserEmail != null;
     }
 
-    // 获取当前用户邮箱
     public String getCurrentUserEmail() {
         return currentUserEmail;
     }
 
-    // 使用LoginManager的方法验证邮箱
     public boolean isValidEmail(String email) {
         return LoginManager.isValidEmail(email);
     }
 
-    // 使用LoginManager的方法验证密码
     public boolean isValidPassword(String password) {
         return LoginManager.isValidPassword(password);
     }

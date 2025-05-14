@@ -77,7 +77,7 @@ public class AVLTree {
             }
 
         }
-            if (this.getBalanceFactor() > 1 && this.leftNode.getBalanceFactor() > 0) {
+            if (this.getBalanceFactor() > 1 && this.leftNode.getBalanceFactor() >= 0) {
                 //left-left
                 this.rightRotate();
             }
@@ -87,13 +87,14 @@ public class AVLTree {
                this.rightRotate();
             }
 
-            else if (this.getBalanceFactor() < -1 && this.leftNode.getBalanceFactor() > 0) {
+            else if (this.getBalanceFactor() < -1 && this.rightNode.getBalanceFactor() > 0) {
                 //right-left
                 this.rightNode.rightRotate();
-                this.leftNode.leftRotate();
+                this.leftRotate();
             }
 
-            else if (this.getBalanceFactor() < -1 && this.leftNode.getBalanceFactor() < 0) {
+            else if (this.getBalanceFactor() < -1) {
+                //right-right
                this.leftRotate();
             }
 
@@ -129,17 +130,18 @@ public class AVLTree {
 
 
     public int getBalanceFactor() {
-        return leftNode.getHeight() - rightNode.getHeight();
+        int leftNodeHeight = (leftNode  == null ? 0 : leftNode.getHeight());
+        int rightNodeHeight = (rightNode == null ? 0 : rightNode.getHeight());
+        return leftNodeHeight - rightNodeHeight;
     }
 
     public int getHeight() {
-        if(data == null){
+        if (data == null) {
             return 0;
-        }else {
-            int leftNodeHeight = leftNode.data == null ? 0 : 1 + leftNode.getHeight();
-            int rightNodeHeight = rightNode.data == null ? 0 : 1 + rightNode.getHeight();
-            return Math.max(leftNodeHeight, rightNodeHeight);
         }
+        int leftNodeHeight = (leftNode  == null ? 0 : leftNode.getHeight());
+        int rightNodeHeight = (rightNode == null ? 0 : rightNode.getHeight());
+        return Math.max(leftNodeHeight, rightNodeHeight) + 1;
     }
 
 
@@ -212,7 +214,6 @@ public class AVLTree {
         return dataOfTree > dataOfInsert;
 
     }
-
 
 
 

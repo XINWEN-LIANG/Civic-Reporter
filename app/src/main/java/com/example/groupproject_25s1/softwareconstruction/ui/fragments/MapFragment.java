@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -27,6 +28,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MapFragment extends Fragment implements OnMapReadyCallback, Observer {
+
+    public static GoogleMap.OnInfoWindowClickListener infoWindowClickListener;
 
     public static GoogleMap map;
     public static Marker currentMarker;
@@ -127,9 +130,8 @@ public class MapFragment extends Fragment implements OnMapReadyCallback, Observe
                locationNow = locationOfPlace;
                listOfLocationOfPlace.add(locationOfPlace);
             }
+
         });
-
-
 
     }
 }
