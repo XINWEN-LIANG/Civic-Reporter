@@ -33,11 +33,13 @@ public class TrackFragmentTest {
     }
 
     @Test
+    // 确保 fragment 能正常 inflate 并显示根视图
     public void testFragmentLaunchesSuccessfully() {
         FragmentScenario.launchInContainer(TrackFragment.class);
     }
 
     @Test
+    // 验证空数据时 EmptyView 会出现且列表隐藏
     public void testEmptyListShowsReminder() {
         FragmentScenario.launchInContainer(TrackFragment.class);
 
@@ -47,6 +49,7 @@ public class TrackFragmentTest {
     }
 
     @Test
+    //准备一条 ProblemProgress，断言 EmptyView 隐藏且行项目正确渲染。
     public void testNonEmptyListHidesReminderAndShowsContent() {
         ProblemProgress problem = new ProblemProgress("Test Problem", R.drawable.ic_launcher_foreground);
         problem.setSolvedProgress(50);
