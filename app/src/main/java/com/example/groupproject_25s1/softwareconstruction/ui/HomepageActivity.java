@@ -2,6 +2,7 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Toast;
@@ -14,6 +15,7 @@ import com.example.groupproject_25s1.R;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.MapFragment;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ReportFragment;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.TrackFragment;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
@@ -49,6 +51,21 @@ public class HomepageActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
 
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
+
+
+
+        new CountDownTimer(10_00, 10_00) {
+            public void onTick(long millisUntilFinished) {
+                if ( FireStoreSubject.getInstance().isChange()){
+                    FireStoreSubject.getInstance().sendMessage();
+                    FireStoreSubject.getInstance().setCheckChange();
+                }
+            }
+            @Override
+            public void onFinish() {
+                start();
+            }
+        }.start();
 
 
 

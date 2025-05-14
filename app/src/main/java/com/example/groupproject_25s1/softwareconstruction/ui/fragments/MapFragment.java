@@ -1,6 +1,7 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -24,7 +26,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MapFragment extends Fragment implements OnMapReadyCallback {
+public class MapFragment extends Fragment implements OnMapReadyCallback, Observer {
 
     public static GoogleMap map;
     public static Marker currentMarker;
@@ -44,13 +46,19 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
     public MapFragment() {}
 
+
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(requireContext());
+    }
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
 
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
-
+        become();
 
 
         return inflater.inflate(R.layout.fragment_map, container, false);
