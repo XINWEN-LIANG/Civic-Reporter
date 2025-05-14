@@ -130,12 +130,7 @@ public class ReportFragment extends Fragment implements Observer {
             "Submit barrier-free facilities damage","Submit public drinking water points damage",
             "Submit fire-fighting facilities","Submit telephone booth damage",
             "Submit pedestrian paths occupied","Submit public green space damage",
-            "Submit drainage system blocked","Submit elevator failure","Submit sign damage","Submit bus station damage",
-            "Submit animal waste not cleaned up","Submit public surveillance damage","Submit emergency button damage",
-            "Submit vegetation need pruning","Submit water pollution","Submit sidewalk damage",
-            "Submit public wifi damage","Submit heating damage","Submit electricity support damage","Submit handrail damage",
-            "Submit traffic light damage", "Submit littering","Submit public toilet problem","Submit urban noise",
-            "Submit disable equipment damage"};
+            "Submit drainage system blocked","Submit elevator failure","Submit sign damage","Submit bus station damage"};
 
 
     public void setTheOrder(){
@@ -207,7 +202,6 @@ public class ReportFragment extends Fragment implements Observer {
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
 
 
-
         Button searchButton = (Button) view.findViewById(R.id.search_button);
         EditText editText = (EditText) view.findViewById(R.id.search_badge);
 
@@ -269,23 +263,18 @@ public class ReportFragment extends Fragment implements Observer {
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener(){
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-
-                if (location.getText().toString().isEmpty()) {
-                    Toast.makeText(requireContext(), "You need to select location first", Toast.LENGTH_SHORT).show();
-                }
-                else {
-                    Fragment selectedFragment = new TrackFragment();
-                    String title = "Track";
-                    requireActivity().setTitle(title);
-                    requireActivity().getSupportFragmentManager().beginTransaction()
-                            .replace(R.id.fragment_container, selectedFragment)
-                            .commit();
+                Fragment selectedFragment = new TrackFragment();
+                String title = "Track";
+                requireActivity().setTitle(title);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
 
 
-                    Marker marker = MapFragment.map.addMarker(new MarkerOptions()
-                            .position(latLngInReport)
-                            .title("Problem")
-                            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+               Marker marker = MapFragment.map.addMarker(new MarkerOptions()
+                        .position(latLngInReport)
+                        .title("Problem")
+                        .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
 
 
                     LatLng latLngToAdd = latLngInReport;
@@ -305,25 +294,33 @@ public class ReportFragment extends Fragment implements Observer {
                     if (inTheList!=null) {
                         problemToSolved = inTheList.substring(7);
                     }
-
-
-                    bottomNavigationView.setSelectedItemId(R.id.nav_track);
-
-                    Map<String, String> dataToSaved = new HashMap<>();
-                    dataToSaved.put("Time", timeToSolved);
-                    dataToSaved.put("Location", locationToSolved);
-                    dataToSaved.put("Problem", problemToSolved);
-
-
-                    dataBase.collection("dataToSaved").add(dataToSaved);
-
-
-
-
-
-                    Toast.makeText(requireContext(), "You submit successfully", Toast.LENGTH_SHORT).show();
                 }
-                MapFragment.locationNow = "";
+
+
+
+                bottomNavigationView.setSelectedItemId(R.id.nav_track);
+
+                Map<String, String> dataToSaved = new HashMap<>();
+                dataToSaved.put("Time", timeToSolved);
+                dataToSaved.put("Location", locationToSolved);
+                dataToSaved.put("Problem", problemToSolved);
+
+
+                dataBase.collection("dataToSaved").add(dataToSaved);
+
+
+                dataBase.collection("dataToSaved")
+                        .get()
+                        .addOnSuccessListener(querySnapshot -> {
+                            for (DocumentSnapshot document : querySnapshot.getDocuments()) {
+                                Log.d("FirebaseData", document.getData().toString());
+                            }
+                        });
+
+
+
+
+                Toast.makeText(requireContext(), "You submit successfully", Toast.LENGTH_SHORT).show();
             }
         });
         return view;
