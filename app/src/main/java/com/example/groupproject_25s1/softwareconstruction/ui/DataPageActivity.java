@@ -210,49 +210,49 @@ public class DataPageActivity extends AppCompatActivity {
                             ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("animal waste not cleaned up")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.animal_waste_not_cleaned_up);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("public surveillance damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.public_surveillance_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("emergency button damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.emergency_button_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("vegetation need pruning")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.vegetation_need_pruning);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("water pollution")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.water_pollution);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("sidewalk damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.sidewalk_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("public wifi damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.public_wifi_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("heating damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.heating_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("electricity support damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.electricity_support_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("handrail damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.handrail_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("traffic light damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.traffic_light_damage);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("littering")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.literring);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("public toilet problem")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.public_toilet_problem);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("urban noise")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.urban_noise);
                             listOfProblemOfData.add(problem);
                         }else if (problemType.equals("disable equipment damage")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.bus_station_damage);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.disable_equipment_damage);
                             listOfProblemOfData.add(problem);
                         }
                     }
