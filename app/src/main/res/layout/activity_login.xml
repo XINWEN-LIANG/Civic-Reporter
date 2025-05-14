@@ -9,16 +9,7 @@
     android:background="@drawable/background"
     tools:context="com.example.groupproject_25s1.softwareconstruction.ui.LoginActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar_of_usericon"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:title="Login"
-        app:titleTextColor="@android:color/white" />
+
 
 
 
@@ -26,7 +17,7 @@
         android:id="@+id/appTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="200dp"
+        android:layout_marginTop="150dp"
         android:fontFamily="sans-serif-medium"
         android:text="@string/app_title"
         android:textColor="#000000"
@@ -41,7 +32,7 @@
         android:layout_width="367dp"
         android:layout_height="60dp"
         android:layout_marginLeft="16dp"
-        android:layout_marginTop="270dp"
+        android:layout_marginTop="240dp"
         android:layout_marginRight="16dp"
         android:hint="@string/prompt_email"
         android:inputType="textEmailAddress"
@@ -71,7 +62,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="start"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="60dp"
         android:enabled="false"
         android:text="@string/action_sign_in_short"
         app:layout_constraintEnd_toEndOf="parent"
@@ -83,13 +74,13 @@
         android:id="@+id/registerTextView"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginBottom="15dp"
         android:text="Don't have an account? Register here"
         android:textColor="#3F51B5"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/loginButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/loginButton"
+
         app:layout_constraintVertical_bias="0.0" />
 
     <ProgressBar

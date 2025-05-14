@@ -22,6 +22,8 @@ import com.example.groupproject_25s1.softwareconstruction.ui.HomepageActivity;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Parser;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Tokenizer;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Word;
+import com.example.groupproject_25s1.softwareconstruction.ui.problem.Problem;
+import com.example.groupproject_25s1.softwareconstruction.ui.problem.ProblemFactory;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
@@ -263,92 +265,22 @@ public class ReportFragment extends Fragment {
                         .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
 
 
-               LatLng latLngToAdd = latLngInReport;
+                    LatLng latLngToAdd = latLngInReport;
 
-               MapFragment.listOfBlueMarkerLatin.add(latLngToAdd);
-
-
-                String problemToSolved = "problem";
-                String timeToSolved = getCurrentTime();
-                String locationToSolved = MapFragment.locationNow;
+                    MapFragment.listOfBlueMarkerLatin.add(latLngToAdd);
 
 
+                    String problemToSolved = "problem";
+                    String timeToSolved = getCurrentTime();
+                    String locationToSolved = MapFragment.locationNow;
 
-                String inTheList = adapter.getItem(position);
 
-
-                switch (Objects.requireNonNull(inTheList)) {
-                    case "Submit lamp broken": {
-                        ProblemProgress problem = new ProblemProgress("lampbroken", R.drawable.lamp);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "lamp broken";
-                        break;
-                    }
-                    case "Submit road problem": {
-                        ProblemProgress problem = new ProblemProgress("roadbroken", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "road broken";
-                        break;
-                    }
-                    case "Submit fitness equipment damage": {
-                        ProblemProgress problem = new ProblemProgress("fitness equipment damage", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "fitness equipment damage";
-                        break;
-                    }
-                    case "Submit barrier-free facilities damage": {
-                        ProblemProgress problem = new ProblemProgress("barrier-free facilities damage", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "barrier-free facilities damage";
-                        break;
-                    }
-                    case "Submit public drinking water points damage": {
-                        ProblemProgress problem = new ProblemProgress("public drinking water points damage", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "public drinking water points damage";
-                        break;
-                    }
-                    case "Submit fire-fighting facilities": {
-                        ProblemProgress problem = new ProblemProgress("fire-fighting facilities", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "fire-fighting facilities";
-                        break;
-                    }
-                    case "Submit telephone booth damage": {
-                        ProblemProgress problem = new ProblemProgress("telephone booth damage", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "telephone booth damage";
-                        break;
-                    }
-                    case "Submit pedestrian paths occupied": {
-                        ProblemProgress problem = new ProblemProgress("pedestrian paths occupied", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "pedestrian paths occupied";
-                        break;
-                    }
-                    case "Submit drainage system blocked": {
-                        ProblemProgress problem = new ProblemProgress("drainage system blocked", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "drainage system blocked";
-                        break;
-                    }
-                    case "Submit public green space damage": {
-                        ProblemProgress problem = new ProblemProgress("public green space damage", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "public green space damage";
-                        break;
-                    }
-                    case "Submit elevator failure": {
-                        ProblemProgress problem = new ProblemProgress("elevator failure", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "elevator failure";
-                        break;
-                    }
-                    case "Submit bus station damage": {
-                        ProblemProgress problem = new ProblemProgress("bus station damage", R.drawable.roadproblem);
-                        TrackFragment.listOfProblem.add(problem);
-                        problemToSolved = "bus station damage";
-                        break;
+                    String inTheList = adapter.getItem(position);
+                    Problem problem = ProblemFactory.creatProblem(inTheList);
+                    ProblemProgress problemProgress = problem.ceartProblemProgress();
+                    TrackFragment.listOfProblem.add(problemProgress);
+                    if (inTheList!=null) {
+                        problemToSolved = inTheList.substring(7);
                     }
                 }
 
