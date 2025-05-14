@@ -27,7 +27,6 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
     private Button logoutButton;
     private FirebaseAuth mAuth;
 
-
     @Override
     public void become() {
         FireStoreSubject.getInstance().addObserver(this);
@@ -44,18 +43,11 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
             return insets;
         });
 
-
         become();
-
-
-
-        FireStoreSubject.getInstance().addObserver(this);
-
 
         mAuth = FirebaseAuth.getInstance();
 
-
-
+        // 设置用户姓名
         TextView textView = findViewById(R.id.user_name);
         textView.setText(LoginActivity.userName);
 
@@ -63,20 +55,25 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
         setSupportActionBar(toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
 
-
         Button buttonToDataPage = findViewById(R.id.dataPage);
-        buttonToDataPage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(UserPageActivity.this, DataPageActivity.class);
-                startActivity(intent);
-            }
+        buttonToDataPage.setOnClickListener(v -> {
+            Intent intent = new Intent(UserPageActivity.this, DataPageActivity.class);
+            startActivity(intent);
+        });
+
+        logoutButton = findViewById(R.id.logoutButton);
+        logoutButton.setOnClickListener(v -> {
+            mAuth.signOut(); // Firebase 用户退出登录
+            Intent intent = new Intent(UserPageActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
         });
     }
 
+    @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
-            finish();
+            finish(); // 点击左上角返回按钮时关闭当前 Activity
             return true;
         }
         return super.onOptionsItemSelected(item);
