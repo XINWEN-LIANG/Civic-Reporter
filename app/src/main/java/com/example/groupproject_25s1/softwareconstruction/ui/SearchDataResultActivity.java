@@ -16,16 +16,23 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.groupproject_25s1.R;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProblemProgressForData;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressAdapterForData;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class SearchDataResultActivity extends AppCompatActivity {
+public class SearchDataResultActivity extends AppCompatActivity implements Observer {
 
     Context context = this;
 
+
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(this);
+    }
 
 
     @Override
@@ -38,6 +45,11 @@ public class SearchDataResultActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+
+        become();
+
+
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_of_ResultPage);
         setSupportActionBar(toolbar);
