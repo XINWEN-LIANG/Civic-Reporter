@@ -11,19 +11,19 @@ import org.junit.runners.Parameterized;
 import java.util.Arrays;
 import java.util.Collection;
 
-
 @RunWith(Parameterized.class)
 public class EmailValidationTest {
 
-    @Parameterized.Parameters(name = "{0} → valid? {1}")
+    @Parameterized.Parameters(name = "Email: \"{0}\" → expected: {1}")
     public static Collection<Object[]> data() {
-        return Arrays.asList(new Object[][] {
-                {"test@example.com",       true},
-                {"comp2100@anu.edu.au",    true},
-                {"invalid-email",          false},
-                {"abc@.com",               false},
-                {"",                       false},
-                {null,                     false},
+        return Arrays.asList(new Object[][]{
+                {"user@example.com", true},
+                {"john.doe@anu.edu.au", true},
+                {"invalid-email", false},
+                {"abc@.com", false},
+                {"@nousername.com", false},
+                {"", false},
+                {null, false}
         });
     }
 

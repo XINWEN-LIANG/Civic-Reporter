@@ -1,6 +1,5 @@
 package com.example.groupproject_25s1;
 
-
 import android.content.Context;
 
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -14,14 +13,16 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import org.junit.Test;
 import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
-public class LoginManagerTest {
+public class LoginManageTest {
 
-    //  Test: valid and invalid email formats
+
     @Test
-    public void testValidEmail() {
+    //  Test: valid and invalid email formats
+    public void testEmail (){
         assertTrue(LoginManager.isValidEmail("test@example.com"));
         assertTrue(LoginManager.isValidEmail("comp2100@anu.edu.au"));
         assertFalse(LoginManager.isValidEmail("invalid-email"));
@@ -30,9 +31,9 @@ public class LoginManagerTest {
         assertFalse(LoginManager.isValidEmail(null));
     }
 
-    //  Test: valid and invalid password lengths
+    //  Test: password is at least 6 characters
     @Test
-    public void testValidPassword() {
+    public void testPassword(){
         assertTrue(LoginManager.isValidPassword("123456"));
         assertTrue(LoginManager.isValidPassword("password123"));
         assertFalse(LoginManager.isValidPassword("12345")); // too short
@@ -40,24 +41,34 @@ public class LoginManagerTest {
         assertFalse(LoginManager.isValidPassword(null));
     }
 
-    //  Test: authenticate using real users.txt from assets
+    //  Test: login with correct email and password(1)
     @Test
-    public void testAuthenticationWithValidUser() {
+    public void testAuthenticationWithValidUser1() {
         Context context = getInstrumentation().getTargetContext();
         assertTrue(LoginManager.authenticate(context, "comp2100@anu.edu.au", "comp2100"));
     }
 
+    //  Test: login with correct email and password(2)
+    @Test
+    public void testAuthenticationWithValidUser2() {
+        Context context = getInstrumentation().getTargetContext();
+        assertTrue(LoginManager.authenticate(context, "comp6442@anu.edu.au", "comp6442"));
+    }
 
+    // Test: login with correct email but uncorrected password
     @Test
     public void testAuthenticationWithWrongPassword() {
         Context context = getInstrumentation().getTargetContext();
-        assertFalse(LoginManager.authenticate(context, "comp2100@anu.edu.au", "wrong"));
+        assertFalse(LoginManager.authenticate(context, "comp2100@anu.edu.au", "comp6442"));
     }
 
+    // Test: Test: login with uncorrected email and uncorrected password
     @Test
-    public void testAuthenticationWithUnknownUser() {
+    public void testAuthenticationWithUnValidUser() {
         Context context = getInstrumentation().getTargetContext();
-        assertFalse(LoginManager.authenticate(context, "unknown@anu.edu.au", "whatever"));
+        assertFalse(LoginManager.authenticate(context, "comp2440@anu.edu.au", "comp2440"));
     }
+
 
 }
+

@@ -29,6 +29,8 @@ import java.util.List;
 
 public class MapFragment extends Fragment implements OnMapReadyCallback, Observer {
 
+    public static GoogleMap.OnInfoWindowClickListener infoWindowClickListener;
+
     public static GoogleMap map;
     public static Marker currentMarker;
 
@@ -128,9 +130,8 @@ public class MapFragment extends Fragment implements OnMapReadyCallback, Observe
                locationNow = locationOfPlace;
                listOfLocationOfPlace.add(locationOfPlace);
             }
+
         });
-
-
 
     }
 }
