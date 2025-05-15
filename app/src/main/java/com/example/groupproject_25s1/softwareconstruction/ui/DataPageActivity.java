@@ -189,9 +189,9 @@ public class DataPageActivity extends AppCompatActivity implements Observer {
             public void onTick(long millisUntilFinished) {
                 List<ProblemProgressForData> listOfProblemOfData = new ArrayList<>();
                 Task<QuerySnapshot> setOfData = ReportFragment.dataBase.collection("dataToSaved").orderBy("Time", Query.Direction.DESCENDING).get();
-                setOfData.addOnSuccessListener(querySnapshot ->
+                setOfData.addOnSuccessListener(setOfDatabase ->
                 {
-                    for (DocumentSnapshot information : querySnapshot) {
+                    for (DocumentSnapshot information : setOfDatabase) {
                         String problemType2 = information.getString("Problem");
                         String problemType = problemType2.toLowerCase();
                         String time = information.getString("Time");

@@ -85,8 +85,8 @@ public class HomepageActivityTest {
     public void testNavigateToTrack() {
         onView(withId(R.id.nav_track)).perform(click());
         // TrackFragment 中的列表
-        onView(withId(R.id.list_view_problem2)).check(matches(isDisplayed()));
-    }
+        onView(withId(R.id.textToRemind)).check(matches(isDisplayed()));
+    }//here change
 
     /** 再次点击 “Home” 切换回 MapFragment */
     @Test

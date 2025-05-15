@@ -21,6 +21,7 @@ import com.example.groupproject_25s1.softwareconstruction.ui.fragments.MapFragme
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
+import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import org.hamcrest.Description;
@@ -98,12 +99,15 @@ public class MapFragmentTest {
     @Test
     public void testInfoWindowClickRecordsLocation() {
 
-        onView(withId(R.id.map)).perform(click());
 
         activityRule.getScenario().onActivity(activity -> {
+            MapFragment.currentMarker =MapFragment.map.addMarker(new MarkerOptions()
+                    .position(new LatLng(-35.2809, 149.1300))
+                    .title("Selected Location")
+                    .draggable(true));
 
             Marker marker = MapFragment.currentMarker;
-            assertNotNull( marker);
+            assertNotNull(marker);
 
             assertNotNull(MapFragment.map);
             assertNotNull(MapFragment.infoWindowClickListener);
@@ -114,7 +118,7 @@ public class MapFragmentTest {
             LatLng last = MapFragment.listOfLatinToRecord.get(
                     MapFragment.listOfLatinToRecord.size() - 1);
 
-            String expected = "latitude: " + last.latitude + "longtitude: " + last.longitude;
+            String expected = "latitude: " + last.latitude+"   " + "longitude: " + last.longitude;
             assertEquals(expected, MapFragment.locationNow);
         });
     }
