@@ -117,6 +117,7 @@ public class SearchDataResultActivity extends AppCompatActivity implements Obser
 
 
         if (item.getItemId() == android.R.id.home){
+            FireStoreSubject.getInstance().remove(this);
             finish();
             return true;
         }

@@ -141,10 +141,13 @@ public class ProblemFactory {
 
              }
 
+
              case "Submit sign damage": {
                  return new SignDamage();
-
              }
+
+
+
      }
      return null;
 

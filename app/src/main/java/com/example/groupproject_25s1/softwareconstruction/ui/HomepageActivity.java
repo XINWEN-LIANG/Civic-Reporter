@@ -1,5 +1,6 @@
 package com.example.groupproject_25s1.softwareconstruction.ui;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -16,6 +17,8 @@ import com.example.groupproject_25s1.softwareconstruction.ui.fragments.MapFragme
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ReportFragment;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.TrackFragment;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Subject;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
@@ -27,14 +30,19 @@ import androidx.appcompat.widget.Toolbar;
 import java.util.Objects;
 
 
-public class HomepageActivity extends AppCompatActivity {
+public class HomepageActivity extends AppCompatActivity implements Observer {
 
     private BottomNavigationView bottomNav;
 
+    public Context context = this;
 
 
 
 
+    @Override
+    public void become() {
+        FireStoreSubject.getInstance().addObserver(this);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,6 +55,8 @@ public class HomepageActivity extends AppCompatActivity {
             return insets;
         });
 
+        become();
+
         Toolbar toolbar = findViewById(R.id.toolbar_of_usericon);
         setSupportActionBar(toolbar);
 
@@ -57,8 +67,9 @@ public class HomepageActivity extends AppCompatActivity {
         new CountDownTimer(10_00, 10_00) {
             public void onTick(long millisUntilFinished) {
                 if ( FireStoreSubject.getInstance().isChange()){
-                    FireStoreSubject.getInstance().sendMessage();
-                    FireStoreSubject.getInstance().setCheckChange();
+                    if (!FireStoreSubject.listOfUIObserver.isEmpty()) {
+                        FireStoreSubject.getInstance().sendMessage(FireStoreSubject.listOfUIObserver.get(FireStoreSubject.listOfUIObserver.size() - 1));
+                    }
                 }
             }
             @Override
@@ -113,7 +124,6 @@ public class HomepageActivity extends AppCompatActivity {
         if (item.getItemId() == R.id.action_user) {
             Intent intent = new Intent(HomepageActivity.this, UserPageActivity.class);
             startActivity(intent);
-
             return true;
         }
 
