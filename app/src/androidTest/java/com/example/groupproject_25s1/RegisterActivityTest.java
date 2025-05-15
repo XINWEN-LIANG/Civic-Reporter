@@ -29,11 +29,13 @@ public class RegisterActivityTest {
     }
 
     @Test
+    //Test that the button is in the correct initial state when the screen loads
     public void testInitialButtonState() {
         onView(withId(R.id.register_button)).check(matches(not(isEnabled())));
     }
 
     @Test
+    // empty account register
     public void testEmptyFields() {
         onView(withId(R.id.register_email)).perform(replaceText(""));
         onView(withId(R.id.register_password)).perform(replaceText(""));
@@ -42,6 +44,7 @@ public class RegisterActivityTest {
     }
 
     @Test
+    // Password miss match
     public void testPasswordMismatch() {
         onView(withId(R.id.register_email)).perform(replaceText("test@example.com"));
         onView(withId(R.id.register_password)).perform(replaceText("password123"));
@@ -50,6 +53,7 @@ public class RegisterActivityTest {
     }
 
     @Test
+    // Test whether the loading progress bar shows and hides correctly
     public void testLoadingProgressBarVisibility() {
         onView(withId(R.id.register_email)).perform(replaceText("test123@example.com"));
         onView(withId(R.id.register_password)).perform(replaceText("password123"));

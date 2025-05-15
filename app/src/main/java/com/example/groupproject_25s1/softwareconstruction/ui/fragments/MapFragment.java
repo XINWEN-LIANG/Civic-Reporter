@@ -129,8 +129,6 @@ public class MapFragment extends Fragment implements OnMapReadyCallback, Observe
                     .title("Selected Location")
                     .draggable(true));
 
-            // TODO：add selected location to Activity，such as：
-            // ((HomepageActivity)getActivity()).setSelectedLocation(latLng);
         });
 
         map.setOnInfoWindowClickListener(infoWindowClickListener);

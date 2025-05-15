@@ -16,7 +16,7 @@ public class NotificationObserver implements ReportStatusObserver {
     public void onReportStatusChanged(MunicipalReport report, String oldStatus, String newStatus) {
         Toast.makeText(
                 context,
-                "问题\"" + report.getTitle() + "\"状态已从" + oldStatus + "更新为" + newStatus,
+                "problem\"" + report.getTitle() + "\"status updated from" + oldStatus + "to" + newStatus,
                 Toast.LENGTH_SHORT
         ).show();
     }
@@ -25,7 +25,7 @@ public class NotificationObserver implements ReportStatusObserver {
     public void onReportSubmitted(MunicipalReport report) {
         Toast.makeText(
                 context,
-                "问题\"" + report.getTitle() + "\"已成功提交",
+                "problem\"" + report.getTitle() + "\"successfully Submitted",
                 Toast.LENGTH_SHORT
         ).show();
     }

@@ -41,9 +41,10 @@ public class MapFragmentTest {
     public ActivityScenarioRule<HomepageActivity> activityRule =
             new ActivityScenarioRule<>(HomepageActivity.class);
 
-    /**
-     * Matcher to assert selected item on BottomNavigationView
-     */
+
+
+
+    //Matcher to assert selected item on BottomNavigationView
     private static Matcher<View> hasSelectedItemId(final int itemId) {
         return new TypeSafeMatcher<View>() {
             @Override
@@ -59,18 +60,17 @@ public class MapFragmentTest {
         };
     }
 
-    /**
-     * test1 – the Google Map should be visible on launch
-     */
+
     @Test
+    //test the Google Map should be visible on launch
     public void testMapFragmentLoads() {
         onView(withId(R.id.map)).check(matches(isDisplayed()));
     }
 
-    /**
-     * test2 – one tap on the map should add a red marker
-     */
+
+
     @Test
+    //test one tap on the map should add a red marker
     public void testMapClickAddsMarker() {
         onView(withId(R.id.map)).perform(click());
         activityRule.getScenario().onActivity(activity -> {
@@ -81,10 +81,9 @@ public class MapFragmentTest {
     }
 
 
-    /**
-     * test3 – showInfoWindow() should display an InfoWindow with the correct title
-     */
+
     @Test
+    //test showInfoWindow() should display an InfoWindow with the correct title
     public void testMarkerShowsInfoWindow() {
         onView(withId(R.id.map)).perform(click());
         activityRule.getScenario().onActivity(activity -> {
@@ -97,8 +96,8 @@ public class MapFragmentTest {
     }
 
     @Test
+    //Test that clicking the InfoWindow records the correct location
     public void testInfoWindowClickRecordsLocation() {
-
 
         activityRule.getScenario().onActivity(activity -> {
             MapFragment.currentMarker =MapFragment.map.addMarker(new MarkerOptions()

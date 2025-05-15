@@ -20,7 +20,6 @@ public class ToastMatcher extends TypeSafeMatcher<Root> {
         if (type == WindowManager.LayoutParams.TYPE_TOAST) {
             IBinder windowToken = root.getDecorView().getWindowToken();
             IBinder appToken = root.getDecorView().getApplicationWindowToken();
-            // windowToken == appToken 表示这个 Window 是一个 Toast
             return windowToken == appToken;
         }
         return false;

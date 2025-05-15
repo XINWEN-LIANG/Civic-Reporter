@@ -47,7 +47,7 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
 
         mAuth = FirebaseAuth.getInstance();
 
-        // 设置用户姓名
+        // Set user name
         TextView textView = findViewById(R.id.user_name);
         textView.setText(LoginActivity.userName);
 
@@ -63,7 +63,7 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
 
         logoutButton = findViewById(R.id.logoutButton);
         logoutButton.setOnClickListener(v -> {
-            mAuth.signOut(); // Firebase 用户退出登录
+            mAuth.signOut(); // Sign out the Firebase user
             Intent intent = new Intent(UserPageActivity.this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -73,7 +73,7 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
-            finish(); // 点击左上角返回按钮时关闭当前 Activity
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);

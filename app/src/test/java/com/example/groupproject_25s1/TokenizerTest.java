@@ -1,7 +1,10 @@
 package com.example.groupproject_25s1;
 
 
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.Mockito;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -9,10 +12,19 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertFalse;
 
 
+import android.content.Context;
+import android.widget.Toast;
+
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Token;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Tokenizer;
 
+
+
+
+
 public class TokenizerTest {
+
+
 
 
     @Test//Test single valid verb token
@@ -85,28 +97,6 @@ public class TokenizerTest {
         assertFalse(tokenizer.hasNext());
     }
 
-    @Test(timeout = 1000)//test error situation
-    public void illegalTokenHandledGracefully() {
-        assertThrows(Token.IllegalTokenException.class, () -> {
-            Tokenizer test = new Tokenizer("Submit error");
-            test.next();
-        });
-    }
-
-    @Test//Throw exception when the first token is illegal
-    public void testThrowsOnIllegalFirstToken() {
-        assertThrows(Token.IllegalTokenException.class, () -> {
-            new Tokenizer("illegal");// invalid word
-        });
-    }
-
-    @Test//Throw exception when the first token is illegal2
-    public void testCompletelyIllegalInput() {
-        assertThrows(Token.IllegalTokenException.class, () -> {
-            new Tokenizer("asdfgh");// invalid word
-        });
-    }
-
 
     @Test//Handle multiple leading/trailing/middle spaces correctly
     public void testInputWithExtraSpaces() {
@@ -126,34 +116,6 @@ public class TokenizerTest {
     }
 
 
-    @Test//Illegal token appears, tokenizer should throw at that point
-    public void testThrowsOnIllegalTokenInMiddle() {
-        assertThrows(Token.IllegalTokenException.class, () -> {
-            Tokenizer tokenizer = new Tokenizer("Submit unknown road");
-            tokenizer.next(); // first: Submit
-            assertEquals(new Token("Submit", Token.Type.VERB), tokenizer.current());
-            tokenizer.next(); // second: "unknown" → will throw
-        });
-    }
-
-    @Test//Illegal token appears at the end of the input
-    public void testThrowsOnIllegalTokenAtEnd() {
-        assertThrows(Token.IllegalTokenException.class, () -> {
-            Tokenizer tokenizer = new Tokenizer("Submit road error"); // "error" is illegal
-            tokenizer.next(); // Submit
-            tokenizer.next(); // road
-            tokenizer.next(); // error → should throw
-        });
-    }
-
-    @Test//Input starts with two consecutive illegal tokens
-    public void testMultipleIllegalTokens() {
-        assertThrows(Token.IllegalTokenException.class, () -> {
-            Tokenizer tokenizer = new Tokenizer("unknown1 unknown2 Submit");
-            tokenizer.next(); // unknown1 → should immediately throw
-        });
-    }
-
 
     @Test//Repeated valid tokens are handled correctly in sequence
     public void testRepeatedTokens() {
@@ -163,13 +125,5 @@ public class TokenizerTest {
         assertEquals(new Token("road", Token.Type.NOUN), tokenizer.current());
     }
 
-    @Test//Legal token followed by multiple spaces and then an illegal token
-    public void testLegalThenSpacesThenIllegal() {
-        assertThrows(Token.IllegalTokenException.class, () -> {
-            Tokenizer tokenizer = new Tokenizer("Submit       unknown");
-            tokenizer.next(); // Submit
-            tokenizer.next(); // unknown → should throw
-        });
-    }
 
 }

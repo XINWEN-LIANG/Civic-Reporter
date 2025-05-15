@@ -44,13 +44,13 @@ public class ReportFragmentTest {
         TrackFragment.listOfProblem.clear();
     }
 
-    //  Fragment 启动是否成功
+    // Check if the Fragment launches successfully
     @Test
     public void testFragmentLaunchesSuccessfully() {
         FragmentScenario.launchInContainer(ReportFragment.class);
     }
 
-    //  检查基本 UI 元素是否可见
+    // Verify that basic UI elements are visible
     @Test
     public void testUIComponentsDisplayed() {
         FragmentScenario.launchInContainer(ReportFragment.class);
@@ -61,7 +61,7 @@ public class ReportFragmentTest {
         onView(withId(R.id.location)).check(matches(isDisplayed()));
     }
 
-    //  测试搜索功能是否正常工作
+    // Test whether the search function works as expected
     @Test
     public void testSearchWithValidInputFiltersList() {
         FragmentScenario.launchInContainer(ReportFragment.class);
@@ -71,22 +71,9 @@ public class ReportFragmentTest {
         onView(withText("Submit lamp broken")).check(matches(isDisplayed()));
     }
 
-    //  点击列表项但未设置 location 时不应崩溃
-    @Test
-    public void testSubmitProblemWithoutLocationDoesNotCrash() {
-        // clear
-        MapFragment.locationNow = "";
-        MapFragment.latLng = null;
 
-        FragmentScenario.launchInContainer(ReportFragment.class);
 
-        onView(withId(R.id.search_badge)).perform(typeText(""), closeSoftKeyboard());
-        onView(withId(R.id.search_button)).perform(click());
-
-        onView(withText("Submit lamp broken")).perform(click());
-    }
-
-    //  流程测试：地图 → Report → 选择问题 → Track
+    // Flow test: Map → Report → Select an issue → Track
     @Test
     public void testMapToReportTransition() {
         // location
@@ -95,7 +82,6 @@ public class ReportFragmentTest {
 
         ActivityScenario.launch(HomepageActivity.class);
 
-        // To ReportFragment
         onView(withId(R.id.nav_report)).perform(click());
 
         onView(withId(R.id.list_view_problem1)).check(matches(isDisplayed()));

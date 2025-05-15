@@ -31,46 +31,46 @@ public class UserPageActivityTest {
 
 
 
-
     @Before
     public void setup() {
         LoginActivity.userName = "TestUser";
     }
 
     @Test
+    //Test that the user's name is correctly displayed on the screen
     public void testUserNameIsDisplayed() {
         ActivityScenario.launch(UserPageActivity.class);
         onView(withText("TestUser")).check(matches(isDisplayed()));
     }
 
     @Test
+    // data page button launches DataPageActivity
     public void testDataPageButtonOpensDataPageActivity() {
         ActivityScenario<UserPageActivity> scenario = ActivityScenario.launch(UserPageActivity.class);
         onView(withId(R.id.dataPage)).perform(click());
-
         onView(withText("Show data page")).check(doesNotExist());
     }
 
     @Test
+    //Test that pressing the back button closes the current activity
     public void testBackButtonClosesActivity() {
         ActivityScenario<UserPageActivity> scenario = ActivityScenario.launch(UserPageActivity.class);
         // click
         pressBackUnconditionally();
     }
 
-    /** 1) Toolbar Up (home-as-up) should also finish the Activity */
+
     @Test
+    //Verify that tapping the toolbar's up button closes the activity
     public void testToolbarUpButtonClosesActivity() {
         ActivityScenario<UserPageActivity> sce = ActivityScenario.launch(UserPageActivity.class);
-        // click the Toolbar's Up arrow (contentDescription = "Navigate up")
         onView(withContentDescription("Navigate up")).perform(click());
-        // the activity should no longer exist
         sce.onActivity(act -> {
             act.isFinishing();
         });
     }
 
-    /** 2) Log Out button signs out from FirebaseAuth and returns to LoginActivity */
+    // Log Out button signs out from FirebaseAuth and returns to LoginActivity
     @Test
     public void testLogoutButtonSignsOutAndReturnsToLogin() {
         ActivityScenario<UserPageActivity> sce = ActivityScenario.launch(UserPageActivity.class);
@@ -79,7 +79,6 @@ public class UserPageActivityTest {
             onView(withId(R.id.logoutButton)).perform(click());
             // FirebaseAuth.getInstance().getCurrentUser() should now be null
             assertNull(FirebaseAuth.getInstance().getCurrentUser());
-            // an Intent to LoginActivity must have been fired
             intended(hasComponent(LoginActivity.class.getName()));
         } finally {
             Intents.release();

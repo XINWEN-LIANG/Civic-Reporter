@@ -8,17 +8,8 @@ import com.example.groupproject_25s1.softwareconstruction.ui.problem.FireFightin
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.FitnessEquipmentDamage;
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.HandrailDamage;
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.LampBroken;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.PedestrianPathsOccupied;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.PublicDrinkingWaterPointsDamage;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.PublicGreenSpaceDamage;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.PublicSurveillanceDamage;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.PublicToiletProblem;
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.PublicWifiDamage;
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.RoadProblem;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.TelephoneBoothDamage;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.TrafficLightDamage;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.UrbanNoise;
-import com.example.groupproject_25s1.softwareconstruction.ui.problem.VegetationNeedPruning;
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.WaterPollution;
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.Littering;
 import com.example.groupproject_25s1.softwareconstruction.ui.problem.DisableEquipmentDamage;
