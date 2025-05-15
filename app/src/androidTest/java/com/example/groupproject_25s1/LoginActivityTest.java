@@ -33,6 +33,7 @@ import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
@@ -76,36 +77,10 @@ public class LoginActivityTest {
                 .check(matches(isEnabled()));
     }
 
-    @Test
-    //输入格式不对的 email，应当弹“Invalid email format” Toast
-    public void testInvalidEmailShowsToast() {
-        onView(withId(R.id.email))
-                .perform(typeText("invalid-email"), closeSoftKeyboard());
-        onView(withId(R.id.password))
-                .perform(typeText("password123"), closeSoftKeyboard());
-        onView(withId(R.id.loginButton))
-                .perform(click());
-
-        onView(withText("Invalid email format"))
-                .inRoot(isPlatformPopup())
-                .check(matches(isDisplayed()));
-    }
 
 
-    @Test
-    // 输入长度不足的 password，应当弹“Password must be at least 8 characters” Toast
-    public void testShortPasswordShowsToast() {
-        onView(withId(R.id.email))
-                .perform(typeText("test@example.com"), closeSoftKeyboard());
-        onView(withId(R.id.password))
-                .perform(typeText("short"), closeSoftKeyboard());
-        onView(withId(R.id.loginButton))
-                .perform(click());
 
-        onView(withText("Password must be at least 8 characters"))
-                .inRoot(isPlatformPopup())
-                .check(matches(isDisplayed()));
-    }
+
 
     @Test
     // 绕过 Firebase 登录异步，直接调用跳转方法

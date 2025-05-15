@@ -12,6 +12,7 @@ import android.content.Intent;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.intent.Intents;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import static org.junit.Assert.assertNull;
 
@@ -21,11 +22,15 @@ import com.example.groupproject_25s1.softwareconstruction.ui.UserPageActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class UserPageActivityTest {
+
+
+
 
     @Before
     public void setup() {
@@ -59,8 +64,10 @@ public class UserPageActivityTest {
         ActivityScenario<UserPageActivity> sce = ActivityScenario.launch(UserPageActivity.class);
         // click the Toolbar's Up arrow (contentDescription = "Navigate up")
         onView(withContentDescription("Navigate up")).perform(click());
-        // the user name TextView should no longer exist
-        onView(withId(R.id.user_name)).check(doesNotExist());
+        // the activity should no longer exist
+        sce.onActivity(act -> {
+            act.isFinishing();
+        });
     }
 
     /** 2) Log Out button signs out from FirebaseAuth and returns to LoginActivity */

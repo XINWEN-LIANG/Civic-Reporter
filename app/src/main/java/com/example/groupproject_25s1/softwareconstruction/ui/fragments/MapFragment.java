@@ -96,21 +96,7 @@ public class MapFragment extends Fragment implements OnMapReadyCallback, Observe
 
 
 
-
-        // click：add/update red marker
-        map.setOnMapClickListener(latLng -> {
-            if (currentMarker != null) currentMarker.remove();
-
-            currentMarker = map.addMarker(new MarkerOptions()
-                    .position(latLng)
-                    .title("Selected Location")
-                    .draggable(true));
-
-            // TODO：add selected location to Activity，such as：
-            // ((HomepageActivity)getActivity()).setSelectedLocation(latLng);
-        });
-
-        map.setOnInfoWindowClickListener(marker -> {
+        infoWindowClickListener = marker -> {
             if (marker.getTitle().equals("Selected Location")){
                 latLng = marker.getPosition();
 
@@ -126,12 +112,30 @@ public class MapFragment extends Fragment implements OnMapReadyCallback, Observe
                         .commit();
                 bottomNavigationView.setSelectedItemId(R.id.nav_report);
 
-               String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
-               locationNow = locationOfPlace;
-               listOfLocationOfPlace.add(locationOfPlace);
+                String locationOfPlace = "latitude: "+latitude+"   "+"longitude: "+longitude;
+                locationNow = locationOfPlace;
+                listOfLocationOfPlace.add(locationOfPlace);
             }
 
+        };
+
+
+        // click：add/update red marker
+        map.setOnMapClickListener(latLng -> {
+            if (currentMarker != null) currentMarker.remove();
+
+            currentMarker = map.addMarker(new MarkerOptions()
+                    .position(latLng)
+                    .title("Selected Location")
+                    .draggable(true));
+
+            // TODO：add selected location to Activity，such as：
+            // ((HomepageActivity)getActivity()).setSelectedLocation(latLng);
         });
+
+        map.setOnInfoWindowClickListener(infoWindowClickListener);
+
+
 
     }
 }
