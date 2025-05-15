@@ -13,13 +13,13 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="testDataPageSearchSuccessNavigatesToResult()">
+      <SelectionState runConfigName="testNonEmptyListHidesReminderAndShowsContent()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="RegisterActivityTest">
+      <SelectionState runConfigName="testNavigateToTrack()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="LogoutTest">
+      <SelectionState runConfigName="testUserNameIsDisplayed()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

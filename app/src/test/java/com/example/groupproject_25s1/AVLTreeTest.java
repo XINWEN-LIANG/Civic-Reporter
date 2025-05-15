@@ -1,7 +1,8 @@
 package com.example.groupproject_25s1;
 
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.AVLTree;
 import com.google.firebase.firestore.DocumentSnapshot;

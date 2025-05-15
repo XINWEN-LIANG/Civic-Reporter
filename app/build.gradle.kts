@@ -57,9 +57,7 @@ dependencies {
     androidTestImplementation ("androidx.test.espresso:espresso-intents:3.5.1")
     androidTestImplementation ("androidx.test.espresso:espresso-idling-resource:3.5.1")
     androidTestImplementation ("androidx.test.uiautomator:uiautomator:2.2.0")
-
     testImplementation ("org.mockito:mockito-core:4.+")
-
 
 
     implementation(libs.androidx.core.ktx)
