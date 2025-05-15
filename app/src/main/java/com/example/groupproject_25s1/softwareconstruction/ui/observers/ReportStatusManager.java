@@ -38,12 +38,12 @@ public class ReportStatusManager {
         String oldStatus = report.getStatus();
         report.setStatus(newStatus);
 
-        // 通知所有观察者
+        // Notify all observers
         for (ReportStatusObserver observer : observers) {
             observer.onReportStatusChanged(report, oldStatus, newStatus);
         }
 
-        // 更新Firebase数据
+        // Update data in Firebase
         if (report.getId() != null) {
             FirebaseFirestore.getInstance()
                     .collection("reports")
@@ -53,7 +53,7 @@ public class ReportStatusManager {
     }
 
     public void notifyReportSubmitted(MunicipalReport report) {
-        // 通知所有观察者
+        // Notify all observers again
         for (ReportStatusObserver observer : observers) {
             observer.onReportSubmitted(report);
         }

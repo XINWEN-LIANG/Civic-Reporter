@@ -28,6 +28,7 @@ public class LogoutTest {
     }
 
     @Test
+    //Test logout returns to login page
     public void logoutButton_redirectsToLoginActivity() {
         ActivityScenario.launch(UserPageActivity.class);
 

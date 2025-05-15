@@ -33,13 +33,13 @@ public class TrackFragmentTest {
     }
 
     @Test
-    // 确保 fragment 能正常 inflate 并显示根视图
+    //Ensure the fragment inflates properly and the root view is displayed
     public void testFragmentLaunchesSuccessfully() {
         FragmentScenario.launchInContainer(TrackFragment.class);
     }
 
     @Test
-    // 验证空数据时 EmptyView 会出现且列表隐藏
+    // Verify that the EmptyView is shown and the list is hidden when there's no data
     public void testEmptyListShowsReminder() {
         FragmentScenario.launchInContainer(TrackFragment.class);
 
@@ -49,18 +49,17 @@ public class TrackFragmentTest {
     }
 
     @Test
-    //准备一条 ProblemProgress，项目正确渲染。
+    // Prepare a sample ProblemProgress item and check that it renders correctly
     public void testNonEmptyListHidesReminderAndShowsContent() {
         ProblemProgress problem = new ProblemProgress("Test Problem", R.drawable.ic_launcher_foreground);
         problem.setSolvedProgress(50);
         TrackFragment.listOfProblem.add(problem);
 
-        // Add a place to the corresponding position
+        // Add a place
         MapFragment.listOfLocationOfPlace.add("Test Place");
 
         FragmentScenario.launchInContainer(TrackFragment.class);
 
-        //Not empty
         onView(withId(R.id.textToRemind))
                 .check(matches(not(isDisplayed())));
 

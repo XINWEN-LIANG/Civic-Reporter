@@ -37,8 +37,7 @@ public class Tokenizer {
             return;
         }
 
-
-
+        // turn into lower word
         String[] listOfString = buffer.split("\\s+");
         String firstWord = listOfString[0];
         String lowerWord = firstWord.toLowerCase();

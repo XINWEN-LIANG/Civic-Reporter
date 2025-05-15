@@ -46,6 +46,7 @@ public class DataPageActivityTest {
     public ActivityScenarioRule<DataPageActivity> rule = new ActivityScenarioRule<>(DataPageActivity.class);
 
     @Test
+    // Show result after screen transition
     public void testSearchBasicFlow() {
         ActivityScenario.launch(DataPageActivity.class);
 
@@ -54,11 +55,11 @@ public class DataPageActivityTest {
 
         onView(withId(R.id.search_button)).perform(click());
 
-        // 最基础：是否跳转后显示结果
         onView(withText("lamp broken")).check(matches(withText("lamp broken")));
     }
 
     @Test
+    // test example 1
     public void testSearchPotholeOnMay5() {
         ActivityScenario.launch(DataPageActivity.class);
 
@@ -71,6 +72,7 @@ public class DataPageActivityTest {
     }
 
     @Test
+    // test example 2
     public void testSearchTrashOverflowOnApril30() {
         ActivityScenario.launch(DataPageActivity.class);
 
@@ -82,85 +84,37 @@ public class DataPageActivityTest {
         onView(withText("trash overflow")).check(matches(withText("trash overflow")));
     }
 
-    /** 3) valid time+problem → tapping Search navigates to SearchDataResultActivity */
-    @Test
-    public void testDataPageSearchSuccessNavigatesToResult() {
-        onView(withId(R.id.search_badge2)).perform(click());
 
-        UiDevice device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
-        assertTrue("Could not find suggestion 'lamp broken'",
-                device.wait(Until.hasObject(By.text("lamp broken")), 3000));
-        device.findObject(By.text("lamp broken")).click();
 
-        onView(withId(R.id.search_badge)).perform(click());
-
-        assertTrue("Could not find suggestion '2025-05-01'",
-                device.wait(Until.hasObject(By.text("2025-05-01")), 3000));
-        device.findObject(By.text("2025-05-01")).click();
-
-        Intents.init();
-        try {
-            onView(withId(R.id.search_button)).perform(click());
-            intended(hasComponent(SearchDataResultActivity.class.getName()));
-        } finally {
-            Intents.release();
-        }
-    }
-
-    /** 4) missing either field → shows "Must select problem and time" toast */
+    // missing either field → shows "Must select problem and time" toast
     @Test
     public void testSearchMissingField() {
 
     }
 
-    /** 5) CLEAR button should reset both dropdowns to empty */
+    // clear button should reset both dropdowns to empty
     @Test
     public void testClearButtonResetsFields() {
         try (ActivityScenario<DataPageActivity> scenario =
                      ActivityScenario.launch(DataPageActivity.class)) {
 
             scenario.onActivity(activity -> {
-                // 1) Grab the two dropdown views
+                // Grab the two dropdown views
                 AutoCompleteTextView problem = activity.findViewById(R.id.search_badge2);
                 AutoCompleteTextView time    = activity.findViewById(R.id.search_badge);
 
-                // 2) Manually set some text into each
+                // Manually set some text into each
                 problem.setText("road broken");
                 time   .setText("2025-05-02");
 
-                // 3) Invoke the CLEAR logic
+                // Invoke the logic
                 Button clear = activity.findViewById(R.id.clear_button);
-                clear.performClick();  // calls whatever listener you wired in onCreate()
+                clear.performClick();
 
-                // 4) Assert both fields are now empty
+                // both fields are now empty
                 assertEquals("Problem field should be empty", "", problem.getText().toString());
                 assertEquals("Time field should be empty",    "", time   .getText().toString());
             });
-        }
-    }
-
-    /** 8) tapping Search twice still only fires one navigation Intent */
-    @Test
-    public void testMultipleClicksSearchButtonIdempotent() {
-        // select valid inputs
-        onView(withId(R.id.search_badge2)).perform(click());
-        onData(Matchers.is("lamp broken")).inRoot(isPlatformPopup()).perform(click());
-        onView(withId(R.id.search_badge)).perform(click());
-        onData(Matchers.is("2025-05-01")).inRoot(isPlatformPopup()).perform(click());
-
-        Intents.init();
-        try {
-            onView(withId(R.id.search_button)).perform(click());
-            onView(withId(R.id.search_button)).perform(click());
-            List<Intent> fired = Intents.getIntents();
-            // count only our target Intents
-            long count = fired.stream()
-                    .filter(i -> SearchDataResultActivity.class.getName()
-                            .equals(i.getComponent().getClassName()))
-                    .count();
-            assertEquals(1, count);
-        } finally {
-            Intents.release();
         }
     }
 

@@ -50,23 +50,23 @@ public class LoginActivityTest {
 
     @Before
     public void setUp() {
-        Intents.init();    // 准备拦截 Intent
+        Intents.init();
     }
 
     @After
     public void tearDown() {
-        Intents.release(); // 释放 Intent 拦截
+        Intents.release();
     }
 
     @Test
-    // 刚启动，按钮是禁用状态
+    // When first launched, the button is disabled
     public void testLoginButtonInitiallyDisabled() {
         onView(withId(R.id.loginButton))
                 .check(matches(not(isEnabled())));
     }
 
     @Test
-    // 输入合法 email + password 后，按钮才可点击
+    // After entering a valid email and password, the button becomes clickable
     public void testLoginButtonEnabledAfterInput() {
         onView(withId(R.id.email))
                 .perform(typeText("comp2100@anu.edu.au"), closeSoftKeyboard());
@@ -79,11 +79,8 @@ public class LoginActivityTest {
 
 
 
-
-
-
     @Test
-    // 绕过 Firebase 登录异步，直接调用跳转方法
+    // Test tapping the login button with correct email and password
     public void testSuccessfulLoginLaunchesHomepage() {
         ActivityScenario<LoginActivity> scenario = rule.getScenario();
         onView(withId(R.id.email))

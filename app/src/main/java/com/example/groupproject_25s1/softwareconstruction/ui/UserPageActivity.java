@@ -47,7 +47,7 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
 
         mAuth = FirebaseAuth.getInstance();
 
-        // 设置用户姓名
+        // Set user name
         TextView textView = findViewById(R.id.user_name);
         textView.setText(LoginActivity.userName);
 

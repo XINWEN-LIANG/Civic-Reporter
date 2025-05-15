@@ -1,7 +1,8 @@
 package com.example.groupproject_25s1;
 
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.AVLTree;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -74,7 +75,7 @@ public class AVLTreeTest {
     }
 
 
-    /** 0) 新建一棵“只用 data 构造”的树，看看它的 leftNode/rightNode 默认是不是非 null */
+    // Try creating a tree using only data and check if leftNode or rightNode are non-null by default
     @Test
     public void testSingleCtorInitializesChildren() {
         AVLTree single = new AVLTree(mock(DocumentSnapshot.class));
@@ -82,7 +83,7 @@ public class AVLTreeTest {
         assertNotNull("rightNode 不能为 null", single.rightNode);
     }
 
-    /** 00) 空树 find() 应吞掉异常，不修改结果集 */
+    //If the tree is empty, find() should catch the exception and not change the result set
     @Test
     public void testFindOnEmptyTreeDoesNothing() {
         AVLTree tree = new AVLTree();
@@ -91,7 +92,7 @@ public class AVLTreeTest {
         assertTrue(out.isEmpty());
     }
 
-    /** 000) isLarger2() 对不同日期只比较“月日”部分 */
+    //isLarger2() should only compare the month and day parts of the date, even if the years are different
     @Test
     public void testIsLarger2_Ordering() {
         AVLTree tree = new AVLTree();

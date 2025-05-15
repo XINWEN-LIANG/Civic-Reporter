@@ -6,11 +6,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ReportTypeConfig {
-    // 问题类型到图标资源ID的映射
+
+    // Mapping from problem type to icon resource ID
     public static final Map<String, Integer> TYPE_ICONS = new HashMap<>();
 
     static {
-        // 初始化问题类型的图标
+        // Initialize icons for each problem type
         TYPE_ICONS.put("lamp_broken", R.drawable.lamp);
         TYPE_ICONS.put("road_problem", R.drawable.roadproblem);
         TYPE_ICONS.put("fitness_equipment_damage", R.drawable.roadproblem);
@@ -26,7 +27,7 @@ public class ReportTypeConfig {
         TYPE_ICONS.put("bus_station_damage", R.drawable.roadproblem);
     }
 
-    // 将显示名称转换为代码
+    // Convert display name to internal code
     public static String getTypeCode(String displayName) {
         switch (displayName) {
             case "Submit lamp broken": return "lamp_broken";

@@ -9,7 +9,7 @@ public class ReportFactoryProducer {
     private static final Map<String, ReportFactory> factoryMap = new HashMap<>();
 
     static {
-        // 为每种问题类型创建工厂
+        //Set up a factory class for every kind of problem
         String[] problemTypes = {
                 "Submit lamp broken",
                 "Submit road problem",

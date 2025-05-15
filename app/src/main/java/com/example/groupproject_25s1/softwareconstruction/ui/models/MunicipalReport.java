@@ -22,16 +22,16 @@ public abstract class MunicipalReport {
         this.locationAddress = locationAddress;
         this.reporterEmail = reporterEmail;
         this.createdAt = new Date();
-        this.status = "已提交";
+        this.status = "as submitted";
     }
 
-    // 获取问题类型
+    // Get the selected problem type
     public abstract String getReportType();
 
-    // 获取问题图标资源ID
+    // Retrieve the icon resource ID based on problem type
     public abstract int getIconResourceId();
 
-    // 保存报告到Firebase
+    // Save the report to Firebase database
     public void saveToFirebase(FirebaseFirestore db, final ReportCallback callback) {
         Map<String, Object> reportData = new HashMap<>();
         reportData.put("type", getReportType());
@@ -58,7 +58,7 @@ public abstract class MunicipalReport {
                 });
     }
 
-    // Getter和Setter方法
+    // Getter , Setter method
     public String getId() {
         return id;
     }
@@ -91,7 +91,6 @@ public abstract class MunicipalReport {
         this.status = status;
     }
 
-    // 回调接口
     public interface ReportCallback {
         void onSuccess(String reportId);
         void onFailure(String errorMessage);

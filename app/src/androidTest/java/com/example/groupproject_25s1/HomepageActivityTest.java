@@ -44,73 +44,62 @@ public class HomepageActivityTest {
 
     @Before
     public void setUp() {
-        // 初始化 Espresso-Intents，以便验证 Intent
         Intents.init();
     }
 
     @After
     public void tearDown() {
-        // 释放 Espresso-Intents
         Intents.release();
     }
 
-    /** 测试启动后默认加载 MapFragment（Home） */
+    //After launch, the app loads MapFragment (Home) by default
     @Test
     public void testInitialFragmentIsMap() {
-        // 地图视图应可见
         onView(withId(R.id.map)).check(matches(isDisplayed()));
-        // 标题应为 "Home"
         onView(withText("Home")).check(matches(isDisplayed()));
     }
 
-    /** 点击底部导航 “Report” 切换到 ReportFragment */
+    // Tap the bottom nav "Report" to switch to ReportFragment
     @Test
     public void testNavigateToReport() {
         onView(withId(R.id.nav_report)).perform(click());
-        // ReportFragment 中的搜索输入框或按钮
         onView(withId(R.id.search_button)).check(matches(isDisplayed()));
     }
 
-    /** 点击底部导航 “Map” 切换到 MapFragment */
+    // Tap "Map" to switch back to MapFragment
     @Test
     public void testNavigateToMap() {
         onView(withId(R.id.nav_map)).perform(click());
-        // MapFragment 中唯一的地图容器
         onView(withId(R.id.map)).check(matches(isDisplayed()));
     }
 
 
-    /** 点击底部导航 “Track” 切换到 TrackFragment */
+    // Tap "Track" to switch to TrackFragment
     @Test
     public void testNavigateToTrack() {
         onView(withId(R.id.nav_track)).perform(click());
-        // TrackFragment 中的列表
         onView(withId(R.id.textToRemind)).check(matches(isDisplayed()));
-    }//here change
+    }
 
-    /** 再次点击 “Home” 切换回 MapFragment */
+
+    //Tap "Home" again to return to MapFragment
     @Test
     public void testNavigateBackToMap() {
-        // 先切换到 Track
         onView(withId(R.id.nav_track)).perform(click());
-        // 再切换回 Home
         onView(withId(R.id.nav_map)).perform(click());
         onView(withText("Home")).check(matches(isDisplayed()));
         onView(withId(R.id.map)).check(matches(isDisplayed()));
     }
 
-    /** 点击工具栏右上角用户图标，启动 UserPageActivity */
+    // Tap the user icon at the top right of the toolbar to launch UserPageActivity
     @Test
     public void testUserIconOpensUserPage() {
-        // 直接点击 action_user 按钮
         onView(withId(R.id.action_user)).perform(click());
-        // 验证启动了 UserPageActivity
         intended(hasComponent(UserPageActivity.class.getName()));
     }
 
     @Test
     public void testBottomNavItemCount() {
-        // 定位到 BottomNavigationMenuView，然后断言它有 3 个子 View
         onView(allOf(
                 isAssignableFrom(BottomNavigationMenuView.class),
                 isDescendantOfA(withId(R.id.bottom_navigation))
@@ -118,7 +107,6 @@ public class HomepageActivityTest {
     }
 
 
-    //切到每个 Fragment 后，Toolbar 上的标题要跟菜单 label 保持一致
     private void assertToolbarTitle(String title) {
         onView(allOf(
                 withText(title),
@@ -136,14 +124,14 @@ public class HomepageActivityTest {
         assertToolbarTitle("Home");
     }
 
-    //在 ReportFragment 输入框里输入文字，点击搜索按钮后可以观察到某个结果 View 被触发
-    /*@Test
+    // ReportFragment
+    /*
+    @Test
     public void testReportSearchFlow() {
         onView(withId(R.id.nav_report)).perform(click());
         onView(withId(R.id.search_input))
                 .perform(typeText("park"), closeSoftKeyboard());
         onView(withId(R.id.search_button)).perform(click());
-        // 比如搜索后会显示一个 RecyclerView
         onView(withId(R.id.recycler_view_report_results))
                 .check(matches(isDisplayed()));
     }*/
