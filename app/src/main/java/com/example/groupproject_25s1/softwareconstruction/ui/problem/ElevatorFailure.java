@@ -7,6 +7,6 @@ public class ElevatorFailure implements Problem{
 
     @Override
     public ProblemProgress ceartProblemProgress() {
-        return new ProblemProgress("elevator failure", R.drawable.escalator_failure);
+        return new ProblemProgress("elevator failure", R.drawable.elevator_failure);
     }
 }

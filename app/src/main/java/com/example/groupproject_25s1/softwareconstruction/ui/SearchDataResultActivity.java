@@ -91,7 +91,7 @@ public class SearchDataResultActivity extends AppCompatActivity implements Obser
                 ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.drainage_system_blocked);
                 listOfProblemOfData.add(problem);
             } else if (problemType.equals("elevator failure")) {
-                ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.escalator_failure);
+                ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.elevator_failure);
                 listOfProblemOfData.add(problem);
             } else if (problemType.equals("sign damage")) {
                 ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.sign_damage);

@@ -2,7 +2,6 @@ package com.example.groupproject_25s1.softwareconstruction.ui;
 
 import android.content.Context;
 import android.content.Intent;
-import android.location.Location;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -15,8 +14,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.groupproject_25s1.R;
 
-import android.content.res.AssetManager;
-import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.MenuItem;
 import android.view.View;
@@ -27,13 +24,8 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
-
-import com.example.groupproject_25s1.softwareconstruction.ui.fragments.MapFragment;
-import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProblemProgress;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProblemProgressForData;
-import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressAdapter;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressAdapterForData;
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ReportFragment;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.AVLTree;
@@ -41,18 +33,11 @@ import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubj
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 public class DataPageActivity extends AppCompatActivity implements Observer {
@@ -104,7 +89,7 @@ public class DataPageActivity extends AppCompatActivity implements Observer {
                 "2025-05-03", "2025-05-04","2025-05-05","2025-05-06","2025-05-07","2025-05-08","2025-05-09","2025-05-10","2025-05-11",
                 "2025-05-12","2025-05-13","2025-05-14","2025-05-15","2025-05-16","2025-05-17","2025-05-18","2025-05-19","2025-05-20",
                 "2025-05-21","2025-05-22","2025-05-23","2025-05-24","2025-05-25","2025-05-26","2025-05-27","2025-05-28","2025-05-29",
-                "2025-05-30", "2025-05-31","2025-06-01","2025-06-02","2025-06-03","2025-06-04","2025-06-05","2025-06-06","2025-06-07",
+                "2025-05-30","2025-05-31","2025-06-01","2025-06-02","2025-06-03","2025-06-04","2025-06-05","2025-06-06","2025-06-07",
                 "2025-06-08","2025-06-09","2025-06-10","2025-06-11","2025-06-12","2025-06-13","2025-06-14","2025-06-15","2025-06-16",
                 "2025-06-17","2025-06-18","2025-06-19","2025-06-20","2025-06-21","2025-06-22","2025-06-23","2025-06-24","2025-06-25",
                 "2025-06-26","2025-06-27","2025-06-28","2025-06-29","2025-06-30","2025-07-01","2025-07-02","2025-07-03","2025-07-04",
@@ -221,7 +206,7 @@ public class DataPageActivity extends AppCompatActivity implements Observer {
                             ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.drainage_system_blocked);
                             listOfProblemOfData.add(problem);
                         } else if (problemType.equals("elevator failure")) {
-                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.escalator_failure);
+                            ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.elevator_failure);
                             listOfProblemOfData.add(problem);
                         } else if (problemType.equals("sign damage")) {
                             ProblemProgressForData problem = new ProblemProgressForData(problemType, time, location, R.drawable.sign_damage);
