@@ -22,7 +22,7 @@ import java.util.List;
  * Use the {@link TrackFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class TrackFragment extends Fragment implements Observer {
+public class TrackFragment extends Fragment {
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -36,10 +36,7 @@ public class TrackFragment extends Fragment implements Observer {
     public static List<ProblemProgress> listOfProblem = new ArrayList<>();
 
 
-    @Override
-    public void become() {
-        FireStoreSubject.getInstance().addObserver(requireContext());
-    }
+
 
     public TrackFragment() {
         // Required empty public constructor
@@ -77,7 +74,7 @@ public class TrackFragment extends Fragment implements Observer {
                              Bundle savedInstanceState) {
 
 
-        become();
+
 
 
         // Inflate the layout for this fragment

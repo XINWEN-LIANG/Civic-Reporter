@@ -63,6 +63,7 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
 
         logoutButton = findViewById(R.id.logoutButton);
         logoutButton.setOnClickListener(v -> {
+            FireStoreSubject.getInstance().removeAll();
             mAuth.signOut(); // Firebase 用户退出登录
             Intent intent = new Intent(UserPageActivity.this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -73,6 +74,8 @@ public class UserPageActivity extends AppCompatActivity implements Observer {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
+            FireStoreSubject.getInstance().remove(this);
+
             finish(); // 点击左上角返回按钮时关闭当前 Activity
             return true;
         }

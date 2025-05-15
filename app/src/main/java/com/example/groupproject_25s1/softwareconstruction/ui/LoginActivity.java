@@ -30,6 +30,7 @@ import android.widget.Toast;
 
 public class LoginActivity extends AppCompatActivity {
 
+    public static String userPassword;
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private ProgressBar loginProgressBar;

@@ -163,7 +163,7 @@ public class DataPageActivity extends AppCompatActivity implements Observer {
                 searchTree.find(inputTime, inputProblem, searchResult);
                 searchSet = searchResult;
                 if (searchSet.isEmpty()){
-                    Toast.makeText(context, "We don't this record", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, "We don't have this record", Toast.LENGTH_SHORT).show();
                 }else {
                     Intent intent = new Intent(DataPageActivity.this, SearchDataResultActivity.class);
                     startActivity(intent);
@@ -293,6 +293,7 @@ public class DataPageActivity extends AppCompatActivity implements Observer {
 
 
         if (item.getItemId() == android.R.id.home){
+            FireStoreSubject.getInstance().remove(this);
             finish();
             return true;
         }

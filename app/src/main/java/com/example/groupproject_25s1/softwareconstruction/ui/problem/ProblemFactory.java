@@ -140,6 +140,14 @@ public class ProblemFactory {
                  return new PublicWifiDamage();
 
              }
+
+
+             case "Submit sign damage": {
+                 return new SignDamage();
+             }
+
+
+
      }
      return null;
 

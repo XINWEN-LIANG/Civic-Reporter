@@ -14,7 +14,9 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class FireStoreSubject implements Subject {
 
@@ -39,8 +41,8 @@ public class FireStoreSubject implements Subject {
         {
             if (checkChange != set.size() ){
                 whetherChange = true;
+                FireStoreSubject.getInstance().setCheckChange();
             }else {
-
                 whetherChange = false;
             }
         });
@@ -60,17 +62,31 @@ public class FireStoreSubject implements Subject {
 
 
     public void addObserver(Context context){
-
-        listOfUIObserver.add(context);
-
+        if (!listOfUIObserver.contains(context)) {
+            listOfUIObserver.add(context);
+        }
     }
 
     @Override
-    public void sendMessage() {
+    public void sendMessage(Context contextPage) {
+
         for (Context context: listOfUIObserver) {
-            Toast.makeText(context, "There is a new problem submitted into database", Toast.LENGTH_SHORT).show();
+            if (contextPage.equals(context)) {
+                Toast.makeText(context, "There is a new problem submitted into database", Toast.LENGTH_SHORT).show();
+            }
         }
     }
+
+    public void remove(Context context){
+        listOfUIObserver.remove(context);
+    }
+
+    public void removeAll(){
+
+        listOfUIObserver = new ArrayList<>();
+    }
+
+
 
     public static FireStoreSubject getInstance(){
         return instance;

@@ -27,7 +27,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MapFragment extends Fragment implements OnMapReadyCallback, Observer {
+public class MapFragment extends Fragment implements OnMapReadyCallback {
 
     public static GoogleMap.OnInfoWindowClickListener infoWindowClickListener;
 
@@ -50,10 +50,6 @@ public class MapFragment extends Fragment implements OnMapReadyCallback, Observe
     public MapFragment() {}
 
 
-    @Override
-    public void become() {
-        FireStoreSubject.getInstance().addObserver(requireContext());
-    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -61,7 +57,6 @@ public class MapFragment extends Fragment implements OnMapReadyCallback, Observe
 
 
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
-        become();
 
 
         return inflater.inflate(R.layout.fragment_map, container, false);
