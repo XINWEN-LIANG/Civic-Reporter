@@ -109,7 +109,6 @@ public class HomepageActivity extends AppCompatActivity implements Observer {
         });
 
 
-        // 默认选中地图图标并加载地图 Fragment
         bottomNav.setSelectedItemId(R.id.nav_map);
     }
     @Override
