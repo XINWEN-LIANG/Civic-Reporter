@@ -462,9 +462,11 @@ Provide more specific feedback about why certain inputs are invalid.
 *[What features have you implemented? where, how, and why?]* <br>
 *List all features you have completed in their separate categories with their featureId. THe features must be one of the basic/custom features, or an approved feature from Voice Four Feature.*
 
+
+
 ### Basic Features
-1. [LogIn].
-   * Code: [LoginActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads) 
+1. [LogIn]. Description of the feature ... (easy)
+   * Code: [Class LoginActivity, methods  loginButton.setOnClickListener](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads) and Class Y, ...
    * Description of feature: This features integrates Firebase Authentication into the app to manage user authentication. This allows users to securely log in using their credentials, ensuring that only authenticated users can access the app's functionalities. Besides, when users attempt to log in with incorrect credentials, they will receive appropriate error notifications.   <br>
    * Description of your implementation:
         - Utilizes Firebase Authentication for email/password and Google Sign-In methods.
@@ -474,12 +476,46 @@ Provide more specific feedback about why certain inputs are invalid.
             2. Username: comp6442@anu.edu.au Password: comp6442
     <br>
 
-2. [DataFiles]. Description  ... ... (...)
-   * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
-   * Link to the Firebase repo: ...
-
-3. ...search
+2. [DataFiles]. Description  ... ... (easy)
+   * Code to the Data File [we use FireBaseFireStore](https://console.firebase.google.com/project/mygroupassignment-4c3bd/firestore/databases/-default-/data/~2FdataToSaved~2F03j254L6W2XF4CoZyVIn), [search-queries.xml](link-to-file), 
+   * Description of feature: upload more than 2500 data into the FireBaseFireStore and its collection name is **"dataToSaved"**. You can see every problem submitted so far here with problem types, dates and locations. Also in the ReportFragment, every time we submit one problem, and it will be uploaded into the FireStore.
+   * Link to the Firebase repo: <https://console.firebase.google.com/project/mygroupassignment-4c3bd/overview>
    <br>
+
+3. [LoadShowData]. Description  ... ... (easy)
+   * Code to the Data File [Class DataPageActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads).
+   * Description of feature:** Need to wait for a few seconds for it to load data.** We get the FireStore instance in this activity, and then get every DocumentSnapshot in it and add them into the list made for the DataPageActivity. You can see all datas in the activity. 
+   <br>
+
+4. [DataStream]. Description  ... ... (medium)
+   * Code to the Data File [Class DataPageActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads).
+   * Description of feature:** Need to wait for a few seconds for it to load data.** There is an loop CountDownTimer, and every 10 seconds it will run and get the data from the FireStore. And refresh the list to add new data into the list automatically by time order. The later data will list first **but because every people's simulate phone in android studio may different, so the problem submitted just now may be under a few of problems submitted before because of the jet lag between different devices. But you must can see that in one date region when you submit the problem**
+   <br>
+
+5. [Search]. Description  ... ... (medium)
+   * Code to the Data File [Class ReportFragment](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads).  [Class Tokenizer](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads) and [Class Parser](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Parser.java?ref_type=heads) and [Class Word](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Word.java?ref_type=heads) and [Class Verb](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Verb.java?ref_type=heads) and [Class Attribute](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Attribute.java?ref_type=heads) and [Class Noun](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Noun.java?ref_type=heads)
+   * Description of feature: (**Note: the comment of grammar in Parser.java in the code we submit is not the whole grammar. And here we just talk about this fuction roughly. There are more details of how token and tokenizer, parser work above. And we show the whole grammar in the report Parser grammmar above**) we design our own token, tokenizer and parser. And the code of lab6 in this course was referred. We set three type in Token class VERB, ATTRIBUTE, and NOUN. In Tokenizer, we break the whole input into every single word by the space. And we set the rules in the next() method in Tokenizer that it meets words string and they will set the currentToken with corresponding type and String token. If it meets an word not obey the rules, it will show the toast to remind user there is no this type, they should change a way to input content and search. And, in the parser, and this class can get the tokenizer and parse tokenizer and return the corresponding words.
+
+   <br>
+   <br>
+   And then these classes are used in the ReportFragment. In the ReportFragment, we get the content user input into the search badge and then we use this content to build a new Tokenizer, and then use it to make a new Parser, then we use parseWord() to parse this Parser and get Word. Then we input this into a method changeValue() to give every item in the list a weight, and use bestString() method to select the best item to add to the list. The weight they have more, they will be added into the list early. And it will filter the item that has weight 0.
+
+   <br>
+
+
+6. [UXUI]. Description  ... ... (easy)
+   * Code to the Data File [There is the package of our UI design](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/tree/main/app/src/main/res/layout?ref_type=heads)
+   * Description of feature: We set the UI for every activity and fragment. We use the colors we choose cannily and we set the position of each part very carefully. We use the listview, fragment, menu, icon, and cardview and so on to make the UI more beautiful.
+   <br>
+
+
+
+
+7. [UIFeedback]. Description  ... ... (easy)
+   * Code to the Data File [Class LoginActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads) and so on.
+   * Description of feature: We set the the UIFeedback like toast in the activities to remind people of their imporper operation. Like in the LoginActivity. If you input empty text of password or e-mail, it will have a toast that you cannot input empty content. We use it in many field.
+   <br>
+
 
 ### Custom Features
 Feature Category: Privacy <br>
