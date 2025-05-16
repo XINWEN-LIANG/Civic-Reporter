@@ -12,46 +12,51 @@ Stand up Procedure:
 
 
 ## Agenda Items
-| Number |                           Item |
-|:-------|-------------------------------:|
-| [1]    |                     [basic UI] |
-| [2]    | [Define the overall structure] |
-| [3]    |          [finished login page] |
-| [4]    | [ask suggestions of GoogleMap] |
+| Number |                                        Item |
+|:-------|--------------------------------------------:|
+| [1]    |                                  [basic UI] |
+| [2]    |              [Overall architecture review ] |
+| [3]    |                         [Demo login screen] |
+| [4]    |              [ask suggestions of GoogleMap] |
+| [5]    |  [UI prototypes and navigation frameworkUI] |
 
 ## Meeting Minutes
 - [Summary of the progress reports, discussions, decisions, and matters to be confirmed from the meeting.]
 
 ### Report - Summary of progresses
 - Finished login page
-- Basic UI is done
-- GPS function nearly done
+- Basic UI skeleton in place
+- GPS location integration near completion
 
 ### Discussions
-- Whether to use Firebase or local SQLite for data storage.
-- Design layout for the homepage map and pin functionality.
-- How to handle anonymous user submissions.
+- Whether to use Firebase or local SQLite for data storage
+- Design layout for the homepage map and pin functionality
+- How to handle anonymous user submissions
+- Map pin design and layout on home screen
 
 ### Summary of decisions
 - Finalized using Google Maps API for location.
+- Use Google Maps API for map module
 - Team will use a tab-based bottom navigation layout.
 - Decided not to implement guest login to save time.
-- ...
 
 ### Matters to be confirmed
-- How to structure the data stream logic for smoother updates.
-- How to design the most intuitive layout for the issue reporting screen.
-- Whether we should allow photo attachments in reports.
-- 
+- How to structure the data stream logic for smoother updates
+- How to further advance the project, especially the search function
+- Whether we should allow photo attachments in reports
+- How to design the Sigleton
+
 
 
 ## Action Items
-| Task                                       |  Assigned To   | Due Date |
-|:-------------------------------------------|:--------------:|:--------:|
-| [Build map view and implement pin marking] |  [Zihan Tang]  |  [4.27]  |
-| [Data GPS]                                 | [Chaofan Huo]  |  [4.28]  |
-| [Interact-follow]                          | [Xinwen Liang] |  [4.29]  |
-| [Design the function of searching]         | [Yixuan Chen]  |  [4.29]  |
+| Task                                             |  Assigned To   | Due Date |
+|:-------------------------------------------------|:--------------:|:--------:|
+| [Build map view and implement pin marking]       |  [Zihan Tang]  |  [4.27]  |
+| [Build track fragment and implement pin marking] |  [Zihan Tang]  |  [4.27]  |
+| [Data GPS]                                       | [Chaofan Huo]  |  [4.28]  |
+| [Refine UI interaction details]                  | [Xinwen Liang] |  [4.29]  |
+| [Design the function of searching]               | [Chaofan Huo]  |  [4.29]  |
+| [Design the Sigleton]                            | [Chaofan Huo]  |  [4.29]  |
 
 
 

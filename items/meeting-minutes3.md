@@ -14,10 +14,10 @@ Stand up Procedure:
 ## Agenda Items
 | Number |                                                  Item |
 |:-------|------------------------------------------------------:|
-| [1]    | [Discuss Privacy, DataStream, and user interactivity] |
-| [2]    |    [Set timeline for testing, report, and reflection] |
+| [1]    |                    [Discuss factory method, observer] |
+| [2]    | [Design the registration screen and implement logout] |
 | [3]    |         [Review progress on Map, Report, and User UI] |
-| [4]    |                 [Make ideas for the surprise feature] |
+| [4]    |                          [Make ideas for the AVLTree] |
 | [5]    |           [Think about what functions else should do] |
 
 
@@ -26,43 +26,40 @@ Stand up Procedure:
 
 ### Report - Summary of progresses
 - The Map screen has been integrated with Google Maps and displays current location and markers.
-- The Report page has been implemented with a full list of issue types.Report
 - The User page displays the user's email and profile.
-- Navigation between the three main sections (Map, Report, Track) is functional.
-- Basic UI styling has been applied to all pages.
+- Navigation between the three main sections (Map, Report, Track) is finished.
+- UI styling has been applied to all pages.
+- Finished Sigleton
 
 ### Discussions
 - Options for improving the layout of the Report page (e.g., grouping items).
 - How to handle user-submitted data (privacy and validation).
-- what about the logout, is it necessary?
+- Addition of a “Log out” option
 - How many functions else do we need to do.
 
 ### Summary of decisions
 - Layout design for the Report page will be kept simple for now.
 - We will prioritize finishing core features before enhancements.
+- Decide how to design factory method 
 
 ### Matters to be confirmed
-- Who will be responsible for writing and reviewing the final report.
 - How to use the tree data structure in the app.
 - How to add search function in the app.
-- How to design the final report.
- 
-### Plan
-- finish the function of the searching on May 8th. 
-- finish the basic function LoadShowData on May 8th.
-- finish the Privacy, DataStream on May 9th. 
-- As for the test, we plan to use two days to finish it. 
-- About the last days until 15th, we plan to finish the report and ourselves reflection.
+- How to add AVLTree in search (firebase)
+- How to design the final report 
+- How to write the UI test
+
 
 
 ## Action Items
-| Task                                                    |  Assigned To   | Due Date |
-|:--------------------------------------------------------|:--------------:|:--------:|
-| [Finish search function]                                |  [Zihan Tang]  |  [5.13]  |
-| [Develop privacy, data stream & interactivity features] | [Chaofan Huo]  |  [5.13]  |
-| [Complete final report]                                 | [Xinwen Liang] |  [5.15]  |
-| [Write individual reflections]                          |   [Everyone]   |  [5.15]  |
-| [Conduct testing across all features]                   | [Yixuan Chen]  |  [5.13]  |
+| Task                                  |  Assigned To   | Due Date |
+|:--------------------------------------|:--------------:|:--------:|
+| [Finish search function]              | [Chaofan Huo]  |  [5.13]  |
+| [factory method, observer]            | [Chaofan Huo]  |  [5.13]  |
+| [Some unite test for logic]           |  [Zihan Tang]  |  [5.15]  |
+| [UI test for app]                     |  [Zihan Tang]  |  [5.15]  |
+| [Write individual reflections]        |   [Everyone]   |  [5.15]  |
+| [Conduct testing across all features] | [Xinwen Liang] |  [5.13]  |
 
 
 

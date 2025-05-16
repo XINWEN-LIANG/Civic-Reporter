@@ -29,6 +29,7 @@ Stand up Procedure:
 ### Discussions
 - We discuss how to distribute this assignment into different parts and make plan.
 - Decide the name of the app: Civic Reporter
+- How to divide feature work among team members
 
 ### Summary of decisions
 - We make an initial plan of software designing and distribute the parts of assignment to every group memeber.
@@ -36,18 +37,18 @@ Stand up Procedure:
 
 ### Matters to be confirmed
 - how to utilize GPS information based on location data.
-- ...
-- ...
+- How to create Login page.
+- How can users login the app.
 
 
 ## Action Items
-| Task                                       |  Assigned To   |  Due Date   |
-|:-------------------------------------------|:--------------:|:-----------:|
-| [Design login interface and user accounts] |  [Zihan Tang]  | [2025.4.30] |
-| [Design the UI test of every part]         | [Xinwen Liang] | [2025.5.05] |
-| [Design the structure of the tree]         | [Chaofan Huo]  | [2025.4.23] |
-| [Design the function of searching]         | [Yixuan Chen]  | [2025.4.27] |
-| [Design UI]                                |   [Xiqi Li]    | [2025.4.24] |
+| Task                                      |  Assigned To   |  Due Date   |
+|:------------------------------------------|:--------------:|:-----------:|
+| [Design login page and user accounts]     |  [Zihan Tang]  | [2025.4.24] |
+| [Integrated Google Map into the project]  | [Xinwen Liang] | [2025.4.30] |
+| [Designed the homepage layout]            | [Chaofan Huo]  | [2025.4.25] |
+| [Outline the function of searching]       | [Yixuan Chen]  | [2025.4.27] |
+| [Outlined the overall project framework ] |   [Xiqi Li]    | [2025.4.27] |
 
 
 
