@@ -508,21 +508,152 @@ Provide more specific feedback about why certain inputs are invalid.
 
 
 ### Custom Features
-Feature Category: Privacy <br>
-1. [Privacy-Request]. Description of the feature  (easy)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of your implementation: ... <br>
+Feature Category: Creating Processes
+1. [Process] The app must implement a sequence of actions or steps (at least three) to follow up on a process relevant to the app's theme. (hard)
+  1. **Step 1:**
+   *Tap the map and confirm the spot of the issue*
+   * Code:[MapFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads#L76-129>
+     Method:
+     (onMapReady(GoogleMap))
+     (map.setOnMapClickListener)
+     (infoWindowClickListener)
+   - infoWindowClickListener saves the coordinates to latLng, 
+     puts a formatted string in locationNow, pushes the point into listOfLatinToRecord, and navigates to ReportFragment (replace(R.id.fragment_container, new ReportFragment())) while updating the bottom-nav selection.  
+   - The location is now locked. The system carries the coordinates to the 
+     next step and automatically switches to the “Report Problem” screen.
+
+  2. **Step 2:**
+   *Pick a problem type and send the report*
+    * Code:[ReportFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads#L260-320> 
+       Method:
+      (onCreateView(…))  
+      (listView.setOnItemClickListener(…))
+    - The listener:
+      1. Verifies a location exists (location.getText());
+      2. Builds a Problem object via ProblemFactory.creatProblem(inTheList);
+      3. Calls problem.creatProblemProgress() and adds it to TrackFragment.listOfProblem;
+      4. Saves Time / Location / Problem to Firestore (dataBase.collection("dataToSaved").add(...));
+      5. Switches to TrackFragment (bottomNavigationView.setSelectedItemId(R.id.nav_track)) and shows a success Toast.
+    - A banner pops up saying “Report submitted.” At the same time, the app 
+      sends location + problem type + timestamp to the cloud and automatically navigates to “Progress Tracking.”
+
+  3. **Step 3:** 
+   *Watch status updates for submitted issues*
+    * Code:[TrackFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads#L61-89>
+      Method:
+      (onCreateView(…))
+    - As soon as the fragment appears the user sees a list of 
+      ProblemProgress cards. When Firestore pushes updates (via FireStoreSubject), the adapter is refreshed so status, timestamps and icons stay current.  
+    - Any change in status is shown instantly, so you can monitor progress 
+      in real time.  
+
+   4. **Step 4:**  
+     *Search past reports* 
+      * Code:[DataPageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads#L141-160>
+        Method:
+        (searchButton.setOnClickListener(…))
+        (onCreate(…))
+      * Code:[SearchDataResultActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads#L39-47>
+         Method:  
+        (onCreate(…)) 
+      - Lets users follow up on earlier maintenance issues
+      - The app also lists previous reports that match your query, making  
+        it easy to review how similar issues were handled in the past.  
+
+
+*The interaction path implemented above contains three tightly-coupled, theme-relevant actions—location selection → problem submission → progress tracking—all driven by dedicated methods in their respective classes. Each method hands control (and data) to the next step, forming the required multi-step process the assignment calls for.*
+
+2. [Process-Vis]. Description of the feature  (medium)
+   * Code: [Class TrackFragment, listView.setAdapter(progressAdapter)](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads) and [Class , progressBar](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProgressAdapter.java?ref_type=heads)
+   * Description of your implementation: Use the progress bar to simulate the track of the process. And you can see the progress of problem solving process.<br>
      <br>
 
-2. [Privacy-Block]. Description ... ... (medium)
-   ... ...
-   <br><br>
 
-Feature Category: Firebase Integration <br>
-3. [FB-Auth] Description of the feature (easy)
-   * Code: [Class X, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * [Class B](../src/path/to/class/file.java#L30-85): methods A, B, C, lines of code: 30 to 85
-   * Description of your implementation: ... <br>
+3. [Search-Filter]. Description of the feature  (easy)
+   * Code: [Class ReportFragment, changeValue(), bestString()](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads)
+   * Description of your implementation: After we search by our input in the search badge. The method changeValue() can give every problem type in the list a weight. And the method bestString() can order them in the order of weight. The weight is higher, the problem type is put in more front. And they can remove the problem type, whose wieght is 0 from the list. And we  can use the search badge to input more word again to filter better problem type in the last search result.<br>
+     <br>
+
+5. [UI-Test] The app must include comprehensive UI tests using Espresso (hard)
+   * Code: [DataPageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/DataPageActivityTest.java?ref_type=heads>
+   * Test: 
+     - *testSearchBasicFlow():*
+     - Types a date and problem type → taps Search → checks  
+       that the resulting card shows the same problem text
+     - *testSearchMissingField():*    
+     - Intended to leave either the date or the problem blank, 
+       tap Search, and assert that the activity shows a Toast like “Must select problem and time”
+     - *testClearButtonResetsFields():*    
+     - Convenience actions: the "Clear" button's ability to  
+       wipe both inputs in one tap.    
+   * Code: [HomePageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/HomepageActivityTest.java?ref_type=heads>
+   * Test: 
+     - *testInitialFragmentIsMap():*
+     - Confirms that the MapFragment is shown immediately  
+      after HomepageActivity starts and that the toolbar (or tab label) reads "Home".
+     - *testNavigateToReport():* 
+     - Taps the Report icon in the bottom navigation bar and  
+       checks that the fragment's Search button is present, proving the Report screen is rendered.
+     - *testNavigateToMap():*    
+     - Selects the Home / Map tab and verifies the map view is 
+       displayed again.
+     - *testNavigateBackToMap():*
+     - Goes Track → Home and checks both the "Home" title and 
+       the map view, proving that sequential switches restore the correct fragment. 
+     - *testToolbarTitleChanges():*
+     - Rapidly switches Report → Track → Home and checks that 
+       the toolbar title updates to "Report", "Track", and "Home" in turn, ensuring visual context cues stay in sync with navigation.
+* Code: [LoginActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/LoginActivityTest.java?ref_type=heads>
+   * Test: 
+     - *testLoginButtonInitiallyDisabled()*
+     - Checks that R.id.loginButton is not enabled 
+     - *testLoginButtonEnabledAfterInput()*
+     - Verifies that R.id.loginButton is now enabled (matches 
+       (isEnabled())). This confirms form validation logic turns the button on only after both fields contain text.
+     - *testSuccessfulLoginLaunchesHomepage()* 
+     - Uses Espresso-Intents intended(hasComponent 
+       (HomepageActivity.class.getName())) to assert that an Intent targeting HomepageActivity was fired, proving the activity navigates to the home screen when login succeeds.
+   * Code: [LogoutTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/LogoutTest.java?ref_type=heads>
+   * Test:
+     - *logoutButton_redirectsToLoginActivity()*
+     - Test that after clicking the "Logout" button, the screen 
+       navigates to LoginActivity
+   * Code: [MapFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/MapFragmentTest.java?ref_type=heads>
+   * Test:
+     - *testMapFragmentLoads()*
+     - Launches HomepageActivity, checks that the MapFragment's 
+       map view is rendered and visible to the user.
+     - *testMapClickAddsMarker()* 
+     - Simulates a single tap on the map; currentMarker is not 
+       null and has a valid LatLng position, proving a red pin is dropped at the tapped location.
+     - *testMarkerShowsInfoWindow()*  
+     - After adding a marker (via the same tap action), calls 
+       marker.showInfoWindow() and confirms: 1. the info window becomes visible, 2. the title text equals “Selected Location”.
+   * Code: [RegisterActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/RegisterActivityTest.java?ref_type=heads> 
+   * Test:
+     - *testInitialButtonState()* 
+     - Immediately after the screen loads the Register button  
+       is disabled, proving the form enforces “non-empty fields” before it can be tapped.
+     - *testPasswordMismatch()*  
+     - Types a valid e-mail, two different passwords, and 
+       asserts the button stays disabled; the UI correctly detects that the two passwords don't match.
+     - *testLoadingProgressBarVisibility()*  
+     - Fills out matching e-mail + password fields, taps 
+       Register, and verifies the loading progress bar appears, showing the user that account creation is underway.
+   * Code: [ReportFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/ReportFragmentTest.java?ref_type=heads> 
+   * Test:
+     - *testFragmentLaunchesSuccessfully()*
+     - the fragment can be instantiated without crashing,the 
+       test passes 
+     - *testSearchWithValidInputFiltersList()*  
+     - Verifies that a list item whose text is “Submit lamp 
+       broken” is displayed, proving that the search filter returns the expected result.  
+     - *testUIComponentsDisplayed()*
+     - Confirms that the following views are visible:
+       - R.id.search_badge (search text box)
+       - R.id.search_button (search icon)
+       - R.id.list_view_problem1 (problem list)
+       - R.id.location (location label)
 
 <hr>
 
