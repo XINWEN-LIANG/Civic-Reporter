@@ -81,7 +81,7 @@ public class ReportFragment extends Fragment  {
         if (word.getWord() != null) {
             for (Map.Entry<String, Integer> group : order.entrySet()) {
                 int value = group.getValue();
-                if (group.getKey().contains(word.getString())) {
+                if (group.getKey().toLowerCase().contains(word.getString().toLowerCase())) {
                     group.setValue(value + 1);
                 }
             }
@@ -91,7 +91,7 @@ public class ReportFragment extends Fragment  {
         else {
             for (Map.Entry<String, Integer> group : order.entrySet()) {
                 int value = group.getValue();
-                if (group.getKey().contains(word.getString())) {
+                if (group.getKey().toLowerCase().contains(word.getString().toLowerCase())) {
                     group.setValue(value + 1);
                 }
             }
