@@ -76,19 +76,19 @@ Note that the core criteria of contribution is based on `code contribution` (the
   - **Code and App Design:**
    - Design Patterns:
     -	Singleton Design Pattern: Applied in 
-    [HomepageActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L32-80)
-    [UserPageActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads#L30-47)
-    [DataPageActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads)
-    [SearchDataResultActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads) [FireStoreSubject.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads)
+    * [HomepageActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L32-80)
+    * [UserPageActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads#L30-47)
+    * [DataPageActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads)
+    * [SearchDataResultActivity.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads) [FireStoreSubject.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads)
      I build only one instance of new `FireStoreSubject()`, to ensure that it is the only subject to be observed by activities observers. And the observers can use `FireStoreSubject.getInstance().addObserver(...)` to get the only instance and become its observer activity.
 
     - Observer Design Pattern: Applied in 
-    [Subject.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Subject.java?ref_type=heads)
-    [FireStoreSubject.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads)
+    * [Subject.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Subject.java?ref_type=heads)
+    * [FireStoreSubject.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads)
      This is the only subject in the project and it is can get the number of the data in the FireStore whose collection name is `dataToSaved`. And its number of data is observed by observers. If there is a new data uploaded, the we can detect it and show the toast on the observer. And the toast can show that there is a new data uploaded.
 
-    [Observer.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Observer.java?ref_type=heads)
-    [ReportFragment.java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads#L292-295)
+    * [Observer.Java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Observer.java?ref_type=heads)
+    * [ReportFragment.java](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads#L292-295)
 
 
     - Factory Method Design Pattern: many classes in `Problem` folder corresponding to the problem types, the problem factory will receive a string from the list in `ReportFragment`, and create the corresponding problem instance to return. And every class of problem type has it own way to create the `ProblemProgress` with corresponding problem sorts and pictures, and return it for the show in the `TrackFragment`. 
