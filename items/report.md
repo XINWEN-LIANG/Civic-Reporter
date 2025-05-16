@@ -321,36 +321,34 @@ This is an important section of your report and should include all technical dec
 <hr>
 
 ### Design Patterns
-#### 1. Singleton Pattern for FireStoreSubject Class
+1. *Singleton Pattern*
+   * *Objective: Pay attention! This is not just FireStore. We use Singleton pattern to build this class to set our only one subject instance new FireStoreSubject instance in our Observer pattern and set its own getInstance() method for FireStoreSubject class we build. There are many other attributes like int checkout, and List<Context> listOfUIObserver.*
+   * *implement: We use Singleton pattern to build only one instance 
+new FireStoreSubject() whose attribute's name is "instance". And in the classes of observer activities, they can use getInstance to get the only one subject they observe to become the observer of this subject.*
+   * *Code Locations: defined in [Class FireStoreSubject, methods getInstance()](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads#L91-93)
+   * *Reasons:*
+      * Ensure that they observe the one subject but not the other.
+      * Observers can be observe the correct subjuct and get the correct messages from the only subject.
+      * Prevent the mess between observers and subject.
 
-* **Objective**: Pay attention! This is not just FireStore. We use Singleton pattern to build this class to set our only one subject instance new FireStoreSubject instance in our Observer pattern. There are many other attributes like int checkout, and List<Context> listOfUIObserver.
-* **Implementation**: We use Singleton pattern to build only one instance 
-new FireStoreSubject() whose attribute's name is "instance". And in the classes of observer activities, they can use getInstance to get the only one subject they observe to become the observer of this subject.
-* **Reasons for choice**:
-  1. Ensure that they observe the one subject but not the other.
-  2. Observers can be observe the correct subjuct and get the correct messages from the only subject.
-  3. Prevent the mess between observers and subject.
+2. *Observer Pattern*
+   * *Objective: Monitor and update the number of data in the database.*
+   * *Code Locations: defined in [Class Observer, methods become()](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Observer.java?ref_type=heads) and [Class FireStoreSubject, lines 1-96](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads) and [Class Subject, lines 1-9](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Subject.java?ref_type=heads) and [Class HomepageActivity ](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads) and [Class UserPageActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads) and [Class DataPageActivity ](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads) and [Class SearchDataResultActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads).
+   * *implement: Set interface Observer and there are many Activities to implement this way become() to become the observers. And set interface Subject and FireStoreSubject to implement this. And in this class, there is only one subject FireStoreSubject intance = FireStoreSubject(). FireStoreSubject class can use its own attributes to saved the number of data in the FireStore and saved the every observer activity. And when the number of data in FireStore change, HomepageActivity can get its instance and use its method isChange() to judge and use sendMessage() to send every observer to show the toast on observer's context to remind that there is new problem submitted.*
+   * *Reasons:*
+      * Remind user there are new problems submitted to pay attention to these problems when they go out.
+      * Ensure that the change of database can be observe by every activity to show the toast.
+      * Ensure that every activity observe the same subject and get the same change message.
 
-#### 2. Observer Pattern for Many Activities and FireStoreSubject Class
+3. *Factory Pattern*
+   * *Objective: To deal with many situations of submitting problems.*
+   * *Code Locations: defined in [Class ProblemFactory, methods creatProblem(String inTheList)](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/problem/ProblemFactory.java?ref_type=heads) and [other .java file in the url package](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/tree/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/problem?ref_type=heads).
+   * *Implement: we use the ProblemFactory to deal with every type of problem submitting and return the corresponding problem type, and every problem type has its own way to set its own ProblemProgress with its type and pictures correspondingly for the show in the TrackFragment.*
+   * *Reasons:*
+      * Make it convenient to return different instances types of problems.
+      * Make code clearer and readable.
+      * Implement the method creatProblemProgress() in every classes of problem types so that they can creat the ProblemProgress and set the corresponding pictures for themselves to show in the TrackFragment.
 
-* **Objective**: Monitor and update the number of data in the database.
-* **Implementation**: Set interface Observer and there are many Activities to implement this way become() to become the observers. And set interface Subject and FireStoreSubject to implement this. And in this class, there is only one subject FireStoreSubject intance = FireStoreSubject(). FireStoreSubject class can use its own attributes to saved the number of data in the FireStore and saved the every observer activity. And when the number of data in FireStore change, HomepageActivity can get its instance and use its method isChange() to judge and use sendMessage() to send every observer to show the toast on observer's context to remind that there is new problem submitted.
-* **Reasons for choice**:
-  1. Remind user there are new problems submitted to pay attention to these problems when they go out.
-  2. Ensure that the change of database can be observe by every activity to show the toast.
-  3. Ensure that every activity observe the same subject and get the same change message.
-
-
-#### 3. Factory Pattern for Report Submission
-
-- **Objective**: Generate report objects of different types dynamically.
-- **Implementation**: `ReportFactory.java`, used in `ReportFragment`.
-- **Reasons for choice**:
-    1. Simplifies creation of  varied issue types.
-    2. Encapsulates object creation logic.
-    3. Facilitates future expansion.
-    4. Promotes cleaner, modular code.
-    5. Reduces UI-side complexity.
 
 <hr>
 
