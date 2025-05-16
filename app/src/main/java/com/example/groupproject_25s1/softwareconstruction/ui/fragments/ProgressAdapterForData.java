@@ -44,10 +44,6 @@ public class ProgressAdapterForData extends ArrayAdapter<ProblemProgressForData>
         location.setText(list.getLocation());
 
 
-
-
-
-
         return view;
     }
 

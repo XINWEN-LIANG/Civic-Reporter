@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -10,6 +10,20 @@
 
 
 
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/quarter_line"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.25" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/quarter_line3"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.75" />
+
     <androidx.appcompat.widget.Toolbar
         app:layout_constraintTop_toTopOf="parent"
         android:id="@+id/toolbar_of_dataPage"
@@ -19,13 +33,61 @@
         app:title="Data page"
         app:titleTextColor="@android:color/white"/>
 
+    <AutoCompleteTextView
+        app:layout_constraintTop_toBottomOf="@id/toolbar_of_dataPage"
+        android:background="@drawable/border_of_problem_card"
+        android:id="@+id/search_badge2"
+        android:layout_width="match_parent"
+        android:layout_margin="10dp"
+        android:paddingStart="10dp"
+        android:drawableLeft="@drawable/search_icon"
+        android:gravity="center"
+        android:hint="Select Problem"
+        android:layout_height="40dp"/>
+
+
+    <AutoCompleteTextView
+        app:layout_constraintTop_toBottomOf="@id/search_badge2"
+        android:background="@drawable/border_of_problem_card"
+        android:id="@+id/search_badge"
+        android:layout_width="match_parent"
+        android:layout_margin="10dp"
+        android:paddingStart="10dp"
+        android:drawableLeft="@drawable/search_icon"
+        android:gravity="center"
+        android:hint="Select Time"
+        android:layout_height="40dp"/>
+
+    <Button
+        android:id="@+id/search_button"
+        app:layout_constraintTop_toBottomOf="@+id/search_badge"
+        app:layout_constraintStart_toStartOf="@id/quarter_line"
+        app:cornerRadius="24dp"
+        android:text="Search"
+        android:backgroundTint="#000000"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/clear_button"
+        app:layout_constraintTop_toBottomOf="@+id/search_badge"
+        app:layout_constraintEnd_toEndOf="@id/quarter_line3"
+        app:cornerRadius="24dp"
+        android:text="CLEAR"
+        android:backgroundTint="#FF0000"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
 
     <ListView
+        android:divider="@android:color/transparent"
+        android:dividerHeight="0dp"
         android:id="@+id/list_view_problem3"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar_of_dataPage" />
+        app:layout_constraintTop_toBottomOf="@id/search_button" />
 
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

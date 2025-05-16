@@ -9,9 +9,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,16 +24,15 @@ import java.util.List;
  */
 public class TrackFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
 
-    // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
 
     public static List<ProblemProgress> listOfProblem = new ArrayList<>();
+
 
 
 
@@ -48,7 +48,6 @@ public class TrackFragment extends Fragment {
      * @param param2 Parameter 2.
      * @return A new instance of fragment TrackFragment.
      */
-    // TODO: Rename and change types and number of parameters
     public static TrackFragment newInstance(String param1, String param2) {
         TrackFragment fragment = new TrackFragment();
         Bundle args = new Bundle();
@@ -65,21 +64,24 @@ public class TrackFragment extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
-
-
-
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+
+
+
+
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_track, container, false);
 
 
-
+        TextView textView =(TextView) view.findViewById(R.id.textToRemind);
         ProgressAdapter progressAdapter = new ProgressAdapter(requireContext(), listOfProblem);
         ListView listView = (ListView) view.findViewById(R.id.list_view_problem2);
+        listView.setEmptyView(textView);
         listView.setAdapter(progressAdapter);
 
 

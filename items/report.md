@@ -32,20 +32,20 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 *Instruction: please place the CORRECT link to your firebase repository here https://console.firebase.google.com/project/mygroupassignment-4c3bd/overview  (with comp21006442@gmail.com added as an Editor)*
 
 - Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
-   - Confirm: [ x] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
+   - Confirm: [X] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
-   - Username: comp2100@anu.edu.au	Password: comp2100 [ ] // TODO: check if done
-   - Username: comp6442@anu.edu.au	Password: comp6442 [ ] // TODO: check if done
+   - Username: comp2100@anu.edu.au	Password: comp2100 [X] // TODO: check if done
+   - Username: comp6442@anu.edu.au	Password: comp6442 [X] // TODO: check if done
 
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID        |     Name      |                                                     Role |
-|:-----------|:-------------:|---------------------------------------------------------:|
-| [u7845504] | [Chaofan Huo] | [design the page of report and user page and track page] |
-| []         |    [name]     |                                                   [role] |
-| [uid]      |    [name]     |                                                   [role] |
-| [uid]      |    [name]     |                                                   [role] |
+| UID        |      Name      |                                                     Role |
+|:-----------|:--------------:|---------------------------------------------------------:|
+| [u7845504] | [Chaofan Huo]  | [design the page of report and user page and track page] |
+| [u7803101] | [Xinwen Liang] |                 [Literal recorder and backend developer] |
+| [uid]      |     [name]     |                                                   [role] |
+| [uid]      |     [name]     |                                                   [role] |
 
 
 ## Summary of Individual Contributions
@@ -129,7 +129,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 ### Application UML
 
-![ClassDiagramExample](media/_examples/ClassDiagramExample.png) <br>
+![UML](items/UML.gpj) <br>
 *[Replace the above with a class diagram. You can look at how we have linked an image here as an example of how you can do it too.]*
 
 <hr>
@@ -186,7 +186,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 - **Objective**: Generate report objects of different types dynamically.
 - **Implementation**: `ReportFactory.java`, used in `ReportFragment`.
 - **Reasons for choice**:
-    1. Simplifies creation of varied issue types.
+    1. Simplifies creation of  varied issue types.
     2. Encapsulates object creation logic.
     3. Facilitates future expansion.
     4. Promotes cleaner, modular code.
@@ -355,10 +355,11 @@ Feature Category: Firebase Integration <br>
 * Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
-- *[Team Meeting 1](link_to_md_file.md)*
-- ...
-- ...
-- [Team Meeting 4](link_to_md_file.md)
+- *[Team Meeting 1](meeting-minutes1.md)*
+- [Team Meeting 2](meeting-minutes2.md)
+- [Team Meeting 3](meeting-minutes3.md)
+- [Team Meeting 4](meeting-minutes4.md)
+
 - ... (Add any descriptions if needed) ...
 
 <hr>

@@ -1,7 +1,7 @@
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
-import android.content.Intent;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,7 +11,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
-import com.example.groupproject_25s1.softwareconstruction.ui.ProblemChoose;
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
+
+import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -26,6 +28,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MapFragment extends Fragment implements OnMapReadyCallback {
+
+    public static GoogleMap.OnInfoWindowClickListener infoWindowClickListener;
 
     public static GoogleMap map;
     public static Marker currentMarker;
@@ -45,13 +49,14 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
     public MapFragment() {}
 
+
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
 
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
-
 
 
         return inflater.inflate(R.layout.fragment_map, container, false);
@@ -86,21 +91,7 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
 
 
 
-
-        // click：add/update red marker
-        map.setOnMapClickListener(latLng -> {
-            if (currentMarker != null) currentMarker.remove();
-
-            currentMarker = map.addMarker(new MarkerOptions()
-                    .position(latLng)
-                    .title("Selected Location")
-                    .draggable(true));
-
-            // TODO：add selected location to Activity，such as：
-            // ((HomepageActivity)getActivity()).setSelectedLocation(latLng);
-        });
-
-        map.setOnInfoWindowClickListener(marker -> {
+        infoWindowClickListener = marker -> {
             if (marker.getTitle().equals("Selected Location")){
                 latLng = marker.getPosition();
 
@@ -116,11 +107,26 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
                         .commit();
                 bottomNavigationView.setSelectedItemId(R.id.nav_report);
 
-               String locationOfPlace = "latitude: "+latitude+"   "+"longtitude: "+longitude;
-               locationNow = locationOfPlace;
-               listOfLocationOfPlace.add(locationOfPlace);
+                String locationOfPlace = "latitude: "+latitude+"   "+"longitude: "+longitude;
+                locationNow = locationOfPlace;
+                listOfLocationOfPlace.add(locationOfPlace);
             }
+
+        };
+
+
+        // click：add/update red marker
+        map.setOnMapClickListener(latLng -> {
+            if (currentMarker != null) currentMarker.remove();
+
+            currentMarker = map.addMarker(new MarkerOptions()
+                    .position(latLng)
+                    .title("Selected Location")
+                    .draggable(true));
+
         });
+
+        map.setOnInfoWindowClickListener(infoWindowClickListener);
 
 
 

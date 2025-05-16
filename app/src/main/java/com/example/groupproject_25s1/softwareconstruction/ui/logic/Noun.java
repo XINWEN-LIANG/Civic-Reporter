@@ -5,11 +5,11 @@ public class Noun extends Word {
 
     public Word word;
 
-    Noun(String noun){
+    public Noun(String noun){
         this.noun = noun;
         this.word = null;
     }
-    Noun(String noun, Word word){
+    public Noun(String noun, Word word){
         this.noun = noun;
         this.word = word;
     }
@@ -31,6 +31,17 @@ public class Noun extends Word {
             return  1;
         }else {
             return 1 + word.evaluate();
+        }
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Noun)) return false;
+        if (this.getWord() == null){
+            return this.noun.equals(((Noun) other).getString());
+        }else {
+            return this.noun.equals(((Noun) other).getString()) && this.word.equals(((Noun) other).getWord());
         }
     }
 
