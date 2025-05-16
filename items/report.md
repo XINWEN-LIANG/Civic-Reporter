@@ -241,7 +241,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 ### Application UML
 
-![UML](items/UML.gpj) <br>
+![UML](items/UML.jpg) <br>
 
 <hr>
 
