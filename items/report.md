@@ -574,6 +574,26 @@ Feature Category: Creating Processes
    * Description of your implementation: After we search by our input in the search badge. The method changeValue() can give every problem type in the list a weight. And the method bestString() can order them in the order of weight. The weight is higher, the problem type is put in more front. And they can remove the problem type, whose wieght is 0 from the list. And we  can use the search badge to input more word again to filter better problem type in the last search result.<br>
      <br>
 
+4. [Data-Profile] include a Profile Page for users (or any relevant entity within your app's theme) that displays an image (easy) 
+   * Code: [res/menu/user_icon.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/menu/user_icon.xml?ref_type=heads>
+   - The drawable user_icon.png is bound to the toolbar menu item at compile 
+     time, guaranteeing an image is shown in the UI. 
+   - Automatic display: When setContentView() loads the layout in 
+     UserPageActivity.onCreate(), the image is rendered immediately—no extra Java code required.
+   * Code:[HomepageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-118> 
+     Method
+     (onCreateOptionsMenu())
+   - inflates user_icon.xml  
+   - When the activity starts, Android renders the user silhouette image in 
+     the top-right corner of the toolbar, satisfying the “display a media file” clause.
+   * Code:[HomepageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L122-134>  
+   Method:
+   (onOptionsItemSelected())
+   - Image also acts as navigation. Tapping the image opens UserPageActivity, 
+     linking the media element to profile functionality.
+
+*The user_icon.png drawable is a media asset permanently visible to every user (not merely loaded later via code). Its declaration in user_icon.xml and inflation in HomepageActivity ensure the app always includes a profile-related page entry point that visibly displays an image, fully meeting the [Data-Profile] specification.*
+
 5. [UI-Test] The app must include comprehensive UI tests using Espresso (hard)
    * Code: [DataPageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/DataPageActivityTest.java?ref_type=heads>
    * Test: 
