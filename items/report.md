@@ -506,21 +506,80 @@ Feature Category: Firebase Integration <br>
 
 ## Testing Summary
 
-*[What features have you tested? What is your testing coverage?]*
-*Please provide details (see rubrics) including some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
+1. Tests for AVL Tree Data Structure
+    - Code: [AVLTreeTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/AVLTreeTest.java?ref_type=heads>
+    - *Number of test cases: 13*
+    - *Types of tests created and descriptions:*
+        - Insertion & search tests (insert records and find 
+          them; verify insert(null) throws IllegalArgumentException)
+        - Height & balance factor tests (check height on an empty tree and height + balance factor after inserting  a single node)
+        - Rotation tests (verify correct re-balancing for RR, 
+          LL, LR, and RL scenarios)
+        - Helper method tests (ensure isLarger and 
+          isLarger2 yield consistent, correct ordering results)
+        - Edge-case find tests (ensure find on an empty tree or 
+          with null inputs does not alter the result list)
+        - Edge case tests (inserting null, deleting from empty 
+          tree)
 
-*Here is an example:*
 
-1. Tests for Search
-   - Code: [TokenizerTest Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java) for the [Tokenizer Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43)
-   - *Number of test cases: ...*
-   - *Code coverage: ...*
-   - *Types of tests created and descriptions: ...*
+2. Tests for Problem Factory mapping
+    - [ProblemFactoryTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ProblemFactoryTest.java?ref_type=heads>
+    - *Number of test cases: 11*
+    - *Types of tests created and descriptions:*
+      - Valid-problem creation tests: 9 path ccases that pass a 
+        recognised request string and assert the factory returns the correct subclass instance:
+         - Submit lamp broken → LampBroken
+         - Submit fire-fighting facilities → 
+           FireFightingFacilities
+         - Submit handrail damage → HandrailDamage
+         - Submit bus station damage → BusStationDamage
+         - Submit water pollution → WaterPollution
+         - Submit road problem → RoadProblem
+         - Submit fitness equipment damage → 
+           FitnessEquipmentDamage
+         - Submit barrier-free facilities damage → 
+           BarrierFreeFacilitiesDamage
+         - Submit public wifi damage → PublicWifiDamage
+      - Unknown-string test: supplies an unrecognised 
+        description ( “Submit something else” ) and asserts the factory returns null, proving graceful handling of unsupported inputs.
+      - Null-input test: calls creatProblem(null) to confirm  
+        the factory’s behaviour with null (edge-case coverage; implementation may throw an exception or simply return null, depending on design).
 
-2. xxx
 
-...
+3. Tests for Parser (token → AST builder)
+   - [ParserTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ParserTest.java?ref_type=heads>
+   - *Number of test cases: 14*
+   - *Types of tests created and descriptions:*
+     - Error-handling test: verifies parseNoun returns null  
+       when the current token is a verb (wrong type)
+     - Single-token parsing tests: parse a lone verb,  
+       attribute, or noun and assert the correct Word subclass instance
+     - Chained-token parsing tests: handle sequences of the  
+       same category (multiple verbs, multiple attributes, multiple nouns) and confirm proper left-to-right nesting
+     - Mixed-sequence parsing tests: check combinations across 
+       categories (verb + noun, attribute + verb, verb + attribute + noun, and a deep nested structure) to ensure hierarchical parsing logic works
+     - Case-insensitivity test: confirm that mixed-case input 
+       strings are parsed identically to lower-case ones
+     - Whitespace-robustness tests: accept an “empty” string 
+       containing only whitespace and tolerate multiple consecutive spaces between tokens without affecting the resulting parse tree
 
+4. Tests for Tokenizer
+  - [TokenizerTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/TokenizerTest.java?ref_type=heads>
+  - *Number of test cases: 11*
+  - *Types of tests created and descriptions:*
+    - Category classification tests: supply strings containing 
+      only verbs, only attributes, or only nouns and assert current() returns the correct token type.
+    - Empty-input test: an empty string ("") should make 
+      current() return null.
+    - Cursor advancement & end-of-stream tests: call next() 
+      repeatedly to ensure the cursor moves correctly and hasNext() becomes false at the end.
+    - Multi-token sequence tests: verify that a mixed sequence 
+      (e.g., “verb noun attribute noun”) is tokenised in the right order and categories.
+    - Input-resilience tests: ignore extra spaces and treat 
+      upper/lower-case spellings as the same token.
+    - Duplicate token tests: feed repeated words (e.g: “road 
+      road”) and confirm two equivalent token objects are produced in sequence.
 <br> <hr>
 
 
