@@ -52,7 +52,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 *Here is an example: (Note that you should remove the entire section (e.g. "others") if it is not applicable)*
 
-1. **u7845504, Chaofan Huo**  I have 37% contribution, as follows: <br>
+1. **u7845504, Chaofan Huo**  I have 30% contribution, as follows: <br>
   - **Code Contribution in the final App**
     - Designed UI of the page of ReportFragment, TrackFragment, DataPageActivity, SearchResultActivity. <br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_data_page.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_search_data_result.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_report.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_track.xml?ref_type=heads><br><br>.
     - Complete the infowindowClickListener in the MapFragment, which is that after you click it, the app can get the maker's longitude and latitude, which will show in the up of the ReportFragment page, and then will turn to the ReportFragment page to choose the type and problem.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads#L83-115><br><br>
@@ -72,7 +72,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 
 
-2. **u7803101, Xinwen Liang**  I have 20% contribution, as follows: <br>
+2. **u7803101, Xinwen Liang**  I have 23.5% contribution, as follows: <br>
   - **Code and App Design:**
   - Design Patterns:
   -	Singleton Design Pattern: Applied in 
@@ -102,7 +102,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
    1. Report and Documentation: Took primary responsibility for writing the comprehensive project report, including detailed sections on grammar design, parser implementation, data structures and so on.
    2. Produced the video showcasing the application's functionality.
 
-3. **u7897224, Zihan Tang**  I have 25% contribution, as follows: <br>
+3. **u7897224, Zihan Tang**  I have 28.5% contribution, as follows: <br>
 - **Code Contribution in the final App**
     - Features: Login, Google Map, Location service, UI test, Unit logic test
       1. [Login] Developed the login page with Firebase authentication, homepage redirection, and issue notification setup.
