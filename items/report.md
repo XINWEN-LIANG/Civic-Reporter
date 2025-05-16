@@ -185,7 +185,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 #### Problem Search
 
-- Users can search for problems using one of the problem statement word(case-sensitive) when try to find out the specific issue.
+- Users can search for problems using one of the problem statement word(case-insensitive) when try to find out the specific issue.
 - Users can search for data records using filtering by date and problem types.
   - The app uses AVL Tree data structure to store and retrieve problem record data efficiently.
 
