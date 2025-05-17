@@ -1,18 +1,4 @@
-# [G0 - Team Name] Report
-
-The following is a report template to help your team successfully provide all the details necessary for your report in a structured and organised manner. Please give a straightforward and concise report that best demonstrates your project. Note that a good report will give a better impression of your project to the reviewers.
-
-Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submission (like the current sentence), otherwise it hampers the professionality in your documentation.
-
-*Here are some tips to write a good report:*
-
-* `Bullet points` are allowed and strongly encouraged for this report. Try to summarise and list the highlights of your project (rather than give long paragraphs).*
-
-* *Try to create `diagrams` for parts that could greatly benefit from it.*
-
-* *Try to make your report `well structured`, which is easier for the reviewers to capture the necessary information.*
-
-*We give instructions enclosed in square brackets [...] and examples for each sections to demonstrate what are expected for your project report. Note that they only provide part of the skeleton and your description should be more content-rich. Quick references about markdown by [CommonMark](https://commonmark.org/help/)*
+# [G46 - Civic Reporter] Report
 
 ## Table of Contents
 
@@ -29,23 +15,24 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 ## Administrative
 
-*Instruction: please place the CORRECT link to your firebase repository here https://console.firebase.google.com/project/mygroupassignment-4c3bd/overview  (with comp21006442@gmail.com added as an Editor)*
+**Instruction:**
 
-- Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
+- Firebase Repository Link: <https://console.firebase.google.com/project/mygroupassignment-4c3bd/overview>
    - Confirm: [X] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
-   - Username: comp2100@anu.edu.au	Password: comp2100 [X] // TODO: check if done
-   - Username: comp6442@anu.edu.au	Password: comp6442 [X] // TODO: check if done
+   - Username: comp2100@anu.edu.au	Password: comp2100 [X]
+   - Username: comp6442@anu.edu.au	Password: comp6442 [X]
 
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
 | UID        |      Name      |                                                     Role |
 |:-----------|:--------------:|---------------------------------------------------------:|
-| [u7845504] | [Chaofan Huo]  | [design the page of report and user page and track page] |
-| [u7803101] | [Xinwen Liang] |                 [Literal recorder and backend developer] |
-| [uid]      |     [name]     |                                                   [role] |
-| [uid]      |     [name]     |                                                   [role] |
+| [u7845504] | [Chaofan Huo]  | [Frontend and backend developer, supporter] |
+| [u7803101] | [Xinwen Liang] |  [Frontend and backend developer, reporter] |
+| [u7897224] | [Zihan Tang] | [Frontend and backend developer, tester]|                                                  [role] |
+| [u8158673] | [Xinqi Li]  |                                                   [Frontend and backend developer] |
+| [u7836366] | [Yixuan Chen] | [Tester]|
 
 
 ## Summary of Individual Contributions
@@ -65,72 +52,196 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 *Here is an example: (Note that you should remove the entire section (e.g. "others") if it is not applicable)*
 
-1. **UID1, Name1**  I have 30% contribution, as follows: <br>
+1. **u7845504, Chaofan Huo**  I have 30% contribution, as follows: <br>
   - **Code Contribution in the final App**
-    - Feature A1, A2, A3 - class Dummy: [Dummy.java](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java)
-    - XYZ Design Pattern -  class AnotherClass: [functionOne()](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43), [function2()](the-URL)
-    - ... (any other contribution in the code, including UI and data files) ... [Student class](../src/path/to/class/Student.java), ..., etc.*, [LanguageTranslator class](../src/path/to/class/LanguageTranslator.java): function1(), function2(), ... <br><br>
+    - Designed UI of the page of ReportFragment, TrackFragment, DataPageActivity, SearchResultActivity. <br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_data_page.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_search_data_result.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_report.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_track.xml?ref_type=heads><br><br>.
+    - Complete the infowindowClickListener in the MapFragment, which is that after you click it, the app can get the maker's longitude and latitude, which will show in the up of the ReportFragment page, and then will turn to the ReportFragment page to choose the type and problem.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads#L83-115><br><br>
+    - Fill the most problem types into ReportFragment. Make the code of function of search in the ReportFragment and design **tokenizer**<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads><br><br> and **parser**<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Parser.java?ref_type=heads><br><br>,which completes the basic feature **[Search]**<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Token.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Word.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Verb.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Noun.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Attribute.java?ref_type=heads><br><br>. And complete the function of uploading the data of problem data into the FireStore. And design that as soon as user submit the problem, they can turn into the TrackFragment page to see the problem solved progress.<br><br>
+    - Designed the function in the TrackFragment.<br><br> Set a list, when it is empty it will show a sentence to remind user haven't submitted the problem. And also make ProblemProgress and ProBlemProgressForData Java classes to design the list view in the track fragment. It will show the location and type and solved progress in the TrackFragment. And about the solved progress, use a progressBar to simulate the problems solved situation. When the problems are being solved, there will the blue makers corresponding to the problem location repectively. Just set the whole progress 20 seconds to make it convenient for us to show what will happen after the problem solved. Also design after it solved, it will add the text "Solved" on the right of the text about 30 seconds later, and the blue maker corresponding to that problem will disapper in the map.<br><br><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProblemProgress.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProgressAdapter.java?ref_type=heads><br><br>
+    - Set the user_icon to click to turn to the user page. Also set a buttom "Show the data", as soon as it is clicked and can the page will turn to the data page.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-134><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads#L58-63><br><br>
+    - Complete the basic feature **[LoadShowData]**. Get the all history data stored in the FireStore, whose collection is "dataToSaved", to show in this page. And design two search bars in the top of the page. One is used to fill the date, and the other is used to fill the problem of type you want to search. Build a AVLTree to insert the data in the FireStore, and use it to make it convenient when we search the data in the history. After clicking the search button, the page will turn to the SearchResultActivity.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads><br><br>
+    - Design the list in the SearchResultPageActivity.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads><br><br>
+    - Help the groupment solve a few of bugs in the UI test.<br><br>
+    - Design the **AVLTree** <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads> , the data will insert into the AVLTree judged by the date. The date will insert into the right node if it is later.<br><br>
+    - Complete the basic feature of **[DataFiles]**. Set the 2500 data and upload them into the FireStore, and its collection is "dataToSaved". And use it to store every problem submitted.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java#L301-309><br><br>
+    - Set some toast when the user operate improperly.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L67-73><br><br>
+    - About the basic feature of **[DataStream]**, the data page will refresh itself every 10 seconds and get the new problem submitted into the FireStore.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads><br><br>
+    - Add the FireBase Authentication into our login fuction.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads#L101-118><br><br>
+    - Creat the menu of the toolbar, and set the turn back to last page button.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-134>
+    <br><br>
+
+
+
+2. **u7803101, Xinwen Liang**  I have 23.5% contribution, as follows: <br>
+  - **Code and App Design:**
+  - Design Patterns:
+  -	Singleton Design Pattern: Applied in 
+    * [HomepageActivity.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L32-80)
+    * [UserPageActivity.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads#L30-47)
+    * [DataPageActivity.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads)
+    * [SearchDataResultActivity.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads) 
+    * [FireStoreSubject.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads)
+     I build only one instance of new `FireStoreSubject()`, to ensure that it is the only subject to be observed by activities observers. And the observers can use `FireStoreSubject.getInstance().addObserver(...)` to get the only instance and become its observer activity.
+
+  - Observer Design Pattern: Applied in 
+    * [Subject.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Subject.java?ref_type=heads)
+    * [FireStoreSubject.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads)
+     This is the only subject in the project and it is can get the number of the data in the FireStore whose collection name is `dataToSaved`. And its number of data is observed by observers. If there is a new data uploaded, the we can detect it and show the toast on the observer. And the toast can show that there is a new data uploaded.
+
+    * [Observer.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Observer.java?ref_type=heads)
+    * [ReportFragment.java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads#L292-295)
+
+
+  - Factory Method Design Pattern: many classes in `Problem` folder corresponding to the problem types, the problem factory will receive a string from the list in `ReportFragment`, and create the corresponding problem instance to return. And every class of problem type has it own way to create the `ProblemProgress` with corresponding problem sorts and pictures, and return it for the show in the `TrackFragment`. 
+    
+  - **UI-Layout:** 
+  Design the UI of UserPageActivity and make it user_card.xml better. Also, give every problem type a picture to make it more clear and understandable.[user_card.xml] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/user_card.xml?ref_type=heads)
+  [activity_user_page.xml] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/user_card.xml?ref_type=heads)
+
+  - **Others:** 
+   1. Report and Documentation: Took primary responsibility for writing the comprehensive project report, including detailed sections on grammar design, parser implementation, data structures and so on.
+   2. Produced the video showcasing the application's functionality.
+
+3. **u7897224, Zihan Tang**  I have 28.5% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Features: Login, Google Map, Location service, UI test, Unit logic test
+      1. [Login] Developed the login page with Firebase authentication, homepage redirection, and issue notification setup.
+      2. *Classes and Methods:*
+          - class LoginActivity: [LoginActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads>
+      1. [HomePage] Successful login redirects to the HomePage, starting with 
+          the MapFragment as the default view.
+      2. *Classes and Methods:*
+          - class HomepageActivity: [HomepageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L43-63>;
+          <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L85-134>
+      1. [Google Map] Added Google Maps with pin-dropping support, and passed 
+          the selected coordinates to TrackFragment.
+      2. *Classes and Methods:*
+          - class MapFragment: [MapFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads>
+      1. [code structure] Designed the basic code structure for TrackFragment and ReportFragment.   
+      2. *Classes and Methods:*      
+          - class TrackFragment: [TrackFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads>
+          - class ReportFragment: [ReportFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads>
+      1. [Unit logic test] Tested components including AVLTree, Parser, ProblemFactory, and Tokenizer. (data structure logic and search functionality)test.
+      2. *Classes and Methods:*   
+          - class AVLTreeTest: [AVLTreeTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/AVLTreeTest.java?ref_type=heads>
+          - class ParserTest: [PareserTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ParserTest.java?ref_type=heads>
+          - class ProblemFactoryTest: [ProblemFactoryTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ProblemFactoryTest.java?ref_type=heads>
+          - class TokenizerTest: [TokenizerTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/TokenizerTest.java?ref_type=heads>
+      1. [UI test] Tested the app’s runtime behavior to ensure it worked as expected, including whether navigation and other features functioned correctly.   
+      2. *Classes and Methods:* 
+          - class DataPageActivityTest: [DataPageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/DataPageActivityTest.java?ref_type=heads>
+          - class HomepageActivityTest: [HomepageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/HomepageActivityTest.java?ref_type=heads>
+          - class LoginActivityTest: [LoginActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/LoginActivityTest.java?ref_type=heads>
+          - class LoginManagerTest: [LoginManagerTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/LoginManageTest.java?ref_type=heads>
+          - class MapFragmentTest:[MapFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/MapFragmentTest.java?ref_type=heads>
+- **Code and App Design** 
+    - Design UI:
+      1. [UI] Designed the framework and UI structure (first half of the 
+         project) 
+      2. *Classes and Methods:*
+        - [activity_login.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_login.xml?ref_type=heads>
+        - [activity_homepage.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_homepage.xml?ref_type=heads>
+        - [fragment_map.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_map.xml?ref_type=heads>
+    - Improved data structures:
+      1. [AVLTree] Fixed some logical flaws in the AVLTree implementation
+      2. *Classes and Methods:*
+         - [AVLTree.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads#L66-101>
+         - [AVLTree.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads#L132-145>
+    - Extended the applicability of the Tokenizer:
+      1. [Tokenizer] Made the Tokenizer case-insensitive and tolerant of whitespace.
+      2. *Classes and Methods:*
+         - [Tokenizer.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L41-72>
+
+  - **Others**:
+    - Applied for a Google Maps API key via Google Cloud to enable map 
+      functionality in the app.  
+    - Contributed to writing the project report
+    - Contributed to creating the slides.
+
+4. **u8158673, Xinqi Li**  I have 15% contribution, as follows: <br>
+  - **Code Contribution in the final App**
+    - I implemented the register and logout functionalities of the application, along with their corresponding tests. (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/RegisterActivity.java?ref_type=heads)
+    - I wrote the `RegisterActivity`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/RegisterActivity.java?ref_type=heads), `LogoutTest`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/androidTest/java/com/example/groupproject_25s1/LogoutTest.java?ref_type=heads), and `RegisterActivityTest`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/androidTest/java/com/example/groupproject_25s1/RegisterActivityTest.java?ref_type=heads) classes, and made modifications to LoginActivity and UserPageActivity.<br><br>
 
   - **Code and App Design** 
-    - [What design patterns, data structures, did the involved member propose?]*
-    - [UI Design. Specify what design did the involved member propose? What tools were used for the design?]* <br><br>
-
-  - **Others**: (only if significant and significantly different from an "average contribution") 
-    - [Report Writing?] [Slides preparation?]*
-    - [You are welcome to provide anything that you consider as a contribution to the project or team.] e.g., APK, setups, firebase* <br><br>
-
-2. **UID2, Name2**  I have xx% contribution, as follows: <br>
-  - ...
+    - Used the Model-View-Controller (MVC) pattern to separate UI, logic, and data in the Register and Logout features. Applied basic data validation with String checks and boolean flags. 
+    - Designed the UI for RegisterActivity using XML in Android Studio, focusing on clear input fields and inline error prompts. Added a logout button to UserPageActivity with smooth navigation. Used JUnit4 and Espresso for UI testing.<br><br>
 
 
+5. **u7836366, Yixuan Chen**  I have 3% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - [UI test] Test ReportFragment, TrackFragment, UserPageActivitys' runtime behavior ensure it worked as expected
+     *Classes and Methods:* 
+      - [UserPageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/UserPageActivityTest.java?ref_type=heads>
+      - [TrackFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/TrackFragmentTest.java?ref_type=heads>
+      - [ReportFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/ReportFragmentTest.java?ref_type=heads>
 
 ## Application Description
 
-*[What is your application, what does it do? Include photos or diagrams if necessary]*
+*Civic Reporter is a mobile application designed for citizens that enables residents to easily report various urban issues to municipal departments. Through this application, citizens can quickly record, upload and track various problems in the community, such as road damage, street light failure, illegal literring, etc., thereby promoting the improvement of the urban environment and the optimization of public services.*
 
-*Here is a pet specific application example*
+# Civic Reporter Features
 
-*PetBook is a social media application specifically targetting pet owners... it provides... certified practitioners, such as veterians are indicated by a label next to their profile...*
+#### User Authentication
+
+- The app uses Firebase Authentication for user to register, login and signup.
+- Users can log in using email + password.
+
+#### Problem Search
+
+- Users can search for problems using one of the problem statement word(case-insensitive) when try to find out the specific issue.
+- Users can search for data records using filtering by date and problem types.
+  - The app uses AVL Tree data structure to store and retrieve problem record data efficiently.
+
+#### Problem Listing
+
+- Problem types are displayed through a drop-down menu with an image **generated by Doubao AI**.
+
+#### Location Details
+
+- Users can view detailed latitude and longitude of chosen point on GoogleMap.
+
+#### Register, Sign-in and Log-out Settings
+
+- There are settings activities where users can register, log in and log out of the app.
+
+#### Data Storage
+
+- Account(email + password) and report record data are stored in Firebase Firestore, allowing for real-time updates.
+
 
 ### Problem Statement
 
-*[Problem statement that defines the purpose of your App]*
+*Cities struggle with slow and ineffective urban issue reporting systems. Citizens find it difficult to report problems like broken infrastructure or safety hazards through traditional channels. Civic Reporter bridges this gap by providing a direct, easy-to-use platform connecting citizens with city administrators.*
 
 
 ### Application Use Cases and/or Examples
 
-*[Provide use cases and examples of people using your application. Who are the target users of your application? How do the users use your application?]*
+#### Use Case 1:
+- **User**: Maria, a working professional walking home in the evening.
+- **Goal**: To report a broken street lamp creating a safety hazard.
+- **Actions**:
+1. Maria notices a broken street lamp on her way home, creating a dark area in her neighborhood.
+2. She click her location on GoogleMap and the latitude and longitude are automatically displayed.
+3. She selects "lamp broken" from the dropdown menu.
+4. Maria submits the report. The program jumps to the track page, where she can see the progress bar of the problem and receive a pop-up window with relevant information.
+5. At the end of the progress, when the problem is solved then it will show "solved". 
 
-*Here is a pet training application example*
+#### Use Case 2:
+- **User**: John, a concerned resident in community.
+- **Goal**: To check out the municipal situation on a particular day.
+- **Actions**:
+1. John was curious whether there was any damage to the city street lights yesterday.
+2. He logged in the Civic Reporter, clicked into user page.
+3. In the data page, John used the search function to find recent reports. He tapped the "Select Problem" field and chose "lamp broken" from the dropdown menu. Then, John tapped the "Select Time" field and selected the date of yesterday.
+4. Once both parameters were set, he pressed the "SEARCH" button.
+5. The app processed his query and displayed all street lighting issues reported yesterday.
 
-*Molly wants to inquiry about her cat, McPurr's recent troublesome behaviour*
-1. *Molly notices that McPurr has been hostile since...*
-2. *She makes a post about... with the tag...*
-3. *Lachlan, a vet, writes a reply to Molly's post...*
-4. ...
-5. *Molly gives Lachlan's reply a 'tick' response*
-
-*Here is a map navigation application example*
-
-*Targets Users: Drivers*
-
-* *Users can use it to navigate in order to reach the destinations.*
-* *Users can learn the traffic conditions*
-* ...
-
-*Target Users: Those who want to find some good restaurants*
-
-* *Users can find nearby restaurants and the application can give recommendations*
-* ...
-
-*List all the use cases in text descriptions or create use case diagrams. Please refer to https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-use-case-diagram/ for use case diagram.*
-
-<hr> 
+<hr>
 
 ### Application UML
 
-![UML](items/UML.gpj) <br>
-*[Replace the above with a class diagram. You can look at how we have linked an image here as an example of how you can do it too.]*
+![UML](items/UML.jpg) <br>
 
 <hr>
 
@@ -139,7 +250,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 #### 1. Google Map Integration in MapFragment
 
 * **Objective**: Allow users to locate and mark public issues on a map for more intuitive reporting.
-* **Implementation**: Used Google Maps API in `MapFragment`.
+* **Implementation**: Used Google Maps API in `MapFragment`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads).
 * **Key Features**:
     1. Real-time map display with current location.
     2. Ability to place and confirm problem markers.
@@ -152,114 +263,181 @@ Note that the core criteria of contribution is based on `code contribution` (the
 #### 2. Firebase Integration for Authentication and Data Storage
 
 * **Objective**: Provide login functionality and store reported issues persistently.
-* **Implementation**: Used Firebase Authentication and Firestore in `LoginActivity` and `ReportFragment`.
+* **Implementation**: Used Firebase Authentication and Firestore in `LoginActivity`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads) and `ReportFragment`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads).
 * **Key Features**:
     1. User login using email credentials.
-    2. Store report data (issue type, location, time, user) in Firestore.
+    2. Store report data (issue type, location, time, user) in Firebase.
     3. Enable cloud-based real-time database access.
 * **Reasons for design**:
     1. Reduces server management complexity.
     2. Ensures secure and scalable data storage.
     3. Allows cross-device login and data retrieval.
 
-#### 3. Singleton Pattern for User Information
-
-* **Objective**: Store and access user login information globally within the app.
-* **Implementation**: Singleton class in `LoginActivity` or shared helper class.
-* **Reasons for choice**:
-    1. Ensures centralized and consistent user data.
-    2. Prevents duplicate instances and saves memory.
-    3. Simplifies access across fragments.
-
-#### 4. Observer Pattern for Tracking Report Progress
-
-* **Objective**: Monitor and update report resolution status dynamically.
-* **Implementation**: Observer applied in `TrackFragment`.
-* **Reasons for choice**:
-    1. Keeps UI updated when backend status changes.
-    2. Decouples data updates from UI display.
-    3. Supports future scalability for push updates.
-    4. Improves user feedback.
-
-#### 5. Factory Pattern for Report Submission
-
-- **Objective**: Generate report objects of different types dynamically.
-- **Implementation**: `ReportFactory.java`, used in `ReportFragment`.
-- **Reasons for choice**:
-    1. Simplifies creation of  varied issue types.
-    2. Encapsulates object creation logic.
-    3. Facilitates future expansion.
-    4. Promotes cleaner, modular code.
-    5. Reduces UI-side complexity.
+#### 3. JUnit 4 Test
+https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/tree/main/app/src/test/java/com/example/groupproject_25s1?ref_type=heads
+*We put JUnit4 test into the folder above the link.*
 
 
-
-This is an important section of your report and should include all technical decisions made. Well-written justifications will increase your marks for both the report as well as for the relevant parts (e.g., data structure). This includes, for example,
-
-- Details about the parser (describe the formal grammar and language used)
-
-- Decisions made (e.g., explain why you chose one or another data structure, why you used a specific data model, etc.)
-
-- Details about the design patterns used (where in the code, justification of the choice, etc)
-
-*Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design.
 
 <hr>
 
 ### Data Structures
 
-*[What data structures did your team utilise? Where and why?]*
+*The primary data structures used in our facility reporting application are:*
 
-Here is a partial (short) example for the subsection `Data Structures`:*
-
-*I used the following data structures in my project:*
-
-1. *LinkedList*
-   * *Objective: used for storing xxxx for xxx feature.*
-   * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
+1. *AVL Tree*
+   * *Objective: Used for storing and efficiently retrieving DocumentSnapshot objects from Firestore based on timestamps, enabling fast time-based search and organization of facility issue reports.*
+   * *Code Locations: Defined in [AVLTree.java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads)*
    * *Reasons:*
-      * *It is more efficient than Arraylist for insertion with a time complexity O(1)*
-      * *We don't need to access the item by index for xxx feature because...*
-      * For the (part), the data ... (characteristics) ...
+      * Self-balancing Properties: The AVL tree maintains balance through rotations (`leftRotate` and `rightRotate` methods), ensuring O(log n) time complexity for search operations even as the database grows.
+      * Search Optimization: The find method enables searching for reports by both date and problem type simultaneously, reducing query time for complex searches.
+      * Each node stores a DocumentSnapshot, allowing direct access to Firestore documents without additional database queries once data is loaded.
 
-2. ...
+2. *HashMap*
+   * *Objective: Used for intelligent problem categorization and ranking based on user query frequency, improving the user experience by prioritizing commonly reported issues.*
+   * *Code Locations*: 
+    * Defined in [ReportFragment.java] as the static "order" HashMap (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads#L62), initialization by `setTheOrder()`, recursive update based on parsed word by `changeValue()`, reset all values by `reSetOrder()`, finding highest-value entry by `bestString()`.
+   * *Reasons:*
+      * O(1) Access Time: Provides constant-time lookups and updates for problem type frequencies, regardless of the number of categories.
+      * The `bestString` method uses the HashMap to efficiently find the most relevant problem types based on accumulated scores.
+      * The `changeValue` method updates frequencies based on parsed user input, effectively implementing a simple machine learning approach that adapts to user preferences.
+      * Stores only the problem types and their frequencies, avoiding redundant storage of the full problem descriptions.
 
-3. ...
+3. *ArrayList and Array*
+   * *Objective: Used for dynamic storage of problem types and search results, enabling flexible UI presentation and updates.*
+   * *Code Locations*: 
+    * Problem Type Management: [ReportFragment.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads#L121-130)
+    * Data Results Management: [ReportFragment.Java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads#L61-106)
+  * *Reasons:*
+    * Dynamic Sizing: ArrayList's ability to grow and shrink makes it ideal for handling variable numbers of search results and problem reports.
+    * Both structures provide efficient iteration, which is necessary for displaying problem types and search results in ListViews.
 
 <hr>
 
 ### Design Patterns
-*[What design patterns did your team utilise? Where and why?]*
-
-1. *xxx Pattern*
-   * *Objective: used for storing xxxx for xxx feature.*
-   * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
+1. *Singleton Pattern*
+   * *Objective: Pay attention! This is not just FireStore. We use Singleton pattern to build this class to set our only one subject instance new FireStoreSubject instance in our Observer pattern and set its own getInstance() method for FireStoreSubject class we build. There are many other attributes like int checkout, and List<Context> listOfUIObserver.*
+   * *implement: We use Singleton pattern to build only one instance 
+new FireStoreSubject() whose attribute's name is "instance". And in the classes of observer activities, they can use getInstance to get the only one subject they observe to become the observer of this subject.*
+   * *Code Locations: defined in [Class FireStoreSubject, methods getInstance()](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads#L91-93)
    * *Reasons:*
-      * ...
+      * Ensure that they observe the one subject but not the other.
+      * Observers can be observe the correct subjuct and get the correct messages from the only subject.
+      * Prevent the mess between observers and subject.
+
+2. *Observer Pattern*
+   * *Objective: Monitor and update the number of data in the database.*
+   * *Code Locations: defined in [Class Observer, methods become()](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Observer.java?ref_type=heads) and [Class FireStoreSubject, lines 1-96](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/FireStoreSubject.java?ref_type=heads) and [Class Subject, lines 1-9](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Subject.java?ref_type=heads) and [Class HomepageActivity ](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads) and [Class UserPageActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads) and [Class DataPageActivity ](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads) and [Class SearchDataResultActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads).
+   * *implement: Set interface Observer and there are many Activities to implement this way become() to become the observers. And set interface Subject and FireStoreSubject to implement this. And in this class, there is only one subject FireStoreSubject intance = FireStoreSubject(). FireStoreSubject class can use its own attributes to saved the number of data in the FireStore and saved the every observer activity. And when the number of data in FireStore change, HomepageActivity can get its instance and use its method isChange() to judge and use sendMessage() to send every observer to show the toast on observer's context to remind that there is new problem submitted.*
+   * *Reasons:*
+      * Remind user there are new problems submitted to pay attention to these problems when they go out.
+      * Ensure that the change of database can be observe by every activity to show the toast.
+      * Ensure that every activity observe the same subject and get the same change message.
+
+3. *Factory Pattern*
+   * *Objective: To deal with many situations of submitting problems.*
+   * *Code Locations: defined in [Class ProblemFactory, methods creatProblem(String inTheList)](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/problem/ProblemFactory.java?ref_type=heads) and [other .java file in the url package](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/tree/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/problem?ref_type=heads).
+   * *Implement: we use the ProblemFactory to deal with every type of problem submitting and return the corresponding problem type, and every problem type has its own way to set its own ProblemProgress with its type and pictures correspondingly for the show in the TrackFragment.*
+   * *Reasons:*
+      * Make it convenient to return different instances types of problems.
+      * Make code clearer and readable.
+      * Implement the method creatProblemProgress() in every classes of problem types so that they can creat the ProblemProgress and set the corresponding pictures for themselves to show in the TrackFragment.
+
 
 <hr>
 
 ### Parser
 
 ### <u>Grammar(s)</u>
-*[How do you design the grammar? What are the advantages of your designs?]*
-*If there are several grammars, list them all under this section and what they relate to.*
+*The grammar is designed to interpret user input for facility issue reporting, allowing users to describe problems with urban infrastructure and public facilities. This formal grammar helps categorize and structure user reports to ensure they are accurately classified before being processed by the reporting system.*
 
 Production Rules:
 ```
-    <Non-Terminal> ::= <some output>
-    <Non-Terminal> ::= <some output>
+<word> ::= <verb> | <attribute> | <noun>
+<verb> ::= submit | broken | damage | blocked | occupied | failure | littering | disable | support | waste | cleaned | need | pruning | <word>
+<attribute> ::= drinking | barrier-free | public | fire-fighting | pedestrian | green | urban | heating | traffic | not | up | emergency | <word>
+<noun> ::= lamp | road | water | equipment | facilities | problem | points | telephone | booth | paths | space | drainage | system | elevator | sign | bus | station | fitness | electricity | light | handrail | toilet | noise | animal | surveillance | button | pollution | sidewalk | wifi
 ```
+
+Advantages of this grammar design:
+
+1. **Hierarchical Classification:** The grammar establishes a clear precedence hierarchy (verb > attribute > noun) that allows for intuitive classification of user reports.
+2. **Recursive Flexibility:** By including `<word>` in the production rules, the grammar supports compound expressions and chained descriptions.
+3. **Domain-Specific Vocabulary:** The terminal symbols are specifically chosen to cover common urban infrastructure and facility issues.
+4. **Extensibility:** New terms can be easily added to each category without altering the fundamental grammar structure.
+5. **User-Friendly Input:** The grammar accommodates natural language-like input, making the reporting process more intuitive for users.
+
 
 ### <u>Tokenizers and Parsers</u>
 
-*[Where do you use tokenisers and parsers? How are they built? What are the advantages of the designs?]*
+#### 1. Implementing the Tokenizer
+
+**Purpose**
+
+The tokenizer converts free-form text input from users into a structured sequence of tokens, categorizing each word according to predefined types (VERB, ATTRIBUTE, NOUN).
+
+**Design Decisions**
+- **Token Classification:** Implemented a comprehensive word-to-type mapping for urban facility reporting terminology.
+- **Case Insensitivity:** Converts all input to lowercase for matching, allowing users to enter text naturally.
+- **Context Integration:** Integrates with Android Context to provide immediate feedback through Toast messages.
+- **Stream Processing:** Maintains state about the current position in the input and provides methods to advance through it.
+
+**Implementation Details**
+- **Token Structure:** Created a `Token` class with type enumeration (VERB, ATTRIBUTE, NOUN) and value.
+- **Whitespace Handling:** Uses `split("\\s+")` to properly handle any amount of whitespace between words.
+- **Vocabulary Recognition:** Implements predefined lists of terms for each token type through conditional checks: [Tokenizer.java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L47-66)
+- **Exception Handling:** Implements custom `IllegalTokenException` to handle unrecognized terms.
+- **Buffer Management:** Uses string manipulation to update the buffer as tokens are processed: [Tokenizer.java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L75-79)
+
+#### 2. Implementing the Parser
+
+**Purpose**
+
+The parser takes tokenized input and builds a structured representation following the grammar rules, creating a hierarchical model of the reported issue.
+
+**Design Decisions**
+- **Recursive Descent Approach:** Implemented a top-down parsing technique that matches the grammar's hierarchical structure.
+- **Type Hierarchy:** Created a class hierarchy with `Word` as the base class and `Verb`, `Attribute`, and `Noun` as specializations.
+- **Precedence Enforcement:** Structured the parsing methods to enforce the defined precedence order(verb > attribute > noun).
+- **Error Recovery:** Included mechanisms to handle and report parsing errors.
+
+**Implementation Details**
+- **Abstract Base Class:** Defined `Word` as an abstract class with common operations: [Word.java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Word.java?ref_type=heads#L1-18)
+- **Concrete Implementations:** Created specialized classes (`Verb`, `Attribute`, `Noun`) that extend Word.
+- **Parsing Methods:** Implemented separate methods for each non-terminal in the grammar: [Parser.java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Parser.java?ref_type=heads#L34-112)
+- **Tree Construction:** Builds a tree of `Word` objects (and subclasses) that represents the parsed input structure.
+- **Error Handling:** Created custom `IllegalProductionException` for parsing failures: [Parser.java] (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Parser.java?ref_type=heads#L12-16)
+- **Tree Evaluation:** The `evaluate()` method in each `Word` subclass allows for counting the number of terms in a parsed expression.
+
+#### 3. Integration into the Application
+The parser and tokenizer are integrated into the reporting functionality of the application:
+
+- **User Input Capture:** Raw text from user input forms is fed into the tokenizer.
+- **Parsing Process:** The tokenized input is parsed to create a structured representation of the report.
+- **Error Feedback:** Users receive immediate feedback about invalid inputs through Toast messages.
+- **Report Classification:** The parsed structure helps categorize and prioritize facility issues.
+
+#### 4. Advantages of Current Implementation
+
+- **Natural Language Processing:** The implementation allows users to report issues in a more natural way, without requiring rigid format adherence.
+- **Modular Design:** The separation between tokenizer and parser follows good software engineering principles, allowing for independent testing and modification.
+- **Robust Error Handling:** Custom exceptions and user feedback mechanisms improve the user experience when input doesn't conform to expectations.
+- **Extensible Vocabulary:** The design makes it simple to add new terms to each category as needed.
+- **Android Integration:** The implementation is fully integrated with Android's context system for seamless user interaction.
+- **Object-Oriented Design:** The class hierarchy of Word and its subclasses provides a clean and maintainable structure that maps directly to the grammar's concepts.
+
+#### 5. Potential Improvements
+
+- **Learning Capabilities:** Implement a mechanism to learn and adapt to new terminology based on user input patterns.
+Add fuzzy matching to handle minor spelling errors or variations.
+- **Enhanced Error Recovery:** Implement more sophisticated error recovery strategies to handle partially valid inputs.
+Provide more specific feedback about why certain inputs are invalid.
+- **Multilingual Support:** Extend the grammar and tokenizer to support multiple languages for international deployment.
+- **Performance Optimization:** (1)Add caching for frequently used tokens to improve parsing speed for common reports.
+(2)Optimize token classification with more efficient data structures like hash maps instead of lengthy conditionals.
 
 <hr>
 
-### Others
-
-*[What other design decisions have you made which you feel are relevant? Feel free to separate these into their own subheadings.]*
 
 <br>
 <hr>
@@ -268,81 +446,322 @@ Production Rules:
 *[What features have you implemented? where, how, and why?]* <br>
 *List all features you have completed in their separate categories with their featureId. THe features must be one of the basic/custom features, or an approved feature from Voice Four Feature.*
 
+
+
 ### Basic Features
 1. [LogIn]. Description of the feature ... (easy)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of feature: ... <br>
-   * Description of your implementation: ... <br>
+   * Code: [Class LoginActivity, methods  loginButton.setOnClickListener](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads) and Class Y, ...
+   * Description of feature: This features integrates Firebase Authentication into the app to manage user authentication. This allows users to securely log in using their credentials, ensuring that only authenticated users can access the app's functionalities. Besides, when users attempt to log in with incorrect credentials, they will receive appropriate error notifications.   <br>
+   * Description of your implementation:
+        - Utilizes Firebase Authentication for email/password and Google Sign-In methods.
+        - Includes error handling for invalid credentials.
+        - Includes the two required test accounts for markers:
+            1. Username: comp2100@anu.edu.au Password: comp2100
+            2. Username: comp6442@anu.edu.au Password: comp6442
+    <br>
 
-2. [DataFiles]. Description  ... ... (...)
-   * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
-   * Link to the Firebase repo: ...
-
-3. ...
+2. [DataFiles]. Description  ... ... (easy)
+   * Code to the Data File [we use FireBaseFireStore](https://console.firebase.google.com/project/mygroupassignment-4c3bd/firestore/databases/-default-/data/~2FdataToSaved~2F03j254L6W2XF4CoZyVIn), [search-queries.xml](link-to-file), 
+   * Description of feature: upload more than 2500 data into the FireBaseFireStore and its collection name is **"dataToSaved"**. You can see every problem submitted so far here with problem types, dates and locations. Also in the ReportFragment, every time we submit one problem, and it will be uploaded into the FireStore.
+   * Link to the Firebase repo: <https://console.firebase.google.com/project/mygroupassignment-4c3bd/overview>
    <br>
 
+3. [LoadShowData]. Description  ... ... (easy)
+   * Code to the Data File [Class DataPageActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads).
+   * Description of feature:** Need to wait for a few seconds for it to load data.** We get the FireStore instance in this activity, and then get every DocumentSnapshot in it and add them into the list made for the DataPageActivity. You can see all datas in the activity. 
+   <br>
+
+4. [DataStream]. Description  ... ... (medium)
+   * Code to the Data File [Class DataPageActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads).
+   * Description of feature:** Need to wait for a few seconds for it to load data.** There is an loop CountDownTimer, and every 10 seconds it will run and get the data from the FireStore. And refresh the list to add new data into the list automatically by time order. The later data will list first **but because every people's simulate phone in android studio may different, so the problem submitted just now may be under a few of problems submitted before because of the jet lag between different devices. But you must can see that in one date region when you submit the problem**
+   <br>
+
+5. [Search]. Description  ... ... (medium)
+   * Code to the Data File [Class ReportFragment](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads).  [Class Tokenizer](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads) and [Class Parser](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Parser.java?ref_type=heads) and [Class Word](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Word.java?ref_type=heads) and [Class Verb](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Verb.java?ref_type=heads) and [Class Attribute](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Attribute.java?ref_type=heads) and [Class Noun](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Noun.java?ref_type=heads)
+   * Description of feature: (**Note: the comment of grammar in Parser.java in the code we submit is not the whole grammar. And here we just talk about this fuction roughly. There are more details of how token and tokenizer, parser work above. And we show the whole grammar in the report Parser grammmar above**) we design our own token, tokenizer and parser. And the code of lab6 in this course was referred. We set three type in Token class VERB, ATTRIBUTE, and NOUN. In Tokenizer, we break the whole input into every single word by the space. And we set the rules in the next() method in Tokenizer that it meets words string and they will set the currentToken with corresponding type and String token. If it meets an word not obey the rules, it will show the toast to remind user there is no this type, they should change a way to input content and search. And, in the parser, and this class can get the tokenizer and parse tokenizer and return the corresponding words.
+
+   <br>
+   <br>
+   And then these classes are used in the ReportFragment. In the ReportFragment, we get the content user input into the search badge and then we use this content to build a new Tokenizer, and then use it to make a new Parser, then we use parseWord() to parse this Parser and get Word. Then we input this into a method changeValue() to give every item in the list a weight, and use bestString() method to select the best item to add to the list. The weight they have more, they will be added into the list early. And it will filter the item that has weight 0.
+
+   <br>
+
+
+6. [UXUI]. Description  ... ... (easy)
+   * Code to the Data File [There is the package of our UI design](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/tree/main/app/src/main/res/layout?ref_type=heads)
+   * Description of feature: We set the UI for every activity and fragment. We use the colors we choose cannily and we set the position of each part very carefully. We use the listview, fragment, menu, icon, and cardview and so on to make the UI more beautiful.
+   <br>
+
+
+
+
+7. [UIFeedback]. Description  ... ... (easy)
+   * Code to the Data File [Class LoginActivity](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads) and so on.
+   * Description of feature: We set the the UIFeedback like toast in the activities to remind people of their imporper operation. Like in the LoginActivity. If you input empty text of password or e-mail, it will have a toast that you cannot input empty content. We use it in many field.
+   <br>
+
+
 ### Custom Features
-Feature Category: Privacy <br>
-1. [Privacy-Request]. Description of the feature  (easy)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of your implementation: ... <br>
+Feature Category: Creating Processes
+1. [Process] The app must implement a sequence of actions or steps (at least three) to follow up on a process relevant to the app's theme. (hard)
+  1. **Step 1:**
+   *Tap the map and confirm the spot of the issue*
+   * Code:[MapFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads#L76-129>
+     Method:
+     (onMapReady(GoogleMap))
+     (map.setOnMapClickListener)
+     (infoWindowClickListener)
+   - infoWindowClickListener saves the coordinates to latLng, 
+     puts a formatted string in locationNow, pushes the point into listOfLatinToRecord, and navigates to ReportFragment (replace(R.id.fragment_container, new ReportFragment())) while updating the bottom-nav selection.  
+   - The location is now locked. The system carries the coordinates to the 
+     next step and automatically switches to the “Report Problem” screen.
+
+  2. **Step 2:**
+   *Pick a problem type and send the report*
+    * Code:[ReportFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads#L260-320> 
+       Method:
+      (onCreateView(…))  
+      (listView.setOnItemClickListener(…))
+    - The listener:
+      1. Verifies a location exists (location.getText());
+      2. Builds a Problem object via ProblemFactory.creatProblem(inTheList);
+      3. Calls problem.creatProblemProgress() and adds it to TrackFragment.listOfProblem;
+      4. Saves Time / Location / Problem to Firestore (dataBase.collection("dataToSaved").add(...));
+      5. Switches to TrackFragment (bottomNavigationView.setSelectedItemId(R.id.nav_track)) and shows a success Toast.
+    - A banner pops up saying “Report submitted.” At the same time, the app 
+      sends location + problem type + timestamp to the cloud and automatically navigates to “Progress Tracking.”
+
+  3. **Step 3:** 
+   *Watch status updates for submitted issues*
+    * Code:[TrackFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads#L61-89>
+      Method:
+      (onCreateView(…))
+    - As soon as the fragment appears the user sees a list of 
+      ProblemProgress cards. When Firestore pushes updates (via FireStoreSubject), the adapter is refreshed so status, timestamps and icons stay current.  
+    - Any change in status is shown instantly, so you can monitor progress 
+      in real time.  
+
+   4. **Step 4:**  
+     *Search past reports* 
+      * Code:[DataPageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads#L141-160>
+        Method:
+        (searchButton.setOnClickListener(…))
+        (onCreate(…))
+      * Code:[SearchDataResultActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads#L39-47>
+         Method:  
+        (onCreate(…)) 
+      - Lets users follow up on earlier maintenance issues
+      - The app also lists previous reports that match your query, making  
+        it easy to review how similar issues were handled in the past.  
+
+
+*The interaction path implemented above contains three tightly-coupled, theme-relevant actions—location selection → problem submission → progress tracking—all driven by dedicated methods in their respective classes. Each method hands control (and data) to the next step, forming the required multi-step process the assignment calls for.*
+
+2. [Process-Vis]. Description of the feature  (medium)
+   * Code: [Class TrackFragment, listView.setAdapter(progressAdapter)](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads) and [Class , progressBar](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProgressAdapter.java?ref_type=heads)
+   * Description of your implementation: Use the progress bar to simulate the track of the process. And you can see the progress of problem solving process.<br>
      <br>
 
-2. [Privacy-Block]. Description ... ... (medium)
-   ... ...
-   <br><br>
 
-Feature Category: Firebase Integration <br>
-3. [FB-Auth] Description of the feature (easy)
-   * Code: [Class X, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * [Class B](../src/path/to/class/file.java#L30-85): methods A, B, C, lines of code: 30 to 85
-   * Description of your implementation: ... <br>
+3. [Search-Filter]. Description of the feature  (easy)
+   * Code: [Class ReportFragment, changeValue(), bestString()](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads)
+   * Description of your implementation: After we search by our input in the search badge. The method changeValue() can give every problem type in the list a weight. And the method bestString() can order them in the order of weight. The weight is higher, the problem type is put in more front. And they can remove the problem type, whose wieght is 0 from the list. And we  can use the search badge to input more word again to filter better problem type in the last search result.<br>
+     <br>
+
+4. [Data-Profile] include a Profile Page for users (or any relevant entity within your app's theme) that displays an image (easy) 
+   * Code: [res/menu/user_icon.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/menu/user_icon.xml?ref_type=heads>
+   - The drawable user_icon.png is bound to the toolbar menu item at compile 
+     time, guaranteeing an image is shown in the UI. 
+   - Automatic display: When setContentView() loads the layout in 
+     UserPageActivity.onCreate(), the image is rendered immediately—no extra Java code required.
+   * Code:[HomepageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-118> 
+     Method
+     (onCreateOptionsMenu())
+   - inflates user_icon.xml  
+   - When the activity starts, Android renders the user silhouette image in 
+     the top-right corner of the toolbar, satisfying the “display a media file” clause.
+   * Code:[HomepageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L122-134>  
+   Method:
+   (onOptionsItemSelected())
+   - Image also acts as navigation. Tapping the image opens UserPageActivity, 
+     linking the media element to profile functionality.
+
+*The user_icon.png drawable is a media asset permanently visible to every user (not merely loaded later via code). Its declaration in user_icon.xml and inflation in HomepageActivity ensure the app always includes a profile-related page entry point that visibly displays an image, fully meeting the [Data-Profile] specification.*
+
+5. [UI-Test] The app must include comprehensive UI tests using Espresso (hard)
+   * Code: [DataPageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/DataPageActivityTest.java?ref_type=heads>
+   * Test: 
+     - *testSearchBasicFlow():*
+     - Types a date and problem type → taps Search → checks  
+       that the resulting card shows the same problem text
+     - *testSearchMissingField():*    
+     - Intended to leave either the date or the problem blank, 
+       tap Search, and assert that the activity shows a Toast like “Must select problem and time”
+     - *testClearButtonResetsFields():*    
+     - Convenience actions: the "Clear" button's ability to  
+       wipe both inputs in one tap.    
+   * Code: [HomePageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/HomepageActivityTest.java?ref_type=heads>
+   * Test: 
+     - *testInitialFragmentIsMap():*
+     - Confirms that the MapFragment is shown immediately  
+      after HomepageActivity starts and that the toolbar (or tab label) reads "Home".
+     - *testNavigateToReport():* 
+     - Taps the Report icon in the bottom navigation bar and  
+       checks that the fragment's Search button is present, proving the Report screen is rendered.
+     - *testNavigateToMap():*    
+     - Selects the Home / Map tab and verifies the map view is 
+       displayed again.
+     - *testNavigateBackToMap():*
+     - Goes Track → Home and checks both the "Home" title and 
+       the map view, proving that sequential switches restore the correct fragment. 
+     - *testToolbarTitleChanges():*
+     - Rapidly switches Report → Track → Home and checks that 
+       the toolbar title updates to "Report", "Track", and "Home" in turn, ensuring visual context cues stay in sync with navigation.
+* Code: [LoginActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/LoginActivityTest.java?ref_type=heads>
+   * Test: 
+     - *testLoginButtonInitiallyDisabled()*
+     - Checks that R.id.loginButton is not enabled 
+     - *testLoginButtonEnabledAfterInput()*
+     - Verifies that R.id.loginButton is now enabled (matches 
+       (isEnabled())). This confirms form validation logic turns the button on only after both fields contain text.
+     - *testSuccessfulLoginLaunchesHomepage()* 
+     - Uses Espresso-Intents intended(hasComponent 
+       (HomepageActivity.class.getName())) to assert that an Intent targeting HomepageActivity was fired, proving the activity navigates to the home screen when login succeeds.
+   * Code: [LogoutTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/LogoutTest.java?ref_type=heads>
+   * Test:
+     - *logoutButton_redirectsToLoginActivity()*
+     - Test that after clicking the "Logout" button, the screen 
+       navigates to LoginActivity
+   * Code: [MapFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/MapFragmentTest.java?ref_type=heads>
+   * Test:
+     - *testMapFragmentLoads()*
+     - Launches HomepageActivity, checks that the MapFragment's 
+       map view is rendered and visible to the user.
+     - *testMapClickAddsMarker()* 
+     - Simulates a single tap on the map; currentMarker is not 
+       null and has a valid LatLng position, proving a red pin is dropped at the tapped location.
+     - *testMarkerShowsInfoWindow()*  
+     - After adding a marker (via the same tap action), calls 
+       marker.showInfoWindow() and confirms: 1. the info window becomes visible, 2. the title text equals “Selected Location”.
+   * Code: [RegisterActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/RegisterActivityTest.java?ref_type=heads> 
+   * Test:
+     - *testInitialButtonState()* 
+     - Immediately after the screen loads the Register button  
+       is disabled, proving the form enforces “non-empty fields” before it can be tapped.
+     - *testPasswordMismatch()*  
+     - Types a valid e-mail, two different passwords, and 
+       asserts the button stays disabled; the UI correctly detects that the two passwords don't match.
+     - *testLoadingProgressBarVisibility()*  
+     - Fills out matching e-mail + password fields, taps 
+       Register, and verifies the loading progress bar appears, showing the user that account creation is underway.
+   * Code: [ReportFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/ReportFragmentTest.java?ref_type=heads> 
+   * Test:
+     - *testFragmentLaunchesSuccessfully()*
+     - the fragment can be instantiated without crashing,the 
+       test passes 
+     - *testSearchWithValidInputFiltersList()*  
+     - Verifies that a list item whose text is “Submit lamp 
+       broken” is displayed, proving that the search filter returns the expected result.  
+     - *testUIComponentsDisplayed()*
+     - Confirms that the following views are visible:
+       - R.id.search_badge (search text box)
+       - R.id.search_button (search icon)
+       - R.id.list_view_problem1 (problem list)
+       - R.id.location (location label)
 
 <hr>
 
 ### Surprise Feature
 
 *Instructions:*
-- If implemented, explain how your solution addresses the task (any detail requirements will be released with the surprise feature specifications).
-- State that "Surprise feature is not implemented" otherwise.
+-  "Surprise feature is not implemented"
 
 <br> <hr>
 
 
 ## Testing Summary
 
-*[What features have you tested? What is your testing coverage?]*
-*Please provide details (see rubrics) including some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
+1. Tests for AVL Tree Data Structure
+    - Code: [AVLTreeTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/AVLTreeTest.java?ref_type=heads>
+    - *Number of test cases: 13*
+    - *Types of tests created and descriptions:*
+        - Insertion & search tests (insert records and find 
+          them; verify insert(null) throws IllegalArgumentException)
+        - Height & balance factor tests (check height on an empty tree and height + balance factor after inserting  a single node)
+        - Rotation tests (verify correct re-balancing for RR, 
+          LL, LR, and RL scenarios)
+        - Helper method tests (ensure isLarger and 
+          isLarger2 yield consistent, correct ordering results)
+        - Edge-case find tests (ensure find on an empty tree or 
+          with null inputs does not alter the result list)
+        - Edge case tests (inserting null, deleting from empty 
+          tree)
 
-*Here is an example:*
 
-1. Tests for Search
-   - Code: [TokenizerTest Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java) for the [Tokenizer Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43)
-   - *Number of test cases: ...*
-   - *Code coverage: ...*
-   - *Types of tests created and descriptions: ...*
+2. Tests for Problem Factory mapping
+    - [ProblemFactoryTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ProblemFactoryTest.java?ref_type=heads>
+    - *Number of test cases: 11*
+    - *Types of tests created and descriptions:*
+      - Valid-problem creation tests: 9 path ccases that pass a 
+        recognised request string and assert the factory returns the correct subclass instance:
+         - Submit lamp broken → LampBroken
+         - Submit fire-fighting facilities → 
+           FireFightingFacilities
+         - Submit handrail damage → HandrailDamage
+         - Submit bus station damage → BusStationDamage
+         - Submit water pollution → WaterPollution
+         - Submit road problem → RoadProblem
+         - Submit fitness equipment damage → 
+           FitnessEquipmentDamage
+         - Submit barrier-free facilities damage → 
+           BarrierFreeFacilitiesDamage
+         - Submit public wifi damage → PublicWifiDamage
+      - Unknown-string test: supplies an unrecognised 
+        description ( “Submit something else” ) and asserts the factory returns null, proving graceful handling of unsupported inputs.
+      - Null-input test: calls creatProblem(null) to confirm  
+        the factory’s behaviour with null (edge-case coverage; implementation may throw an exception or simply return null, depending on design).
 
-2. xxx
 
-...
+3. Tests for Parser (token → AST builder)
+   - [ParserTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ParserTest.java?ref_type=heads>
+   - *Number of test cases: 14*
+   - *Types of tests created and descriptions:*
+     - Error-handling test: verifies parseNoun returns null  
+       when the current token is a verb (wrong type)
+     - Single-token parsing tests: parse a lone verb,  
+       attribute, or noun and assert the correct Word subclass instance
+     - Chained-token parsing tests: handle sequences of the  
+       same category (multiple verbs, multiple attributes, multiple nouns) and confirm proper left-to-right nesting
+     - Mixed-sequence parsing tests: check combinations across 
+       categories (verb + noun, attribute + verb, verb + attribute + noun, and a deep nested structure) to ensure hierarchical parsing logic works
+     - Case-insensitivity test: confirm that mixed-case input 
+       strings are parsed identically to lower-case ones
+     - Whitespace-robustness tests: accept an “empty” string 
+       containing only whitespace and tolerate multiple consecutive spaces between tokens without affecting the resulting parse tree
 
+4. Tests for Tokenizer
+  - [TokenizerTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/TokenizerTest.java?ref_type=heads>
+  - *Number of test cases: 11*
+  - *Types of tests created and descriptions:*
+    - Category classification tests: supply strings containing 
+      only verbs, only attributes, or only nouns and assert current() returns the correct token type.
+    - Empty-input test: an empty string ("") should make 
+      current() return null.
+    - Cursor advancement & end-of-stream tests: call next() 
+      repeatedly to ensure the cursor moves correctly and hasNext() becomes false at the end.
+    - Multi-token sequence tests: verify that a mixed sequence 
+      (e.g., “verb noun attribute noun”) is tokenised in the right order and categories.
+    - Input-resilience tests: ignore extra spaces and treat 
+      upper/lower-case spellings as the same token.
+    - Duplicate token tests: feed repeated words (e.g: “road 
+      road”) and confirm two equivalent token objects are produced in sequence.
 <br> <hr>
 
 
 
 ## Summary of Known Errors and Bugs
 
-*[Where are the known errors and bugs? What consequences might they lead to?]*
-*List all the known errors and bugs here. If we find bugs/errors that your team does not know of, it shows that your testing is not thorough.*
-
-*Here is an example:*
-
-1. *Bug 1:*
-    - *A space bar (' ') in the sign in email will crash the application.*
-    - ...
-
-2. *Bug 2:*
-3. ...
+*There are some implementations that are not in the ideal form, but currently, no bugs have been identified in the existing code.*
 
 <br> <hr>
 
@@ -350,31 +769,14 @@ Feature Category: Firebase Integration <br>
 ## Team Management
 
 ### Meeting Minutes
-* Link to the minutes of your meetings like above. There must be at least 4 team meetings.
-  (each committed within 2 days after the meeting)
-* Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
+- [Team Meeting 1](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/items/meeting-minutes1.md?ref_type=heads)
+- [Team Meeting 2](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/items/meeting-minutes2.md?ref_type=heads)
+- [Team Meeting 3](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/items/meeting-minutes3.md?ref_type=heads)
+- [Team Meeting 4](https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/items/meeting-minutes4.md?ref_type=heads)
 
-- *[Team Meeting 1](meeting-minutes1.md)*
-- [Team Meeting 2](meeting-minutes2.md)
-- [Team Meeting 3](meeting-minutes3.md)
-- [Team Meeting 4](meeting-minutes4.md)
-
-- ... (Add any descriptions if needed) ...
 
 <hr>
 
-### Conflict Resolution Protocol
-*[Write a well defined protocol your team can use to handle conflicts. That is, if your group has problems, what is the procedure for reaching consensus or solving a problem?
-(If you choose to make this an external document, link to it here)]*
-
-*If your group has issues, how will your group reach consensus or solve the problem?*
-*- e.g., if a member gets sick, what is the solution? Alternatively, what is your plan to mitigate the impact of unforeseen incidents for this 6-to-8-week project?*
-
-This shall include an agreed procedure for situations including (but not limited to):
-- A member is sick in the final week of the project.
-- A member didn't complete the assigned task which should've been completed before the checkpoint, and the checkpoint is approaching.
-- A member is unreachable (didn't respond messages in your agreed communication channels and emails in two days).
-- The team have different understandings toward the requirement of the assignment.
 
 
