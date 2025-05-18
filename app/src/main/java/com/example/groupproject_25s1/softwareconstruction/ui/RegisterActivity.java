@@ -1,3 +1,4 @@
+//@author: Xinqi Li (u8158673)
 package com.example.groupproject_25s1.softwareconstruction.ui;
 
 import android.content.Intent;

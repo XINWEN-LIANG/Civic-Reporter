@@ -26,13 +26,13 @@
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID        |      Name      |                                                     Role |
-|:-----------|:--------------:|---------------------------------------------------------:|
+| UID        |      Name      |                                        Role |
+|:-----------|:--------------:|--------------------------------------------:|
 | [u7845504] | [Chaofan Huo]  | [Frontend and backend developer, supporter] |
 | [u7803101] | [Xinwen Liang] |  [Frontend and backend developer, reporter] |
-| [u7897224] | [Zihan Tang] | [Frontend and backend developer, tester]|                                                  [role] |
-| [u8158673] | [Xinqi Li]  |                                                   [Frontend and backend developer] |
-| [u7836366] | [Yixuan Chen] | [Tester]|
+| [u7897224] | [Zihan Tang]   |    [Frontend and backend developer, tester] |                                                  [role] |
+| [u8158673] |   [Xinqi Li]   |            [Frontend and backend developer] |
+| [u7836366] | [Yixuan Chen]  |                                    [Tester] |
 
 
 ## Summary of Individual Contributions
@@ -54,21 +54,54 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 1. **u7845504, Chaofan Huo**  I have 30% contribution, as follows: <br>
   - **Code Contribution in the final App**
-    - Designed UI of the page of ReportFragment, TrackFragment, DataPageActivity, SearchResultActivity. <br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_data_page.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_search_data_result.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_report.xml?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_track.xml?ref_type=heads><br><br>.
-    - Complete the infowindowClickListener in the MapFragment, which is that after you click it, the app can get the maker's longitude and latitude, which will show in the up of the ReportFragment page, and then will turn to the ReportFragment page to choose the type and problem.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads#L83-115><br><br>
-    - Fill the most problem types into ReportFragment. Make the code of function of search in the ReportFragment and design **tokenizer**<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads><br><br> and **parser**<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Parser.java?ref_type=heads><br><br>,which completes the basic feature **[Search]**<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Token.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Word.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Verb.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Noun.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Attribute.java?ref_type=heads><br><br>. And complete the function of uploading the data of problem data into the FireStore. And design that as soon as user submit the problem, they can turn into the TrackFragment page to see the problem solved progress.<br><br>
-    - Designed the function in the TrackFragment.<br><br> Set a list, when it is empty it will show a sentence to remind user haven't submitted the problem. And also make ProblemProgress and ProBlemProgressForData Java classes to design the list view in the track fragment. It will show the location and type and solved progress in the TrackFragment. And about the solved progress, use a progressBar to simulate the problems solved situation. When the problems are being solved, there will the blue makers corresponding to the problem location repectively. Just set the whole progress 20 seconds to make it convenient for us to show what will happen after the problem solved. Also design after it solved, it will add the text "Solved" on the right of the text about 30 seconds later, and the blue maker corresponding to that problem will disapper in the map.<br><br><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProblemProgress.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProgressAdapter.java?ref_type=heads><br><br>
-    - Set the user_icon to click to turn to the user page. Also set a buttom "Show the data", as soon as it is clicked and can the page will turn to the data page.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-134><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads#L58-63><br><br>
-    - Complete the basic feature **[LoadShowData]**. Get the all history data stored in the FireStore, whose collection is "dataToSaved", to show in this page. And design two search bars in the top of the page. One is used to fill the date, and the other is used to fill the problem of type you want to search. Build a AVLTree to insert the data in the FireStore, and use it to make it convenient when we search the data in the history. After clicking the search button, the page will turn to the SearchResultActivity.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads><br><br>
-    - Design the list in the SearchResultPageActivity.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads><br><br>
-    - Help the groupment solve a few of bugs in the UI test.<br><br>
-    - Design the **AVLTree** <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads> , the data will insert into the AVLTree judged by the date. The date will insert into the right node if it is later.<br><br>
-    - Complete the basic feature of **[DataFiles]**. Set the 2500 data and upload them into the FireStore, and its collection is "dataToSaved". And use it to store every problem submitted.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java#L301-309><br><br>
-    - Set some toast when the user operate improperly.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L67-73><br><br>
-    - About the basic feature of **[DataStream]**, the data page will refresh itself every 10 seconds and get the new problem submitted into the FireStore.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads><br><br>
-    - Add the FireBase Authentication into our login fuction.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads#L101-118><br><br>
-    - Creat the menu of the toolbar, and set the turn back to last page button.<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-134>
-    <br><br>
+    - Designed UI of the page of ReportFragment, TrackFragment, DataPageActivity, SearchResultActivity. <br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_data_page.xml?ref_type=heads><br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_search_data_result.xml?ref_type=heads><br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_report.xml?ref_type=heads><br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_track.xml?ref_type=heads><br><br>.
+    - Complete the infowindowClickListener in the MapFragment, which is that after you click it, the app can get the maker's longitude and latitude, 
+      which will show in the up of the ReportFragment page, and then will turn to the ReportFragment page to choose the type and problem.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads#L83-115><br><br>
+    - Fill the most problem types into ReportFragment. Make the code of function of search in the ReportFragment and design **tokenizer**
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads><br><br> and **parser**<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Parser.java?ref_type=heads><br><br>,which completes the basic feature **[Search]**<br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Token.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Word.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Verb.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Noun.java?ref_type=heads><br><br><https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Attribute.java?ref_type=heads><br><br>. And complete the function of uploading the data of problem data into the FireStore. And design that as soon as user submit the problem, they can turn into the TrackFragment page to see the problem solved progress.<br><br>
+    - Designed the function in the TrackFragment. Set a list, when it is empty it will show a sentence to remind user haven't submitted the problem. 
+      And also make ProblemProgress and ProBlemProgressForData Java classes to design the list view in the track fragment. 
+      It will show the location and type and solved progress in the TrackFragment. And about the solved progress, 
+      use a progressBar to simulate the problems solved situation. When the problems are being solved, 
+      there will the blue makers corresponding to the problem location repectively. 
+      Just set the whole progress 20 seconds to make it convenient for us to show what will happen after the problem solved. 
+      Also design after it solved, it will add the text "Solved" on the right of the text about 30 seconds later, 
+      and the blue maker corresponding to that problem will disapper in the map.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads><br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProblemProgress.java?ref_type=heads><br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ProgressAdapter.java?ref_type=heads><br>
+    - Set the user_icon to click to turn to the user page. Also set a buttom "Show the data", as soon as it is clicked and can the page will turn to the data page.
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-134><br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/UserPageActivity.java?ref_type=heads#L58-63><br><br>
+    - Complete the basic feature **[LoadShowData]**. 
+      Get the all history data stored in the FireStore, whose collection is "dataToSaved", to show in this page. 
+      And design two search bars in the top of the page. One is used to fill the date, and the other is used to fill the problem of type you want to search. 
+      Build a AVLTree to insert the data in the FireStore, and use it to make it convenient when we search the data in the history. 
+      After clicking the search button, the page will turn to the SearchResultActivity.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads><br>
+    - Design the list in the SearchResultPageActivity.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads><br><br>
+    - Help the groupment solve a few of bugs in the UI test.
+    - Design the **AVLTree** 
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads> , the data will insert into the AVLTree judged by the date. The date will insert into the right node if it is later.<br><br>
+    - Complete the basic feature of **[DataFiles]**. 
+      Set the 2500 data and upload them into the FireStore, and its collection is "dataToSaved". And use it to store every problem submitted.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/SearchDataResultActivity.java?ref_type=heads><br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java#L301-309><br><br>
+    - Set some toast when the user operate improperly.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L67-73><br><br>
+    - About the basic feature of **[DataStream]**, the data page will refresh itself every 10 seconds and get the new problem submitted into the FireStore.
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/DataPageActivity.java?ref_type=heads><br><br>
+    - Add the FireBase Authentication into our login fuction.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads#L101-118><br>
+    - Creat the menu of the toolbar, and set the turn back to last page button.<br>
+      - <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L115-134>
+    
 
 
 
@@ -105,30 +138,29 @@ Note that the core criteria of contribution is based on `code contribution` (the
 3. **u7897224, Zihan Tang**  I have 28.5% contribution, as follows: <br>
 - **Code Contribution in the final App**
     - Features: Login, Google Map, Location service, UI test, Unit logic test
-      1. [Login] Developed the login page with Firebase authentication, homepage redirection, and issue notification setup.
-      2. *Classes and Methods:*
+      - [Login] Developed the login page with Firebase authentication, homepage redirection, and issue notification setup.
+        - *Classes and Methods:*
           - class LoginActivity: [LoginActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/LoginActivity.java?ref_type=heads>
-      1. [HomePage] Successful login redirects to the HomePage, starting with 
-          the MapFragment as the default view.
-      2. *Classes and Methods:*
-          - class HomepageActivity: [HomepageActivity.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L43-63>;
+      - [HomePage] Successful login redirects to the HomePage, starting with the MapFragment as the default view.
+        - *Classes and Methods:*
+          - class HomepageActivity: [HomepageActivity.java]
+          <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L43-63>;
           <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/HomepageActivity.java?ref_type=heads#L85-134>
-      1. [Google Map] Added Google Maps with pin-dropping support, and passed 
-          the selected coordinates to TrackFragment.
-      2. *Classes and Methods:*
+      - [Google Map] Added Google Maps with pin-dropping support, and passed the selected coordinates to TrackFragment.
+        - *Classes and Methods:*
           - class MapFragment: [MapFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/MapFragment.java?ref_type=heads>
-      1. [code structure] Designed the basic code structure for TrackFragment and ReportFragment.   
-      2. *Classes and Methods:*      
+      - [code structure] Designed the basic code structure for TrackFragment and ReportFragment.   
+        - *Classes and Methods:*      
           - class TrackFragment: [TrackFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/TrackFragment.java?ref_type=heads>
           - class ReportFragment: [ReportFragment.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/fragments/ReportFragment.java?ref_type=heads>
-      1. [Unit logic test] Tested components including AVLTree, Parser, ProblemFactory, and Tokenizer. (data structure logic and search functionality)test.
-      2. *Classes and Methods:*   
+      - [Unit logic test] Tested components including AVLTree, Parser, ProblemFactory, and Tokenizer. (data structure logic and search functionality) test.
+        - *Classes and Methods:*   
           - class AVLTreeTest: [AVLTreeTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/AVLTreeTest.java?ref_type=heads>
           - class ParserTest: [PareserTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ParserTest.java?ref_type=heads>
           - class ProblemFactoryTest: [ProblemFactoryTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/ProblemFactoryTest.java?ref_type=heads>
           - class TokenizerTest: [TokenizerTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/test/java/com/example/groupproject_25s1/TokenizerTest.java?ref_type=heads>
-      1. [UI test] Tested the app’s runtime behavior to ensure it worked as expected, including whether navigation and other features functioned correctly.   
-      2. *Classes and Methods:* 
+      - [UI test] Tested the app’s runtime behavior to ensure it worked as expected, including whether navigation and other features functioned correctly.   
+        - *Classes and Methods:* 
           - class DataPageActivityTest: [DataPageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/DataPageActivityTest.java?ref_type=heads>
           - class HomepageActivityTest: [HomepageActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/HomepageActivityTest.java?ref_type=heads>
           - class LoginActivityTest: [LoginActivityTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/LoginActivityTest.java?ref_type=heads>
@@ -136,21 +168,20 @@ Note that the core criteria of contribution is based on `code contribution` (the
           - class MapFragmentTest:[MapFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/MapFragmentTest.java?ref_type=heads>
 - **Code and App Design** 
     - Design UI:
-      1. [UI] Designed the framework and UI structure (first half of the 
-         project) 
-      2. *Classes and Methods:*
-        - [activity_login.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_login.xml?ref_type=heads>
-        - [activity_homepage.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_homepage.xml?ref_type=heads>
-        - [fragment_map.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_map.xml?ref_type=heads>
+      1. [UI] Designed the framework and UI structure (first half of the project) 
+        - *Classes and Methods:*
+          - [activity_login.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_login.xml?ref_type=heads>
+          - [activity_homepage.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/activity_homepage.xml?ref_type=heads>
+          - [fragment_map.xml]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/res/layout/fragment_map.xml?ref_type=heads>
     - Improved data structures:
       1. [AVLTree] Fixed some logical flaws in the AVLTree implementation
-      2. *Classes and Methods:*
-         - [AVLTree.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads#L66-101>
-         - [AVLTree.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads#L132-145>
+          - *Classes and Methods:*
+          - [AVLTree.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads#L66-101>
+          - [AVLTree.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/AVLTree.java?ref_type=heads#L132-145>
     - Extended the applicability of the Tokenizer:
       1. [Tokenizer] Made the Tokenizer case-insensitive and tolerant of whitespace.
-      2. *Classes and Methods:*
-         - [Tokenizer.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L41-72>
+          - *Classes and Methods:*
+          - [Tokenizer.java] <https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/logic/Tokenizer.java?ref_type=heads#L41-72>
 
   - **Others**:
     - Applied for a Google Maps API key via Google Cloud to enable map 
@@ -160,8 +191,13 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 4. **u8158673, Xinqi Li**  I have 15% contribution, as follows: <br>
   - **Code Contribution in the final App**
-    - I implemented the register and logout functionalities of the application, along with their corresponding tests. (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/RegisterActivity.java?ref_type=heads)
-    - I wrote the `RegisterActivity`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/RegisterActivity.java?ref_type=heads), `LogoutTest`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/androidTest/java/com/example/groupproject_25s1/LogoutTest.java?ref_type=heads), and `RegisterActivityTest`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/androidTest/java/com/example/groupproject_25s1/RegisterActivityTest.java?ref_type=heads) classes, and made modifications to LoginActivity and UserPageActivity.<br><br>
+    - I implemented the register and logout functionalities of the application, along with their corresponding tests. 
+      - (https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/RegisterActivity.java?ref_type=heads)
+    - I wrote the
+      - `RegisterActivity`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/main/java/com/example/groupproject_25s1/softwareconstruction/ui/RegisterActivity.java?ref_type=heads), 
+      - `LogoutTest`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/androidTest/java/com/example/groupproject_25s1/LogoutTest.java?ref_type=heads), and 
+      - `RegisterActivityTest`(https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/ZihanTang/app/src/androidTest/java/com/example/groupproject_25s1/RegisterActivityTest.java?ref_type=heads) classes, 
+         and made modifications to LoginActivity and UserPageActivity.<br><br>
 
   - **Code and App Design** 
     - Used the Model-View-Controller (MVC) pattern to separate UI, logic, and data in the Register and Logout features. Applied basic data validation with String checks and boolean flags. 
@@ -176,6 +212,8 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - [TrackFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/TrackFragmentTest.java?ref_type=heads>
       - [ReportFragmentTest.java]<https://gitlab.cecs.anu.edu.au/u7897224/gp-25s1/-/blob/main/app/src/androidTest/java/com/example/groupproject_25s1/ReportFragmentTest.java?ref_type=heads>
 
+
+    
 ## Application Description
 
 *Civic Reporter is a mobile application designed for citizens that enables residents to easily report various urban issues to municipal departments. Through this application, citizens can quickly record, upload and track various problems in the community, such as road damage, street light failure, illegal literring, etc., thereby promoting the improvement of the urban environment and the optimization of public services.*

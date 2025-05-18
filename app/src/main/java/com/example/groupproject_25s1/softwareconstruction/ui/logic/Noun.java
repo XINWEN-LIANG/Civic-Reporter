@@ -1,3 +1,4 @@
+//author@ Chaofan Huo u7845504
 package com.example.groupproject_25s1.softwareconstruction.ui.logic;
 
 public class Noun extends Word {
