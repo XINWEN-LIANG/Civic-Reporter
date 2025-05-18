@@ -20,11 +20,6 @@ public class ProgressAdapter extends ArrayAdapter<ProblemProgress> {
     public List<ProblemProgress> progresses;
 
 
-
-
-
-
-
     public ProgressAdapter(Context word, List<ProblemProgress> progress){
         super(word,0,progress);
         this.progresses = progress;
@@ -67,6 +62,10 @@ public class ProgressAdapter extends ArrayAdapter<ProblemProgress> {
                     int progress = (int) ((duration - millisUntilFinished + timeHavePassed) * 100 / duration);
                     progressBar.setProgress(progress);
                     list.setSolvedProgress(progress);
+                    problemName.setText(list.getSort() + " dispatching task");
+                    if (progress >= 33){
+                        problemName.setText(list.getSort() + " under processing");
+                    }
                 }
 
                 public void onFinish() {
@@ -90,9 +89,6 @@ public class ProgressAdapter extends ArrayAdapter<ProblemProgress> {
 
             return view;
         }
-
-
-
 
 
 

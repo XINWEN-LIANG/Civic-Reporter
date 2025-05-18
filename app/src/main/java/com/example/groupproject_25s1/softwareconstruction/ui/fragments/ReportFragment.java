@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -36,6 +37,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -192,19 +195,99 @@ public class ReportFragment extends Fragment  {
 
 
 
+        String[] standard = {"damage problem with alphabetical ascending order", "damage problem with alphabetical descending order"};
 
 
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_report, container, false);
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1,  new ArrayList<>(Arrays.asList(address)));
+        ArrayAdapter<String> adapter2 = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1,  new ArrayList<>(Arrays.asList(standard)));
 
+
+        TextView location = (TextView) view.findViewById(R.id.location);
+        location.setText(MapFragment.locationNow);
 
 
         Button searchButton = (Button) view.findViewById(R.id.search_button);
         EditText editText = (EditText) view.findViewById(R.id.search_badge);
 
+        AutoCompleteTextView filter =(AutoCompleteTextView) view.findViewById(R.id.search_badge2);
+        Button buttonForFilter = (Button) view.findViewById(R.id.search_button2);
+        Button clear = (Button) view.findViewById(R.id.search_button3);
+        filter.setOnClickListener(v -> filter.showDropDown());
+        filter.setAdapter(adapter2);
+        filter.setKeyListener(null);
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1,  new ArrayList<>(Arrays.asList(address)));
+
+        filter.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String inTheList = adapter2.getItem(position);
+                filter.setText(inTheList);
+            }
+        });
+
+        buttonForFilter.setOnClickListener(v -> {
+            ArrayList<String> filterResult = new ArrayList<>();
+
+
+
+            if (location.getText().toString().isEmpty()) {
+                Toast.makeText(requireContext(), "You need to select location first", Toast.LENGTH_SHORT).show();
+            }
+            else if (filter.getText().toString().contains("damage") && filter.getText().toString().contains("descending")){
+                for (String s : address) {
+                    if (s.contains("damage")) {
+                        filterResult.add(s);
+                    }
+                }
+                address = filterResult.toArray(new String[0]);
+                filterResult.sort(Comparator.reverseOrder());
+                adapter.clear();
+                adapter.addAll(filterResult);
+                adapter.notifyDataSetChanged();
+            }
+            else if (filter.getText().toString().contains("damage") && filter.getText().toString().contains("ascending")){
+                for (String s : address) {
+                    if (s.contains("damage")) {
+                        filterResult.add(s);
+                    }
+                }
+                address = filterResult.toArray(new String[0]);
+                Collections.sort(filterResult);
+                adapter.clear();
+                adapter.addAll(filterResult);
+                adapter.notifyDataSetChanged();
+            }else {
+                Toast.makeText(requireContext(), "You should add standard", Toast.LENGTH_SHORT).show();
+            }
+
+        });
+
+        clear.setOnClickListener(v -> {
+
+            editText.setText("");
+            filter.setText("");
+
+
+            String[] addressOriginal={"Submit lamp broken","Submit road problem","Submit fitness equipment damage",
+                    "Submit barrier-free facilities damage","Submit public drinking water points damage",
+                    "Submit fire-fighting facilities","Submit telephone booth damage",
+                    "Submit pedestrian paths occupied","Submit public green space damage",
+                    "Submit drainage system blocked","Submit elevator failure","Submit sign damage","Submit bus station damage",
+                    "Submit animal waste not cleaned up","Submit public surveillance damage","Submit emergency button damage",
+                    "Submit vegetation need pruning","Submit water pollution","Submit sidewalk damage",
+                    "Submit public wifi damage","Submit heating damage","Submit electricity support damage","Submit handrail damage",
+                    "Submit traffic light damage", "Submit littering","Submit public toilet problem","Submit urban noise",
+                    "Submit disable equipment damage"};
+            List<String> listOriginal = new ArrayList<>(Arrays.asList(addressOriginal));
+            adapter.clear();
+            adapter.addAll(listOriginal);
+            adapter.notifyDataSetChanged();
+
+        });
+
         ListView listView = (ListView) view.findViewById(R.id.list_view_problem1);
         listView.setAdapter(adapter);
 
@@ -248,13 +331,6 @@ public class ReportFragment extends Fragment  {
                 Toast.makeText(getContext(), "there is not this type.", Toast.LENGTH_SHORT).show();
             }
         });
-
-
-
-
-
-        TextView location = (TextView) view.findViewById(R.id.location);
-        location.setText(MapFragment.locationNow);
 
 
 
@@ -311,8 +387,6 @@ public class ReportFragment extends Fragment  {
 
 
 
-
-
                     Toast.makeText(requireContext(), "You submit successfully", Toast.LENGTH_SHORT).show();
                 }
                 MapFragment.locationNow = "";
@@ -320,7 +394,10 @@ public class ReportFragment extends Fragment  {
         });
         return view;
     }
-}
+
+
+
+    }
 
 
 

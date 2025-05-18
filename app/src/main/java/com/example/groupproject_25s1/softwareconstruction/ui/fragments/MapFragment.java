@@ -6,12 +6,15 @@ import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.groupproject_25s1.R;
+import com.example.groupproject_25s1.softwareconstruction.ui.SearchDataResultActivity;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
 
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
@@ -56,11 +59,23 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
+        View view = inflater.inflate(R.layout.fragment_map, container, false);
 
         bottomNavigationView = requireActivity().findViewById(R.id.bottom_navigation);
 
+        Button button = (Button) view.findViewById(R.id.show_button);
+        button.setOnClickListener(v -> {
+            if (SearchDataResultActivity.latLngOfProblem != null) {
+                map.addMarker(new MarkerOptions()
+                        .position(SearchDataResultActivity.latLngOfProblem)
+                        .title(SearchDataResultActivity.problemName + " " + "is here")
+                        .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+            }else {
+                Toast.makeText(getContext(), "You should choose a history problem.", Toast.LENGTH_SHORT).show();
+            }
+        });
 
-        return inflater.inflate(R.layout.fragment_map, container, false);
+        return view;
     }
 
     @Override
@@ -111,6 +126,10 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
                 String locationOfPlace = "latitude: "+latitude+"   "+"longitude: "+longitude;
                 locationNow = locationOfPlace;
                 listOfLocationOfPlace.add(locationOfPlace);
+            }
+
+            else if (marker.getTitle().contains(" is here")){
+                marker.remove();
             }
 
         };

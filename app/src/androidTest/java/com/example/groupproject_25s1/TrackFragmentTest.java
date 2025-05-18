@@ -48,8 +48,9 @@ public class TrackFragmentTest {
                 .check(matches(isDisplayed()));
     }
 
+
     @Test
-    // Prepare a sample ProblemProgress item and check that it renders correctly
+// Prepare a sample ProblemProgress item and check that it renders correctly
     public void testNonEmptyListHidesReminderAndShowsContent() {
         ProblemProgress problem = new ProblemProgress("Test Problem", R.drawable.ic_launcher_foreground);
         problem.setSolvedProgress(50);
@@ -63,11 +64,12 @@ public class TrackFragmentTest {
         onView(withId(R.id.textToRemind))
                 .check(matches(not(isDisplayed())));
 
-        onView(withText("Test Problem"))
+        onView(withText("Test Problem under processing"))
                 .check(matches(isDisplayed()));
 
         onView(withText("Test Place"))
                 .check(matches(isDisplayed()));
     }
+
 }
 

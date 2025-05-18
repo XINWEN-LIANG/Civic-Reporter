@@ -34,7 +34,6 @@ public class ProgressAdapterForData extends ArrayAdapter<ProblemProgressForData>
         View view = LayoutInflater.from(getContext()).inflate(R.layout.problem_card_for_data, parent, false);
 
 
-
         ImageView problemImage = (ImageView) view.findViewById(R.id.problem_image);
         TextView problemName = (TextView) view.findViewById(R.id.problem_name);
         TextView time = (TextView) view.findViewById(R.id.timeToRecord);
@@ -47,8 +46,6 @@ public class ProgressAdapterForData extends ArrayAdapter<ProblemProgressForData>
 
         return view;
     }
-
-
 
 
 
