@@ -1,3 +1,4 @@
+//author@ Chaofan Huo u7845504
 package com.example.groupproject_25s1.softwareconstruction.ui.fragments;
 
 import android.content.Context;
@@ -17,11 +18,6 @@ import java.util.List;
 
 public class ProgressAdapter extends ArrayAdapter<ProblemProgress> {
     public List<ProblemProgress> progresses;
-
-
-
-
-
 
 
     public ProgressAdapter(Context word, List<ProblemProgress> progress){
@@ -66,6 +62,10 @@ public class ProgressAdapter extends ArrayAdapter<ProblemProgress> {
                     int progress = (int) ((duration - millisUntilFinished + timeHavePassed) * 100 / duration);
                     progressBar.setProgress(progress);
                     list.setSolvedProgress(progress);
+                    problemName.setText(list.getSort() + " dispatching task");
+                    if (progress >= 33){
+                        problemName.setText(list.getSort() + " under processing");
+                    }
                 }
 
                 public void onFinish() {
@@ -89,9 +89,6 @@ public class ProgressAdapter extends ArrayAdapter<ProblemProgress> {
 
             return view;
         }
-
-
-
 
 
 

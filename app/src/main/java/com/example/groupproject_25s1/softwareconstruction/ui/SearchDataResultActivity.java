@@ -1,8 +1,11 @@
+//author@ Chaofan Huo u7845504
 package com.example.groupproject_25s1.softwareconstruction.ui;
 
 import android.content.Context;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ListView;
 import androidx.appcompat.widget.Toolbar;
 
@@ -18,6 +21,7 @@ import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProblemPr
 import com.example.groupproject_25s1.softwareconstruction.ui.fragments.ProgressAdapterForData;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.FireStoreSubject;
 import com.example.groupproject_25s1.softwareconstruction.ui.logic.Observer;
+import com.google.android.gms.maps.model.LatLng;
 import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.util.ArrayList;
@@ -27,6 +31,12 @@ import java.util.Objects;
 public class SearchDataResultActivity extends AppCompatActivity implements Observer {
 
     Context context = this;
+
+    public static LatLng latLngOfProblem;
+
+    public static String problemName;
+
+    public static String problemTime;
 
 
     @Override
@@ -107,9 +117,35 @@ public class SearchDataResultActivity extends AppCompatActivity implements Obser
 
         listToShow.setAdapter(progressAdapter);
 
+        listToShow.setOnItemClickListener(new AdapterView.OnItemClickListener(){
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+
+                ProblemProgressForData dataNow = progressAdapter.getItem(position);
+
+                if (dataNow != null) {
+
+
+                    String problemType = dataNow.getSort();
+                    String time = dataNow.getTime();
+                    String locationToAdd = dataNow.getLocation();
+                    String[] listToChoose = locationToAdd.split("\\s+");
+                    String latitudeString = listToChoose[1];
+                    if (latitudeString.contains(",")){
+                        latitudeString = latitudeString.substring(0,latitudeString.length()-1);
+                    }
+                    String longitudeString = listToChoose[3];
+                    double latitude = Double.parseDouble(latitudeString);
+                    double longitude = Double.parseDouble(longitudeString);
+                    LatLng latLngClick = new LatLng(latitude,longitude);
+                    latLngOfProblem = latLngClick;
+                    problemName = problemType;
+                    problemTime = time;
+                }
+            }
+
+        });
     }
-
-
 
 
 

@@ -41,6 +41,7 @@ Stand up Procedure:
 - How can users login the app.
 
 
+
 ## Action Items
 | Task                                      |  Assigned To   |  Due Date   |
 |:------------------------------------------|:--------------:|:-----------:|
@@ -59,5 +60,5 @@ The following dictates who will scribe in this and the next meeting.
 | [Zihan Tang u7897224] |
 | [Xinwen Liang u7803101] |
 | [Yixuan Chen u7836366] |
-| [Xiqi Li u8158673] |
+| [Xinqi Li u8158673] |
 | [Chaofan Huo u7845504] |

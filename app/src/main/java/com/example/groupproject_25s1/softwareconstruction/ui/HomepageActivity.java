@@ -1,3 +1,4 @@
+//@author: Zihan Tang (u7897224)
 package com.example.groupproject_25s1.softwareconstruction.ui;
 
 import android.content.Context;
