@@ -8,6 +8,11 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Tokenizer {
+
+    //We referred to the design thought and a few codes of the token, tokenizer and parser in lab06.
+//But our content such as the Type, grammar, Word attributes, the rules in tokenizer,
+// many methods and so on are very different, what we design for our own search function.
+
     private String buffer;
     private Token currentToken;
 
