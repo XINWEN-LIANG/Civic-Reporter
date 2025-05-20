@@ -14,6 +14,10 @@ public class AVLTree {
     public AVLTree rightNode;
 
 
+//Here we refer to some design thoughts and a few code of AVLTree in the lab04. But the content are very different.
+//We design its DocumentSnapshot attribute and design our own method to compare the value of the node. Here are two methods
+// isLarger() and isLarger2() for us to compare the "Time" record in every DocumentSnapshot.
+//And we use it to design the way of inserting and rotating and finding, which can improve the efficient of searching.
 
 
     public AVLTree(DocumentSnapshot data, AVLTree leftNode, AVLTree rightNode){
