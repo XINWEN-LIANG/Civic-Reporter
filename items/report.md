@@ -912,6 +912,7 @@ Feature Category: Creating Processes
 
 1. *Bug 1:*
     - *The logic and code is no problem. But if the internet is not good(this is a very low-probability event), after you submit a new problem in application, there will be a toast appear repeatedly. <br><br>No good WIFI will influence the obeserver pattern. Because the observers should observe the instance of FireStoreSubject to see whether the number of data in the database change. If the Wifi is not good, the number of data in FireStore cannot update fast and load to the attribute int checkChange. <br><br>This attribute is used to store the number of data in FireStore now so that if the number of data change in the future, it can be different from it and tell the observer change happen and then show the toast. But after telling of the change, it needs to get the number of data from the database and change to the same to stop showing the toast. <br><br>So if the checkChange cannot update to the same of new number of data in database quickly by good Wifi, they will keep different and show the toast repeatedly.*
+    - *Also please not to click the return button on the left top in the Map, Report, and Track pages(other pages is all right). This will cause that you exit the application and you should login again. And after you login in this situation, the toast after you submit the problem will show repeatedly.*
 
 <br> <hr>
 
