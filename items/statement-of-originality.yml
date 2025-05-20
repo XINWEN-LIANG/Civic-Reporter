@@ -24,23 +24,18 @@ declaration: >-
 
   
 
-# add as many "url+licence+comment" entries as necessary
-# (or remove it altogether if you haven't used any external code)
 code:
   - comment: "Some design thoughts and codes of lab04, lab06 were referred in the AVLTree part, and search function logic part"
     url: https://gitlab.cecs.anu.edu.au/comp2100/labs/comp2100-lab-04/-/blob/main/src/AVLTree.java?ref_type=heads, https://gitlab.cecs.anu.edu.au/comp2100/labs/comp2100-lab-06/-/tree/main/src?ref_type=heads,
     licence: fair use
 
-# add as many "url+licence+comment" entries as necessary
-# (or remove it altogether if you haven't used any external assets)
+
 assets:
-  # NOTE: "Bliss" is just here as an example, you SHOULD REMOVE IT
   - comment: "user_iconr"
     url: https://www.iconfinder.com/icons/1564535/customer_user_userphoto_account_person_icon
     licence: fair use
 
 assets:
-  # NOTE: "Bliss" is just here as an example, you SHOULD REMOVE IT
   - comment: "search_icon"
     url: https://www.iconfinder.com/icons/211817/search_strong_icon
     licence: fair use
