@@ -10,6 +10,10 @@ import java.util.Map;
 
 public class Parser {
 
+    //We referred to the design thought and a few codes of the token, tokenizer and parser in lab06.
+//But our content such as the Type, grammar, Word attributes, the rules in tokenizer,
+// many methods and so on are very different, what we design for our own search function.
+
     public static class IllegalProductionException extends IllegalArgumentException {
         public IllegalProductionException(String errorMessage) {
             super(errorMessage);
@@ -24,12 +28,11 @@ public class Parser {
     }
 
 
-     //  There are the grammar rule:
-     // <word> ::= <verb> | <attribute> | <noun>
-     // <verb> ::= submit| broken | damage | blocked | occupied | failure | <word>
-     // <noun> ::= lamp | road | water | equipment | facilities | problem | points | telephone
-     //                | booth | paths | space| drainage| system | elevator | sign | bus | station |<word>
-     //<attribute> ::= drinking | barrier-free | public | fire-fighting | pedestrian | green | <word>
+//  There are the grammar rule:
+     //<word> ::= <verb> | <attribute> | <noun>
+     //<verb> ::= submit | broken | damage | blocked | occupied | failure | littering | disable | support | waste | cleaned | need | pruning | <word>
+     // <attribute> ::= drinking | barrier-free | public | fire-fighting | pedestrian | green | urban | heating | traffic | not | up | emergency | <word>
+     //<noun> ::= lamp | road | water | equipment | facilities | problem | points | telephone | booth | paths | space | drainage | system | elevator | sign | bus | station | fitness | electricity | light | handrail | toilet | noise | animal | surveillance | button | pollution | sidewalk | wifi
 
 
     public Word parseWord(){
