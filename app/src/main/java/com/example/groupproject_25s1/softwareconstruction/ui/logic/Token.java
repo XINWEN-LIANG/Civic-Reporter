@@ -4,6 +4,11 @@ package com.example.groupproject_25s1.softwareconstruction.ui.logic;
 import java.util.Objects;
 
 public class Token {
+
+    //We referred to the design thought and a few codes of the token, tokenizer and parser in lab06.
+//But our content such as the Type, grammar, Word attributes, the rules in tokenizer,
+// many methods and so on are very different, what we design for our own search function.
+
     public static Exception IllegalTokenException;
 
     public enum Type {VERB, ATTRIBUTE, NOUN}
